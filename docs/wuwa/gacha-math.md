@@ -155,39 +155,39 @@ Exact 1,000,000-trial post-1.0 2D Markov simulation (start pity `0`, `50/50`, un
 | **New** *(no S6 `4★` or std `5★`)* | `0.83` | `444` *(363–523)* | `879.0 ± 67.0` | `879` | `793 – 964` | `768 – 989` | `746 – 1,010` |
 | **Weapon Convene** *(all `4★` S6)* | `0.71` | `513` *(454–569)* | `1,016.0 ± 49.2` | `1,017` | `952 – 1,078` | `934 – 1,095` | `917 – 1,110` |
 
-### 4.2 Testing the "Pull S4 → Buy 2 Chains → S6" Hypothesis
+### 4.2 Testing the "`4+1` (`S4R1`) → Buy 2 Chains → `6+1` (`S6R1`)" Hypothesis
 
 > [!IMPORTANT]
-> **Verdict: Disproved on average starting from `0` coral — pulling S4 (`5` featured copies) falls short of `720` coral `94.1%` of the time for a Veteran (and `80.6%` even for a Whale).**
-> - Pulling S4 averages **`405.7` pulls** (`90% CI: 262–552`), yielding **`530.0 ± 119.2` *Afterglow Coral*** (`90% CI: 336–730`) — an average shortfall of **`~190` coral** (`~145` pulls short of `720`).
-> - **Why it still helps as bad-luck insurance:** Losing 50/50s adds both `~54` pulls of `4★` coral and `+45` (`+70` Whale) `5★` coral (`~+91` coral/loss). S4 self-funds both chains mainly when you lose **4–5 of your 50/50s**.
-> - **Practical rule:** Starting from `0` coral, reaching S6 optimally (buying 1 chain + pulling S5 when coral < `720`, or buying 2 chains on unlucky runs) averages **`474.7` pulls** (`90% CI: 331–585`) — **not** `558`. Conversely, if you enter the banner with **`~190` pre-saved coral**, pulling S4 *does* land right around `720` coral for S6.
+> **Verdict: Still disproved on average starting from `0` coral — even including the signature weapon (`4+1`), pulling `4+1` falls short of `720` coral `89.0%` of the time for a Veteran (and `72.4%` even for a Whale).**
+> - Pulling **`4+1`** (`5` featured Resonators + `1` signature weapon) averages **`459.9` pulls** (`90% CI: 311–610`), yielding **`569.0 ± 119.9` *Afterglow Coral*** (`90% CI: 374–770`) — an average shortfall of **`~153` coral** at median (`R1` weapon pulls only add `~39` coral because `2/3` of weapon-banner `4★`s are `4★` weapons giving `3` coral, with no `+30` 50/50-loss bonus).
+> - **When `4+1 → 6+1` *does* self-fund:** Losing 50/50s adds both `~54` pulls of `4★` coral and `+45` (`+70` Whale) `5★` coral (`~+91` coral/loss). You hit `≥ 720` coral mainly when you **lose 4–5 of your 50/50s** (`43.2%` / `84.9%` Veteran; `88.6%` / `99.6%` Whale).
+> - **Practical rule:** Starting from `0` coral, reaching `6+1` optimally (buying 1 chain + pulling `5+1` when coral < `720`, or buying 2 chains on unlucky runs) averages **`522.1` pulls** (`90% CI: 379–630`). Or if you enter the banner with **`~153` pre-saved coral** (median; `306` coral for 90% confidence), pulling `4+1` lands cleanly at `6+1`.
 
 <details>
-<summary><strong>Click to expand Full S4 → S6 Distribution, 50/50-Loss Breakdown & S4R1 Check</strong></summary>
+<summary><strong>Click to expand Full 4+1 → 6+1 Distribution, Pre-Saved Coral Buffer & 50/50-Loss Breakdown</strong></summary>
 
-#### Coral Earned by S4 (`5` Featured Copies, Start Pity `0`, `50/50`, `0` Coral)
+#### Coral Earned by `4+1` (`S4R1`: `5` Featured Chars + `1` Sig Weapon, Start Pity `0`, `50/50`, `0` Coral)
 
-| Scenario | Pulls Mean *(90% CI)* | Coral Mean ± SD | Coral **90% CI** *(95% CI)* | **`P(≥ 720)`** *(2 chains → S6)* | **`P(360–719)`** *(1 chain → S5)* | **`P(< 360)`** *(0 chains)* | **Optimal S6 Pulls** *(90% CI)* |
+| Account Tier | `4+1` Pulls *(90% CI)* | Coral Mean ± SD | Coral **90% CI** *(95% CI)* | **`P(≥ 720)`** *(instant `6+1`)* | **`P(360–719)`** *(`5+1` only)* | **Pre-Saved Coral Needed** *Med (P90)* | **Optimal `6+1` Pulls** *(90% CI)* |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Veteran S4** *(all `4★` S6)* | `405.7` *(262–552)* | **`530.0 ± 119.2`** | **`336 – 730`** *(303–767)* | **`5.93%`** | `86.47%` | `7.60%` | **`474.7`** *(331–585)* |
-| **Veteran S4R1** *(+1 sig weapon)* | `459.7` *(311–610)* | **`568.7 ± 119.9`** | **`374 – 769`** *(340–807)* | **`10.89%`** | `85.30%` | `3.80%` | — |
-| **Whale S4** *(all `4★` + std `5★` S6)* | `405.9` *(262–552)* | **`592.8 ± 143.9`** | **`358 – 833`** *(317–875)* | **`19.42%`** | `75.49%` | `5.09%` | **`459.4`** *(331–560)* |
-| **Mid S4** *(3 featured `4★` S6)* | `405.7` *(262–552)* | `500.6 ± 112.6` | `317 – 689` *(286–724)* | `2.74%` | `86.50%` | `10.76%` | `480.2` *(334–604)* |
-| **New S4** *(no S6 `4★`s)* | `405.7` *(262–552)* | `335.9 ± 77.2` | `210 – 465` *(186–486)* | `0.00%` | `39.17%` | `60.83%` | `503.3` *(378–645)* |
+| **Veteran** *(all `4★` S6, std `5★` < S6)* | `459.9` *(311–610)* | **`569.0 ± 119.9`** | **`374 – 770`** *(341–807)* | **`10.95%`** | `85.32%` | **`153`** *(306)* | **`522.1`** *(379–630)* |
+| **Whale** *(all `4★` + all std `5★` S6)* | `459.9` *(311–610)* | **`631.6 ± 144.4`** | **`396 – 873`** *(356–916)* | **`27.62%`** | `69.69%` | **`90`** *(275)* | **`505.7`** *(378–614)* |
+| **Mid** *(only 3 featured `4★` S6)* | `459.9` *(311–610)* | `535.4 ± 113.0` | `352 – 725` *(320–759)* | `5.49%` | `88.66%` | `186` *(330)* | `529.6` *(380–648)* |
+| **New** *(no S6 `4★` or std `5★`)* | `459.9` *(311–610)* | `370.9 ± 77.8` | `243 – 501` *(222–522)* | `0.00%` | `55.42%` | `351` *(450)* | `549.9` *(417–704)* |
+| *Sensitivity: Veteran w/ 50/50 off-rate `4★`* | `459.9` *(311–610)* | `582.8 ± 122.5` | `384 – 788` *(350–825)* | `13.71%` | `83.19%` | `139` *(295)* | `518.7` *(379–623)* |
 
-#### Breakdown by Number of 50/50 Losses During S4 (5 Featured Copies)
+*(Without the signature weapon — pure `S4` (`4+0`) — Veteran averages `405.7` pulls and `530.0` coral, with `P(≥ 720) = 5.93%` and optimal S6 = `474.7` pulls.)*
 
-| 50/50 Losses | Probability | Avg Pulls to S4 | Veteran Avg Coral | Veteran `P(≥ 720)` | Whale Avg Coral | Whale `P(≥ 720)` |
+#### Breakdown by Number of 50/50 Losses During `4+1` (`S4R1`)
+
+| 50/50 Losses | Probability | Avg Pulls to `4+1` | Veteran Avg Coral | Veteran `P(≥ 720)` | Whale Avg Coral | Whale `P(≥ 720)` |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `0` losses | `3.13%` | `270.9` | `303.6` | `0.00%` | `303.3` | `0.00%` |
-| `1` loss | `15.65%` | `324.7` | `394.1` | `0.00%` | `419.0` | `0.00%` |
-| `2` losses | `31.22%` | `378.7` | `484.7` | `0.00%` | `534.9` | `0.01%` |
-| `3` losses | `31.30%` | `432.6` | `575.2` | `0.75%` | `650.7` | `14.48%` |
-| `4` losses | `15.57%` | `486.9` | `666.1` | **`22.48%`** | `766.2` | **`75.41%`** |
-| `5` losses | `3.13%` | `540.4` | **`756.7`** | **`70.04%`** | **`882.5`** | **`98.51%`** |
-
-*Sensitivity note: If off-rate `4★` drops split 50/50 between Resonators and Weapons (instead of uniform item pool `~35.5%`), Veteran mean pulls to `720` coral shifts by only `-2.2%` (`558 → 546` pulls) and S4 mean coral shifts `+2.3%` (`530 → 542`), leaving all conclusions unchanged.*
+| `0` losses | `3.12%` | `324.7` | `342.4` | `0.00%` | `342.4` | `0.00%` |
+| `1` loss | `15.67%` | `378.6` | `433.0` | `0.00%` | `457.8` | `0.00%` |
+| `2` losses | `31.24%` | `432.9` | `523.7` | `0.01%` | `573.6` | `0.44%` |
+| `3` losses | `31.23%` | `487.0` | `614.4` | `4.93%` | `689.5` | `33.61%` |
+| `4` losses | `15.60%` | `541.1` | `705.2` | **`43.16%`** | **`805.0`** | **`88.62%`** |
+| `5` losses | `3.15%` | `594.8` | **`795.8`** | **`84.89%`** | **`921.3`** | **`99.60%`** |
 
 </details>
 
