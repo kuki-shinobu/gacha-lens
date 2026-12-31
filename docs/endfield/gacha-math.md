@@ -208,22 +208,20 @@ On **Chartered Headhunting (*特许寻访*)**, every `6★` before the `120` spa
 
 ## 5. Side Outputs & Pull Rebates (*Quota Exchange / 配额兑换所*)
 
-Pulling produces **two distinct Quota currencies** in the **Quota Exchange (*配额兑换所*)** that can buy character pulls — plus a whale-only weapon currency (**Endpoint Quota / *终点配额***) and **Arsenal Tickets (*武库配额*)**:
+In the **Quota Exchange (*配额兑换所*)**, **only Bond Quota (*保障配额*) acts as a true per-pull rebate** (scaling with pull count). **AIC Quota (*集成配额*)** is **excluded from per-pull rebate math** because its `5`-permit/banner cap (`350` *集成配额*) is always saturated in normal play — making those `5` permits **fixed free per-banner income** (like login tickets), not a rebate proportional to pulls spent.
 
-| Side Output Currency (EN / 中文) | From Operator Pulls (*寻访*) | From Weapon Pulls (*武库申领*) | Can Buy Character Pulls? | Pull Cost & Cap |
-| :--- | :--- | :--- | :---: | :--- |
-| **Bond Quota (*保障配额*)** *(red)* | `6★` dupe: **`50`** · `5★` dupe: **`10`** · `4★`: **`0`** *(2nd+ copy)* | **No (`0`)** | **Yes** (*Chartered HH Permit / 特许寻访凭证*) | **`25` each · Unlimited** *(never expires)* |
-| **AIC Quota (*集成配额*)** *(blue)* | New op (v1.1+): **`30`** · Excess token (post-max-pot): `5★` **`20`** *(in addition to `10` Bond)*, `4★` **`5`** | **Yes:** `6★` weapon **`50`** · `5★` weapon **`10`** · `4★` weapon **`0`** *(also on direct Arsenal buys)* | **Yes** (*Current-Banner Permit / 当期特殊寻访凭证*) | **`70` each · Max `5` / banner** (`350` cap, expires w/ banner) |
-| **Endpoint Quota (*终点配额*)** | Excess `6★` token (post-max-pot): **`10`** | **No (`0`)** | **No** *(standard `6★` weapon for `20`)* | — |
-| **Arsenal Tickets (*武库配额*)** | `6★`: **`2,000`** · `5★`: **`200`** · `4★`: **`20`** *(every copy)* | **No (`0`)** | **No** *(weapon pulls / direct weapons)* | `1,980` per 10x Issue |
+| Side Output Currency (EN / 中文) | From Operator Pulls (*寻访*) | From Weapon Pulls (*武库申领*) | Role in Pull Math | Pull Shop Price & Cap |
+| :--- | :--- | :--- | :--- | :--- |
+| **Bond Quota (*保障配额*)** *(red)* | `6★` dupe: **`50`** · `5★` dupe: **`10`** · `4★`: **`0`** *(2nd+ copy)* | **No (`0`)** | **Counted as per-pull rebate** (`5.36%–9.08%`) | **`25` each · Unlimited** (*Chartered HH Permit / 特许寻访凭证*) |
+| **AIC Quota (*集成配额*)** *(blue)* | New op (v1.1+): **`30`** · Excess max-pot token: `5★` **`20`**, `4★` **`5`** | **Yes:** `6★`w **`50`** · `5★`w **`10`** · `4★`w **`0`** *(also direct buys)* | **Ignored as pull rebate** *(fixed `+5` free pulls/banner; excess buys mats only)* | **`70` each · Max `5` / banner** (`350` cap, banner-locked) |
+| **Endpoint Quota (*终点配额*)** | Excess max-pot `6★` token: **`10`** | **No (`0`)** | **No pull value** *(standard `6★` weapon = `20`)* | — |
+| **Arsenal Tickets (*武库配额*)** | `6★`: **`2,000`** · `5★`: **`200`** · `4★`: **`20`** *(every copy)* | **No (`0`)** | **Weapon funding byproduct** *(valued via weight $w$ in optimizer)* | `1,980` per 10x Issue |
 
 > [!IMPORTANT]
-> **Key asymmetry for pack & pull valuation:**
-> - **Bond Quota (*保障配额*)** is an **uncapped marginal pull rebate** (`5.36%–9.08%` per operator pull) — and **weapon pulls produce ZERO of it**.
-> - **AIC Quota (*集成配额*)** IS produced by **both** operator pulls and weapon pulls (*武库申领*), **but its pull shop is hard-capped at `5` banner-locked permits (`350` AIC Quota) per Chartered banner**. Once your account generates `≥350` AIC Quota per banner, extra AIC Quota buys upgrade materials only — not more pulls.
+> **Valuation rule:** Because **AIC Quota (*集成配额*)** is always over-capped for pulls (`350`/banner), extra AIC Quota from weapon pulls or extra character pulls adds **zero marginal character pulls**. Only **Bond Quota (*保障配额*)** scales with pull count — and **weapon pulls produce ZERO Bond Quota**, giving character pulls an extra `5.36%–9.08%` pull rebate that weapon pulls do not have.
 
 <details>
-<summary><strong>Click to expand Exact Rebate Math (Bond Quota Cashback & Weapon AIC Quota Yield)</strong></summary>
+<summary><strong>Click to expand Exact Bond Quota (保障配额) Rebate Math & Why AIC Quota (集成配额) Is Always Saturated</strong></summary>
 
 #### 1. Bond Quota (*保障配额*) Uncapped Rebate (`25` = 1 Chartered Pull)
 Using our exact `trunc_reset` stationary rates (`6★ = 1.8553%`, `5★ = 13.4113%`, `4★ = 84.7334%`):
@@ -236,14 +234,9 @@ Using our exact `trunc_reset` stationary rates (`6★ = 1.8553%`, `5★ = 13.411
 
 *(Note: A special `×1` Bond Quota per pull bonus existed only on the v1.2 celebration rerun「辉光庆典」and does not apply to normal Chartered banners.)*
 
-#### 2. AIC Quota (*集成配额*) Yield vs. `350` / Banner Cap (`5` Permits)
-- **Operator pulls (single featured Chartered banner, incl. 1 new featured `6★` = `+30`):**
-  - Only `4★` ops at max potential (`74.90 × 5 + 30`): **`404.5` AIC Quota** — already exceeds the `350` cap.
-  - Both `4★` & `5★` ops at max potential (`11.62 × 20 + 74.90 × 5 + 30`): **`636.9` AIC Quota** (nearly `2×` the cap).
-- **Weapon pulls (*Arsenal Issue / 武库申领*, per 10x Issue = `1,980` AT, Model A):**
-  - Exact long-run yield per Issue: `0.4814` `6★` weapons (`×50`) + `1.5940` `5★` weapons (`×10`) = **`40.01` AIC Quota / Issue**.
-  - Spending the `3.62` free Issues earned from 1 featured operator banner adds **`+145` AIC Quota**; going `5.55` Issues for a signature weapon produces **`~222` AIC Quota**.
-  - Because `5` permits/banner are capped regardless of spend, AIC Quota permits are modeled as **fixed per-banner free income (`+5` pulls/banner)** rather than a marginal discount on extra paid pulls.
+#### 2. Why AIC Quota (*集成配额*) Is Excluded From Per-Pull Rebates
+- A single featured Chartered banner generates **`404.5` AIC Quota** once `4★`s are max-potential (or **`636.9`** with max-potential `5★`s), plus **`40.0` AIC Quota per 10x *Arsenal Issue*** (`+145` from free AT alone) — routinely clearing the `350`/banner (`5`-permit) cap even for F2P players.
+- Therefore, in all probability and USD-value models, those `5` banner-locked permits are treated as **fixed free per-banner income** (independent of how many pulls you buy), and marginal AIC Quota contributes `0` extra pulls.
 
 </details>
 
