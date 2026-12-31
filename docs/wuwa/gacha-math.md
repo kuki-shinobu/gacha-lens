@@ -7,7 +7,8 @@
 [1. What "Overall Rate (综合概率)" Means](#1-what-overall-rate-综合概率-means) ·
 [2. Per-Pull `5★` Curve & `5★` Overrides `4★`](#2-per-pull-5-convene-curve--5-overrides-4) ·
 [3. Featured Resonator & Weapon Banners](#3-featured-resonator--weapon-banner-mechanics) ·
-[4. Backing Evidence & Empirical Audit](#4-backing-evidence--empirical-audit)
+[4. Side Outputs & *Afterglow Coral (余波珊瑚)* Waveband Math](#4-side-outputs--afterglow-coral-余波珊瑚-waveband-math) ·
+[5. Backing Evidence & Empirical Audit](#5-backing-evidence--empirical-audit)
 
 ---
 
@@ -31,7 +32,9 @@
 | Paid Premium Currency | Lunite | 月相 | 月相 | 달빛 |
 | Standard Pull Currency | Astrite (`160`/pull) | 星声 (`160`/抽) | 星声 (`160`/回) | 별의 소리 (`160`/회) |
 | Character / Weapon Tickets | Radiant / Forging Tide | 浮金 / 铸潮波纹 | 金髄 / 鍛潮の波紋 | 금빛 / 울림의 파도 무늬 |
-| Dupe Shop Currency | Afterglow Coral | 余波珊瑚 | 余波珊瑚 | 여파의 산호 |
+| High-Tier Side Output | Afterglow Coral | 余波珊瑚 | 余波珊瑚 | 여파의 산호 |
+| Low-Tier Side Output (`3★`) | Oscillated Coral | 残振珊瑚 | 残振珊瑚 | 잔진의 산호 |
+| Shop Resonance Chain Dupe | Waveband (`360` Coral) | 回音频段 / 共鸣链 (`360`珊瑚) | 周波数帯 (`360`珊瑚) | 울림의 주파수 대역 (`360`산호) |
 
 </details>
 
@@ -124,13 +127,73 @@ $$
 - **Featured Weapon Convene (*武器活动唤取*):**
   - **`100%` guaranteed featured `5★` weapon** (no `50/50` loss). Pity carries over across Featured Weapon banners.
   - **$E[\text{Featured } 5\star \text{ Weapon}] = \mathbf{54.10\text{ pulls}}$**, worst-case cap = `79` pulls.
-- **Shared Pull Economy & *Afterglow Coral (余波珊瑚)* Shop:**
-  - Character and weapon banners share the same *Astrite (星声)* (`160`/pull) economy (`Radiant Tide` / `Forging Tide` tickets).
-  - Players can exchange **`360` *Afterglow Coral (余波珊瑚)*** (= `45` pulls' worth of corals at `8` corals/pull) for up to **2 Resonance Chain dupes** of an owned featured Resonator directly in the shop, dramatically lowering high-sequence (S2–S6) costs.
+- **Shared *Astrite (星声)* Economy (No Cross-Banner Exchange Friction):**
+  - Both Resonator and Weapon banners pull directly from the same *Astrite (星声)* (`160`/pull) pool (`Radiant Tide / 浮金波纹` and `Forging Tide / 铸潮波纹` are 1:1 in cost). There is no separate character-to-weapon currency bottleneck.
 
 ---
 
-## 4. Backing Evidence & Empirical Audit
+## 4. Side Outputs & *Afterglow Coral (余波珊瑚)* Waveband Math
+
+Convene pulls generate two coral currencies — **neither is modeled as a per-pull tide rebate**:
+
+| Currency (EN / 中文) | Drop Rules (Official In-Game Spec) | Role in Pull Math |
+| :--- | :--- | :--- |
+| **Afterglow Coral (*余波珊瑚*)** | **`5★` Resonator:** `15` (copies 1–7, incl. 1st copy) → `40` (8th+); **plus `+30` on any 50/50 loss** (`45` total, or `70` if standard `5★` is S6).<br>**`4★` Resonator:** `3` (copies 1–7) → `8` (8th+, post-S6).<br>**`5★` Weapon:** `15` · **`4★` Weapon:** `3` *(always; no 50/50 bonus)*. | **Saved for Resonance Chain *Wavebands (回音频段)* — NOT counted as a pull rebate.** One Waveband costs `360` coral (`= 45` pulls at `8`/Tide vs. `81.15` avg pulls on banner, limit `2` per featured `5★` = `720` coral). |
+| **Oscillated Coral (*残振珊瑚*)** | **`3★` Weapon:** `15` per pull (`85.95%` of all pulls). | **Excluded from per-pull math.** Capped per patch (`7` Radiant + `7` Forging + `7` Lustrous = `1,470`/patch) — saturated in active play, so treated as fixed per-patch free income. |
+
+![Wuthering Waves Afterglow Coral and S4 to S6 Distribution](./assets/afterglow-coral-s4-dist.svg)
+
+### 4.1 Pulls Needed for 1 Waveband (`360`) & 2 Wavebands (`720`)
+
+Exact 1,000,000-trial post-1.0 2D Markov simulation (start pity `0`, `50/50`, uniform off-rate `4★` pool `~35.5%` Resonators / `64.5%` Weapons):
+
+| Account Tier / Banner | Mean Coral / Pull | **1 Chain (`360`)** Mean *(90% CI)* | **2 Chains (`720`)** Mean ± SD | **2 Chains (`720`)** Median | **80% CI** *(P10–P90)* | **90% CI** *(P5–P95)* | **95% CI** *(P2.5–P97.5)* |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Veteran** *(all `4★` S6, std `5★` < S6)* | **`1.31`** | `283` *(236–330)* | **`558.4 ± 38.9`** | `559` | `509 – 608` | **`494 – 622`** | `482 – 634` |
+| **Whale** *(all `4★` & all std `5★` S6)* | **`1.46`** | `254` *(201–311)* | **`500.8 ± 47.2`** | `500` | `441 – 562` | **`425 – 580`** | `411 – 595` |
+| **Mid** *(only 3 featured `4★` S6)* | `1.24` | `300` *(250–349)* | `591.1 ± 41.1` | `591` | `538 – 643` | `523 – 658` | `510 – 671` |
+| **New** *(no S6 `4★` or std `5★`)* | `0.83` | `444` *(363–523)* | `879.0 ± 67.0` | `879` | `793 – 964` | `768 – 989` | `746 – 1,010` |
+| **Weapon Convene** *(all `4★` S6)* | `0.71` | `513` *(454–569)* | `1,016.0 ± 49.2` | `1,017` | `952 – 1,078` | `934 – 1,095` | `917 – 1,110` |
+
+### 4.2 Testing the "Pull S4 → Buy 2 Chains → S6" Hypothesis
+
+> [!IMPORTANT]
+> **Verdict: Disproved on average starting from `0` coral — pulling S4 (`5` featured copies) falls short of `720` coral `94.1%` of the time for a Veteran (and `80.6%` even for a Whale).**
+> - Pulling S4 averages **`405.7` pulls** (`90% CI: 262–552`), yielding **`530.0 ± 119.2` *Afterglow Coral*** (`90% CI: 336–730`) — an average shortfall of **`~190` coral** (`~145` pulls short of `720`).
+> - **Why it still helps as bad-luck insurance:** Losing 50/50s adds both `~54` pulls of `4★` coral and `+45` (`+70` Whale) `5★` coral (`~+91` coral/loss). S4 self-funds both chains mainly when you lose **4–5 of your 50/50s**.
+> - **Practical rule:** Starting from `0` coral, reaching S6 optimally (buying 1 chain + pulling S5 when coral < `720`, or buying 2 chains on unlucky runs) averages **`474.7` pulls** (`90% CI: 331–585`) — **not** `558`. Conversely, if you enter the banner with **`~190` pre-saved coral**, pulling S4 *does* land right around `720` coral for S6.
+
+<details>
+<summary><strong>Click to expand Full S4 → S6 Distribution, 50/50-Loss Breakdown & S4R1 Check</strong></summary>
+
+#### Coral Earned by S4 (`5` Featured Copies, Start Pity `0`, `50/50`, `0` Coral)
+
+| Scenario | Pulls Mean *(90% CI)* | Coral Mean ± SD | Coral **90% CI** *(95% CI)* | **`P(≥ 720)`** *(2 chains → S6)* | **`P(360–719)`** *(1 chain → S5)* | **`P(< 360)`** *(0 chains)* | **Optimal S6 Pulls** *(90% CI)* |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Veteran S4** *(all `4★` S6)* | `405.7` *(262–552)* | **`530.0 ± 119.2`** | **`336 – 730`** *(303–767)* | **`5.93%`** | `86.47%` | `7.60%` | **`474.7`** *(331–585)* |
+| **Veteran S4R1** *(+1 sig weapon)* | `459.7` *(311–610)* | **`568.7 ± 119.9`** | **`374 – 769`** *(340–807)* | **`10.89%`** | `85.30%` | `3.80%` | — |
+| **Whale S4** *(all `4★` + std `5★` S6)* | `405.9` *(262–552)* | **`592.8 ± 143.9`** | **`358 – 833`** *(317–875)* | **`19.42%`** | `75.49%` | `5.09%` | **`459.4`** *(331–560)* |
+| **Mid S4** *(3 featured `4★` S6)* | `405.7` *(262–552)* | `500.6 ± 112.6` | `317 – 689` *(286–724)* | `2.74%` | `86.50%` | `10.76%` | `480.2` *(334–604)* |
+| **New S4** *(no S6 `4★`s)* | `405.7` *(262–552)* | `335.9 ± 77.2` | `210 – 465` *(186–486)* | `0.00%` | `39.17%` | `60.83%` | `503.3` *(378–645)* |
+
+#### Breakdown by Number of 50/50 Losses During S4 (5 Featured Copies)
+
+| 50/50 Losses | Probability | Avg Pulls to S4 | Veteran Avg Coral | Veteran `P(≥ 720)` | Whale Avg Coral | Whale `P(≥ 720)` |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `0` losses | `3.13%` | `270.9` | `303.6` | `0.00%` | `303.3` | `0.00%` |
+| `1` loss | `15.65%` | `324.7` | `394.1` | `0.00%` | `419.0` | `0.00%` |
+| `2` losses | `31.22%` | `378.7` | `484.7` | `0.00%` | `534.9` | `0.01%` |
+| `3` losses | `31.30%` | `432.6` | `575.2` | `0.75%` | `650.7` | `14.48%` |
+| `4` losses | `15.57%` | `486.9` | `666.1` | **`22.48%`** | `766.2` | **`75.41%`** |
+| `5` losses | `3.13%` | `540.4` | **`756.7`** | **`70.04%`** | **`882.5`** | **`98.51%`** |
+
+*Sensitivity note: If off-rate `4★` drops split 50/50 between Resonators and Weapons (instead of uniform item pool `~35.5%`), Veteran mean pulls to `720` coral shifts by only `-2.2%` (`558 → 546` pulls) and S4 mean coral shifts `+2.3%` (`530 → 542`), leaving all conclusions unchanged.*
+
+</details>
+
+---
+
+## 5. Backing Evidence & Empirical Audit
 
 | Metric | Empirical Model (Post-1.0) | Official Published Rate | Backing Evidence |
 | :--- | :---: | :---: | :--- |
@@ -138,12 +201,15 @@ $$
 | `4★` Overall Rate (*综合概率*) | `12.21%` (`8.19` pulls) | `12.0%` | Same 15M-pull WuWaTracker audit confirming post-1.0 `5★ > 4★` priority & reset |
 | Featured `5★` Resonator Mean | `81.15` pulls | — | Exact $1.5 \times 54.1027$; matches WuWaTracker global averages (`~81`) |
 | Featured `5★` Weapon Mean | `54.10` pulls | — | Exact $1.0 \times 54.1027$ (`100%` guaranteed featured) |
+| *Afterglow Coral (余波珊瑚)* Drop Rules | `15/40` (`+30` loss), `3/8` (`4★`), `15/3` (wpn) | Official Convene text | Kuro Games CN official Convene details (`mc.kurogame.com`), NGA (`tid=45951120`), Bahamut (`snA=14182`) |
 
 <details>
 <summary><strong>Click to expand Sources & References</strong></summary>
 
+- **Official Kuro Games Convene & Coral Rules (CN):** [鸣潮官方唤取详情 — 余波珊瑚与残振珊瑚规则 (`mc.kurogame.com` archive)](https://wiki.bittopup.com/zh-CN/wuthering/news/757)
 - **Empirical 15M-Pull Reverse-Engineering (OneBST):** [Breakdown of WuWa Gacha System (`r/WutheringWaves`, `1fw3fsi`)](https://www.reddit.com/r/WutheringWaves/comments/1fw3fsi/breakdown_of_wuwa_gacha_system/) — bias-filtered analysis (`>1,000` pulls per account) establishing the `66–70 (+4%)`, `71–75 (+8%)`, `76–78 (+10%)`, `79 (100%)` piecewise curve and post-1.0 `4★` priority change.
 - **Reference Implementation:** [OneBST / GGanalysis (GitHub)](https://github.com/OneBST/GGanalysis) — open-source Markov / convolution gacha probability library.
+- **Community Coral Cross-Checks:** [Bahamut — 鳴潮抽卡規劃：珊瑚推算篇 v2.0 (`snA=14182`)](https://forum.gamer.com.tw/C.php?bsn=74934&snA=14182) & [NGA — 满链常驻歪出70余波珊瑚确认 (`tid=45951120`)](https://bbs.nga.cn/read.php?tid=45951120).
 - **Pull History & Tracker Architecture:** [WuWaTracker — Pull History & Retention Documentation](https://wuwatracker.com/articles/how-to-fix-wuthering-waves-pull-history-issues) — documents `record_id` Convene URL expiration and 6-month server retention.
 
 </details>
