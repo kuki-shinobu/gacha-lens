@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" style="font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans CJK SC', 'PingFang SC', sans-serif; background: #ffffff;">
+  <rect x="0.5" y="0.5" width="899" height="419" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="70" y="34" font-size="17" font-weight="700" fill="#0f172a">Arknights: Endfield (终末地) — Arsenal Issue (武库申领) Featured 6★ Weapon</text>
+  <text x="70" y="54" font-size="12" fill="#475569">Forced 10-pull Issues (1,980 Arsenal Tickets / 武库配额 each) · Flat 4% 6★ (1% Featured, no soft pity) · Mean 5.55 Issues</text>
+  <line x1="70" y1="348.0" x2="826" y2="348.0" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="60" y="352.0" text-anchor="end" font-size="11.5" fill="#475569">0%</text>
+  <line x1="70" y1="296.0" x2="826" y2="296.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="60" y="300.0" text-anchor="end" font-size="11.5" fill="#475569">10%</text>
+  <line x1="70" y1="244.0" x2="826" y2="244.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="60" y="248.0" text-anchor="end" font-size="11.5" fill="#475569">20%</text>
+  <line x1="70" y1="192.0" x2="826" y2="192.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="60" y="196.0" text-anchor="end" font-size="11.5" fill="#475569">30%</text>
+  <line x1="70" y1="140.0" x2="826" y2="140.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="60" y="144.0" text-anchor="end" font-size="11.5" fill="#475569">40%</text>
+  <line x1="70" y1="88.0" x2="826" y2="88.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="60" y="92.0" text-anchor="end" font-size="11.5" fill="#475569">50%</text>
+  <text x="836" y="352.0" text-anchor="start" font-size="11.5" fill="#0f766e">0%</text>
+  <text x="836" y="300.0" text-anchor="start" font-size="11.5" fill="#0f766e">20%</text>
+  <text x="836" y="248.0" text-anchor="start" font-size="11.5" fill="#0f766e">40%</text>
+  <text x="836" y="196.0" text-anchor="start" font-size="11.5" fill="#0f766e">60%</text>
+  <text x="836" y="144.0" text-anchor="start" font-size="11.5" fill="#0f766e">80%</text>
+  <text x="836" y="92.0" text-anchor="start" font-size="11.5" fill="#0f766e">100%</text>
+  <text x="20" y="218.0" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b" transform="rotate(-90 20 218.0)">Hit % on Issue i</text>
+  <text x="882" y="218.0" text-anchor="middle" font-size="12" font-weight="600" fill="#0f766e" transform="rotate(90 882 218.0)">Cumulative %</text>
+  <rect x="91.7" y="298.3" width="51.0" height="49.7" rx="4" fill="#2563eb" opacity="0.90"/>
+  <text x="117.2" y="292.3" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2563eb">9.6%</text>
+  <text x="117.2" y="366" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b">Issue 1</text>
+  <text x="117.2" y="381" text-anchor="middle" font-size="10.5" fill="#475569">10w · 1,980 AT</text>
+  <rect x="186.2" y="303.0" width="51.0" height="45.0" rx="4" fill="#2563eb" opacity="0.90"/>
+  <text x="211.8" y="297.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2563eb">8.7%</text>
+  <text x="211.8" y="366" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b">Issue 2</text>
+  <text x="211.8" y="381" text-anchor="middle" font-size="10.5" fill="#475569">20w · 3,960 AT</text>
+  <rect x="280.7" y="307.3" width="51.0" height="40.7" rx="4" fill="#2563eb" opacity="0.90"/>
+  <text x="306.2" y="301.3" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2563eb">7.8%</text>
+  <text x="306.2" y="366" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b">Issue 3</text>
+  <text x="306.2" y="381" text-anchor="middle" font-size="10.5" fill="#475569">30w · 5,940 AT</text>
+  <rect x="375.2" y="285.8" width="51.0" height="62.2" rx="4" fill="#4f46e5" opacity="0.90"/>
+  <text x="400.8" y="279.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4f46e5">12.0%</text>
+  <text x="400.8" y="366" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b">Issue 4</text>
+  <text x="400.8" y="381" text-anchor="middle" font-size="10.5" fill="#475569">40w · 7,920 AT</text>
+  <rect x="469.7" y="311.1" width="51.0" height="36.9" rx="4" fill="#2563eb" opacity="0.90"/>
+  <text x="495.2" y="305.1" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2563eb">7.1%</text>
+  <text x="495.2" y="366" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b">Issue 5</text>
+  <text x="495.2" y="381" text-anchor="middle" font-size="10.5" fill="#475569">50w · 9,900 AT</text>
+  <rect x="564.2" y="315.2" width="51.0" height="32.8" rx="4" fill="#2563eb" opacity="0.90"/>
+  <text x="589.8" y="309.2" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2563eb">6.3%</text>
+  <text x="589.8" y="366" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b">Issue 6</text>
+  <text x="589.8" y="381" text-anchor="middle" font-size="10.5" fill="#475569">60w · 11,880 AT</text>
+  <rect x="658.7" y="318.9" width="51.0" height="29.1" rx="4" fill="#2563eb" opacity="0.90"/>
+  <text x="684.2" y="312.9" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2563eb">5.6%</text>
+  <text x="684.2" y="366" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b">Issue 7</text>
+  <text x="684.2" y="381" text-anchor="middle" font-size="10.5" fill="#475569">70w · 13,860 AT</text>
+  <rect x="753.2" y="124.4" width="51.0" height="223.6" rx="4" fill="#c2410c" opacity="0.90"/>
+  <text x="778.8" y="118.4" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c2410c">43.0%</text>
+  <text x="778.8" y="366" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b">Issue 8</text>
+  <text x="778.8" y="381" text-anchor="middle" font-size="10.5" fill="#475569">80w · 15,840 AT</text>
+  <polyline fill="none" stroke="#0f766e" stroke-width="2.5" points="117.2,323.1 211.8,300.7 306.2,280.3 400.8,249.2 495.2,230.8 589.8,214.4 684.2,199.8 778.8,88.0"/>
+  <circle cx="117.2" cy="323.1" r="4.0" fill="#0f766e" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="211.8" cy="300.7" r="4.0" fill="#0f766e" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="306.2" cy="280.3" r="4.0" fill="#0f766e" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="400.8" cy="249.2" r="4.0" fill="#0f766e" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="495.2" cy="230.8" r="4.0" fill="#0f766e" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="589.8" cy="214.4" r="4.0" fill="#0f766e" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="684.2" cy="199.8" r="4.0" fill="#0f766e" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="778.8" cy="88.0" r="4.0" fill="#0f766e" stroke="#ffffff" stroke-width="1.5"/>
+  <rect x="80" y="96" width="218" height="46" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="90" y="105" width="11" height="11" rx="2" fill="#2563eb"/>
+  <text x="106" y="115" font-size="11" fill="#1e293b">Normal Issue</text>
+  <rect x="188" y="105" width="11" height="11" rx="2" fill="#c2410c"/>
+  <text x="204" y="115" font-size="11" fill="#1e293b">80-Pull Spark</text>
+  <line x1="90" y1="130" x2="104" y2="130" stroke="#0f766e" stroke-width="2.5"/>
+  <text x="110" y="134" font-size="11" fill="#0f766e">Cumulative chance (≤ Issue i)</text>
+  <line x1="400.8" y1="122" x2="400.8" y2="263.8" stroke="#4f46e5" stroke-width="1.3" stroke-dasharray="3 2"/>
+  <rect x="397.8" y="103.5" width="279.8" height="17.5" rx="4" fill="#ffffff" fill-opacity="0.92" stroke="#4f46e5" stroke-opacity="0.35" stroke-width="0.8"/>
+  <text x="402.8" y="117.0" text-anchor="start" font-size="11.5" font-weight="600" fill="#4f46e5">Issue 4: 40-pull 6★ Pity Bump (12.0%)</text>
+  <line x1="749.2" y1="150.4" x2="635.8" y2="145.2" stroke="#c2410c" stroke-width="1.3"/>
+  <rect x="399.7" y="132.7" width="237.0" height="17.5" rx="4" fill="#ffffff" fill-opacity="0.92" stroke="#c2410c" stroke-opacity="0.35" stroke-width="0.8"/>
+  <text x="631.8" y="146.2" text-anchor="end" font-size="11.5" font-weight="600" fill="#c2410c">80-Pull Spark: 43.0% of players</text>
+  <rect x="450.2" y="151.2" width="186.5" height="17.0" rx="4" fill="#ffffff" fill-opacity="0.92" stroke="#c2410c" stroke-opacity="0.35" stroke-width="0.8"/>
+  <text x="631.8" y="164.2" text-anchor="end" font-size="11.0" font-weight="600" fill="#c2410c">reach max cap (15,840 AT)</text>
+  <text x="448.0" y="406" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">Arsenal Issue Count (10 Weapons per Issue · 1,980 Arsenal Tickets / 武库配额)</text>
+</svg>
