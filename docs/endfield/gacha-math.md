@@ -36,7 +36,7 @@
 | Weapon Banner (10x only) | Arsenal Issue | 武库申领 | 武庫申請 | 무기고 신청 |
 | Paid Premium Currency | Origeometry (`1` = `75` Oroberyl / `25` AT) | 衍质源石 | 展延源石 | 오리지오메트리 |
 | Standard Pull Currency | Oroberyl (`500`/pull) | 嵌晶玉 (`500`/抽) | 赤晶玉 (`500`/回) | 오로베릴 (`500`/회) |
-| Weapon Pull Currency | Arsenal Tickets / AT (`198`/wpn pull, `1,980`/10× Issue) | 武库配额 (`198`/抽) | 武庫配給 | 무기고 징표 |
+| Weapon Pull Currency | Arsenal Tickets / AT (`1,980`/10× Issue) | 武库配额 (`1,980`/十连) | 武庫配給 | 무기고 징표 |
 | 30-Pull Free 10x Bonus | Urgent Recruitment | 加急招募 | 緊急招集 | 긴급 모집 |
 | 60-Pull Next-Banner 10x | Headhunting Dossier | 寻访情报书 | スカウト情報ファイル | 헤드헌팅 정보서 |
 | Dupe Shop (Acquisition Center) | Quota Exchange | 配额兑换所 | 配給交換所 | 징표 교환소 |
@@ -230,23 +230,23 @@ In the **Quota Exchange (*配额兑换所*)**, **only Bond Quota (*保障配额*
 
 ### 5.1 Per-Pull Refund Expectation & Confidence Intervals
 
-**Currency conversion baseline:** `1` **Origeometry (*衍质源石*)** = `75` **Oroberyl (*嵌晶玉*)** (`0.15` char pull at `500`/pull) = `25` **Arsenal Tickets (*武库配额*)** (`0.126` weapon pull at `198`/weapon pull, `1,980` per `10×` Issue).
+**Currency conversion baseline:** `1` **Origeometry (*衍质源石*)** = `75` **Oroberyl (*嵌晶玉*)** (`0.15` char pull at `500`/pull) = `25` **Arsenal Tickets (*武库配额*)** (`79.2` Orig = `1,980` AT = `1` `10×` *Arsenal Issue*).
 
 Per **1 character pull** (steady-state `trunc_reset`, excluding 30/60 banner milestones and capped *AIC Quota*):
 - **Character pull refund** (*Bond Quota / 保障配额*, `25` = `1` pull): **`0.091`** mature (`5★` + `6★` dupes; **`0.100`** if reinvested) · **`0.072`** typical new banner (`5★` + off-rate `6★` dupes) · **`0.054`** floor (`5★` dupes only).
-- **Weapon pull equivalent** (*Arsenal Tickets / 武库配额*, `198` AT = `1` weapon pull): **`0.408` weapon pulls** (`80.88` AT/pull; **`0.449`** weapon pulls per original pull once *Bond Quota* pulls are reinvested).
-- **From weapon pulls:** **`0`** marginal character pulls (`0` *Bond Quota*; `4.0` *AIC Quota* / weapon pull is absorbed by the `350`/banner cap).
+- **Weapon Issue equivalent** (*Arsenal Tickets / 武库配额*, `1,980` AT = `1` `10×` Issue): **`0.0408` Issues** (`80.88` AT/pull, i.e., `1` `10×` Issue per `24.5` char pulls; **`0.0449` Issues** reinvested).
+- **From weapon Issues:** **`0`** marginal character pulls (`0` *Bond Quota*; `40.0` *AIC Quota* per `10×` Issue is absorbed by the `350`/banner cap).
 
 Over real pulling batches ($N$ pulls; 200,000-trial exact 2D Markov simulation, mature account, stationary start):
 
-| Batch Size $N$ | Char Pull Refund / Pull — **50% CI (IQR)** | Char Pull Refund / Pull — **90% CI** | Weapon Pull Eq. / Pull — **50% CI (IQR)** | Weapon Pull Eq. / Pull — **90% CI** |
+| Batch Size $N$ | Char Pull Refund / Pull — **50% CI (IQR)** | Char Pull Refund / Pull — **90% CI** | `10×` Weapon Issue Eq. / Pull — **50% CI (IQR)** | `10×` Weapon Issue Eq. / Pull — **90% CI** |
 | :---: | :---: | :---: | :---: | :---: |
-| **10 pulls** | `0.040 – 0.080` | `0.040 – 0.240` | `0.19 – 0.28` | `0.19 – 1.19` |
-| **60 pulls** | `0.080 – 0.100` | `0.053 – 0.127` | `0.37 – 0.42` | `0.22 – 0.57` |
-| **120 pulls** *(1 spark)* | `0.080 – 0.100` | `0.070 – 0.117` | `0.37 – 0.46` | `0.31 – 0.54` |
-| **300 pulls** | `0.085 – 0.096` | `0.079 – 0.105` | `0.38 – 0.43` | `0.35 – 0.48` |
+| **10 pulls** | `0.040 – 0.080` | `0.040 – 0.240` | `0.019 – 0.028` | `0.019 – 0.119` |
+| **60 pulls** | `0.080 – 0.100` | `0.053 – 0.127` | `0.037 – 0.042` | `0.022 – 0.057` |
+| **120 pulls** *(1 spark)* | `0.080 – 0.100` | `0.070 – 0.117` | `0.037 – 0.046` | `0.031 – 0.054` |
+| **300 pulls** | `0.085 – 0.096` | `0.079 – 0.105` | `0.038 – 0.043` | `0.035 – 0.048` |
 
-*(Single-pull discrete outcomes: `84.7%` `4★` → `0` char, `0.101` wpn; `13.4%` `5★` → `0.40` char, `1.01` wpn; `1.86%` `6★` → `2.00` char if dupe, `10.10` wpn. On a new featured banner where the featured `6★` is not a dupe, shift Char Pull Refund down by `~0.02–0.037`; Weapon Pull Eq. is unaffected.)*
+*(Single-pull discrete outcomes: `84.7%` `4★` → `0` char, `0.010` Issue; `13.4%` `5★` → `0.40` char, `0.101` Issue; `1.86%` `6★` → `2.00` char if dupe, `1.01` Issues. On a new featured banner where the featured `6★` is not a dupe, shift Char Pull Refund down by `~0.02–0.037`; Weapon Issue Eq. is unaffected.)*
 
 <details>
 <summary><strong>Click to expand Exact Bond Quota (保障配额) Rebate Math & Why AIC Quota (集成配额) Is Always Saturated</strong></summary>
