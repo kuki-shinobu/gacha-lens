@@ -8,7 +8,8 @@
 [2. Operator Banners & `6★` Overrides `5★`](#2-operator-banners-chartered-headhunting--特许寻访) ·
 [3. Featured Operator & 120 Spark](#3-featured-operator-cost--bonus-mechanics) ·
 [4. Weapon Banner (*Arsenal Issue / 武库申领*)](#4-weapon-banner-arsenal-issue--武库申领) ·
-[5. Backing Evidence & Open Audits](#5-backing-evidence--multilingual-cross-check)
+[5. Side Outputs & Pull Rebates (*配额兑换所*)](#5-side-outputs--pull-rebates-quota-exchange--配额兑换所) ·
+[6. Backing Evidence & Open Audits](#6-backing-evidence--multilingual-cross-check)
 
 ---
 
@@ -17,9 +18,11 @@
 | Banner | Base Top Rate | Soft Pity (*软保底*) | Hard Pity (*硬保底*) | Featured Guarantee | Exact Mean / Overall Rate (*综合概率*) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **Chartered Headhunting (*特许寻访*)** — Any `6★` | `0.8%` | Pull `66+` (`+5.0%`/pull) | Pull `80` (`100%`) | `50/50` *(carries `80`-pity)* | **`53.90` pulls** (`1.855%`) |
-| **Chartered Headhunting (*特许寻访*)** — Featured `6★` | `0.4%` | Same `80`-pity counter | `120` Spark *(no carryover)* | 1× per banner (`240` token) | **`79.29` gross / `71.71` net** |
+| **Chartered Headhunting (*特许寻访*)** — Featured `6★` | `0.4%` | Same `80`-pity counter | `120` Spark *(no carryover)* | 1× per banner (`240` token) | **`79.29` gross / `71.71` net**\* (`65.71` w/ *保障配额*) |
 | **Arsenal Issue (*武库申领*)** — Any `6★` Weapon | `4.0%` | **None** | `4` Issues (`40` weapons) | `25/75` *(no carryover)* | **`2.08` Issues** (`4.814%`) |
 | **Arsenal Issue (*武库申领*)** — Featured `6★` Weapon | `1.0%` | **None** | `8` Issues (`80` weapons) | 1× per banner (`15,840` AT) | **`5.55` Issues** (`10,984` AT) |
+
+*\*`79.29` gross and `71.71` net (with 60-pull Dossier) are **pre-rebate**; factoring in uncapped **Bond Quota (保障配额)** cashback lowers steady-state net cost to **`65.71` pulls** (see [Section 5](#5-side-outputs--pull-rebates-quota-exchange--配额兑换所)).*
 
 <details>
 <summary><strong>Bilingual Glossary (EN / 中文 / 日本語 / 한국어)</strong></summary>
@@ -34,9 +37,12 @@
 | Paid Premium Currency | Origeometry | 衍质源石 | 展延源石 | 오리지오메트리 |
 | Standard Pull Currency | Oroberyl | 嵌晶玉 | 赤晶玉 | 오로베릴 |
 | Weapon Pull Currency | Arsenal Tickets (AT) | 武库配额 | 武庫配給 | 무기고 징표 |
-| 30-Pull Free 10x Bonus | Urgent Recruitment | 紧急招募 | 緊急招集 | 긴급 모집 |
+| 30-Pull Free 10x Bonus | Urgent Recruitment | 加急招募 | 緊急招集 | 긴급 모집 |
 | 60-Pull Next-Banner 10x | Headhunting Dossier | 寻访情报书 | スカウト情報ファイル | 헤드헌팅 정보서 |
-| Dupe Shop Currencies | Bond / AIC / Endpoint Quota | 保障 / 集成 / 终末配额 | 保証 / 集成 / 高級配給 | 보장 / 통합 / 최후의 징표 |
+| Dupe Shop (Acquisition Center) | Quota Exchange | 配额兑换所 | 配給交換所 | 징표 교환소 |
+| Uncapped Pull Rebate Currency | Bond Quota | 保障配额 | 保証配給 | 보장 징표 |
+| Capped Banner-Permit Currency | AIC Quota | 集成配额 | 集成配給 | 통합 징표 |
+| Excess `6★` Weapon Currency | Endpoint Quota | 终点配额 | 高級配給 | 최후의 징표 |
 
 </details>
 
@@ -150,16 +156,17 @@ On **Chartered Headhunting (*特许寻访*)**, every `6★` before the `120` spa
 
 | Pulling Strategy (Start at `0` Pity, Stop at Featured `6★`) | Expected Pulls | Hit `≤ 80` | Hit `120` Spark | Total `6★` Obtained | Expected *Arsenal Tickets (武库配额)* |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Baseline (ignoring 30/60 bonuses)** | `81.38` | `55.85%` | `34.10%` | `1.659` | `6,873` AT (`3.47` Issues) |
-| **With 30-Pull *Urgent Recruitment (紧急招募)*** *(gross pulls)* | **`79.29`** | **`57.59%`** | **`32.76%`** | **`1.674`** | **`7,181` AT** (`3.63` Issues) |
-| **Consecutive Banners (crediting 60-Pull *Dossier / 寻访情报书*)** *(net pulls)* | **`71.71`** | `57.59%` | `32.76%` | `1.674` | `7,181` AT (`100.15` AT/net pull) |
+| **Baseline (ignoring 30/60 bonuses & rebates)** | `81.38` | `55.85%` | `34.10%` | `1.659` | `6,873` AT (`3.47` Issues) |
+| **With 30-Pull *Urgent Recruitment (加急招募)*** *(gross, pre-rebate)* | **`79.29`** | **`57.59%`** | **`32.76%`** | **`1.674`** | **`7,170` AT** (`3.62` Issues) |
+| **Consecutive Banners (+ 60-Pull *Dossier / 寻访情报书*)** *(net, pre-rebate)* | **`71.71`** | `57.59%` | `32.76%` | `1.674` | `7,170` AT (`100.0` AT/net pull) |
+| **Consecutive Banners (+ *Dossier* + *Bond Quota / 保障配额* rebate)** *(mature acct)* | **`65.71`** | `57.59%` | `32.76%` | `1.674` | `7,170` AT (`109.1` AT/net pull) |
 
 <details>
 <summary><strong>Click to expand Carryover Matrix, Urgent Recruitment & 3-Banner Relay Rules</strong></summary>
 
 - **80-Pull `6★` Pity (`50/50`):** **Carries over** between *Chartered Headhunting (特许寻访)* banners. Triggering the `120` spark resets this counter to `0`.
 - **120-Pull Spark & 240-Pull Token:** **Do NOT carry over** between Chartered banners. The `120` spark disappears if you pull the featured operator earlier via regular pulls; every `240` pulls grants a bonus Potential Token.
-- **30-Pull *Urgent Recruitment (紧急招募)*:** Triggered `89.03%` of the time. Grants a free 10-pull on the current banner with **flat base rates** (`0.8%` `6★`, `8%` `5★` + 10-pull `5★+` pity; avg `574.05` AT). Does **not** touch `80`/`120`/`60`/`240` counters, and even pulling the featured operator inside it does not consume the `120` spark.
+- **30-Pull *Urgent Recruitment (加急招募)*:** Triggered `89.03%` of the time. Grants a free 10-pull on the current banner with **flat base rates** (`0.8%` `6★`, `8%` `5★` + 10-pull `5★+` pity; avg `574.05` AT). Does **not** touch `80`/`120`/`60`/`240` counters, and even pulling the featured operator inside it does not consume the `120` spark.
 - **60-Pull *Headhunting Dossier (寻访情报书)*:** Triggered `75.84%` of the time (with UR). Converts into **10 normal, pity-counting permits** usable *only* on the immediately following Chartered banner (expires when that banner ends).
 - **3-Banner Off-Rate Relay (*除外规则*):** Newly released Chartered `6★` operators stay in the `50%` off-rate pool for the **next 2 Chartered banners**, then exit (not added to *Basic Headhunting / 基础寻访*).
 - **RE-Factor Headhunting (*重构寻访*, Reruns):** Same `65/80/120` curve, pool reduced to `1` rerun + `5` standards, *Urgent Recruitment* triggers 3× (`30`/`60`/`90`), no Dossier, and `120`/`240` progress **carries over across same-series RE-Factor banners**.
@@ -199,7 +206,50 @@ On **Chartered Headhunting (*特许寻访*)**, every `6★` before the `120` spa
 
 ---
 
-## 5. Backing Evidence & Multilingual Cross-Check
+## 5. Side Outputs & Pull Rebates (*Quota Exchange / 配额兑换所*)
+
+Pulling produces **two distinct Quota currencies** in the **Quota Exchange (*配额兑换所*)** that can buy character pulls — plus a whale-only weapon currency (**Endpoint Quota / *终点配额***) and **Arsenal Tickets (*武库配额*)**:
+
+| Side Output Currency (EN / 中文) | From Operator Pulls (*寻访*) | From Weapon Pulls (*武库申领*) | Can Buy Character Pulls? | Pull Cost & Cap |
+| :--- | :--- | :--- | :---: | :--- |
+| **Bond Quota (*保障配额*)** *(red)* | `6★` dupe: **`50`** · `5★` dupe: **`10`** · `4★`: **`0`** *(2nd+ copy)* | **No (`0`)** | **Yes** (*Chartered HH Permit / 特许寻访凭证*) | **`25` each · Unlimited** *(never expires)* |
+| **AIC Quota (*集成配额*)** *(blue)* | New op (v1.1+): **`30`** · Excess token (post-max-pot): `5★` **`20`** *(in addition to `10` Bond)*, `4★` **`5`** | **Yes:** `6★` weapon **`50`** · `5★` weapon **`10`** · `4★` weapon **`0`** *(also on direct Arsenal buys)* | **Yes** (*Current-Banner Permit / 当期特殊寻访凭证*) | **`70` each · Max `5` / banner** (`350` cap, expires w/ banner) |
+| **Endpoint Quota (*终点配额*)** | Excess `6★` token (post-max-pot): **`10`** | **No (`0`)** | **No** *(standard `6★` weapon for `20`)* | — |
+| **Arsenal Tickets (*武库配额*)** | `6★`: **`2,000`** · `5★`: **`200`** · `4★`: **`20`** *(every copy)* | **No (`0`)** | **No** *(weapon pulls / direct weapons)* | `1,980` per 10x Issue |
+
+> [!IMPORTANT]
+> **Key asymmetry for pack & pull valuation:**
+> - **Bond Quota (*保障配额*)** is an **uncapped marginal pull rebate** (`5.36%–9.08%` per operator pull) — and **weapon pulls produce ZERO of it**.
+> - **AIC Quota (*集成配额*)** IS produced by **both** operator pulls and weapon pulls (*武库申领*), **but its pull shop is hard-capped at `5` banner-locked permits (`350` AIC Quota) per Chartered banner**. Once your account generates `≥350` AIC Quota per banner, extra AIC Quota buys upgrade materials only — not more pulls.
+
+<details>
+<summary><strong>Click to expand Exact Rebate Math (Bond Quota Cashback & Weapon AIC Quota Yield)</strong></summary>
+
+#### 1. Bond Quota (*保障配额*) Uncapped Rebate (`25` = 1 Chartered Pull)
+Using our exact `trunc_reset` stationary rates (`6★ = 1.8553%`, `5★ = 13.4113%`, `4★ = 84.7334%`):
+
+- **Steady-state per operator pull (all `6★` & `5★` are dupes):** $0.018553 \times 50 + 0.134113 \times 10 = \mathbf{2.269}$ Bond Quota / pull $\implies \frac{2.269}{25} = \mathbf{9.08\%}$ pull cashback (geometric multiplier $\frac{1}{1 - 0.09075} = \mathbf{1.100\times}$ total pulls).
+- **Conservative floor (`5★` dupes only, `6★` is new):** $0.134113 \times 10 = \mathbf{1.341}$ Bond Quota / pull $\implies \frac{1.341}{25} = \mathbf{5.36\%}$ pull cashback.
+- **Impact on Featured `6★` Chartered Banner cost** (exact 2D DP, start pity `0`, incl. `30`-pull *加急招募*; `E[6★ off-rate] = 0.673`, `E[5★] = 11.62`):
+  - **Mature account (off-rate `6★` + all `5★` are dupes, featured `6★` is new):** `0.673 × 50 + 11.62 × 10 = 149.9` Bond Quota = **`5.99` pulls back** → lowers net cost from `71.71` to **`65.71` pulls** (or gross `79.29 → 73.30` without Dossier).
+  - **Newer account (`5★` dupes only, off-rate `6★` is new):** `116.2` Bond Quota = **`4.65` pulls back** → lowers net cost from `71.71` to **`67.06` pulls**.
+
+*(Note: A special `×1` Bond Quota per pull bonus existed only on the v1.2 celebration rerun「辉光庆典」and does not apply to normal Chartered banners.)*
+
+#### 2. AIC Quota (*集成配额*) Yield vs. `350` / Banner Cap (`5` Permits)
+- **Operator pulls (single featured Chartered banner, incl. 1 new featured `6★` = `+30`):**
+  - Only `4★` ops at max potential (`74.90 × 5 + 30`): **`404.5` AIC Quota** — already exceeds the `350` cap.
+  - Both `4★` & `5★` ops at max potential (`11.62 × 20 + 74.90 × 5 + 30`): **`636.9` AIC Quota** (nearly `2×` the cap).
+- **Weapon pulls (*Arsenal Issue / 武库申领*, per 10x Issue = `1,980` AT, Model A):**
+  - Exact long-run yield per Issue: `0.4814` `6★` weapons (`×50`) + `1.5940` `5★` weapons (`×10`) = **`40.01` AIC Quota / Issue**.
+  - Spending the `3.62` free Issues earned from 1 featured operator banner adds **`+145` AIC Quota**; going `5.55` Issues for a signature weapon produces **`~222` AIC Quota**.
+  - Because `5` permits/banner are capped regardless of spend, AIC Quota permits are modeled as **fixed per-banner free income (`+5` pulls/banner)** rather than a marginal discount on extra paid pulls.
+
+</details>
+
+---
+
+## 6. Backing Evidence & Multilingual Cross-Check
 
 | Benchmark | Our Exact Calculation | Independent Cross-Checks (EN / 中文 / 日本語 / 한국어) | Status |
 | :--- | :---: | :--- | :---: |
@@ -209,18 +259,21 @@ On **Chartered Headhunting (*特许寻访*)**, every `6★` before the `120` spa
 | Featured `6★` (with 30-pull UR) | `79.29` (`32.76%` spark) | EN Reddit (`79`), JP Wikiru (`80`, `33%` spark), KR Arca.live (`79–80.1`) | **Exact match** |
 | Featured `6★` (net w/ 60-pull Dossier) | `71.71` pulls | EN Reddit 1B-sim (`71.61–72.35`), ZH NGA (`tid=46012675`) | **Exact match** |
 | Featured `6★` Weapon (*Arsenal Issue*) | `5.55` Issues (`43.0%` hit 8) | EN Reddit (`55.47` pulls), OneBST release video (`~42%` hit 80) | **Exact match** |
+| Quota Exchange rules (v1.0–v1.7) | *保障* `50/10/0`; *集成* op + wpn `50/10/0` | Official Dev Comm (`news/4499`), EndfieldTools Shops, GameKee CN Wiki (`691546`) | **Verified** |
 
 <details>
 <summary><strong>Click to expand Multilingual Sources (EN / 中文 / 日本語 / 한국어)</strong></summary>
 
-- **English (EN):**
-  - [EndfieldTools — Gacha, Pull Rates & Pity Systems (v1.7)](https://endfieldtools.dev/guides/gacha-rates-pity/)
+- **Official & English (EN):**
+  - [Official Gryphline Dev Comm — Release Preview Quota Exchange & Arsenal Issue Adjustments (`news/4499`)](https://endfield.gryphline.com/en-us/news/4499)
+  - [EndfieldTools — Gacha, Pull Rates & Pity Systems (v1.7)](https://endfieldtools.dev/guides/gacha-rates-pity/) & [Shops / Quota Exchange Database](https://endfieldtools.dev/shops/)
   - [Kaption — Arknights: Endfield Pity Explained](https://kaption.one/news/arknights-endfield-headhunting-pity-guide/)
   - [r/Endfield — 1B-pull Simulation & Economy (`1rparci`)](https://www.reddit.com/r/Endfield/comments/1rparci/endfield_10_gacha_system_with_math_and_simulations/)
   - [r/Endfield — First Featured Weapon Acquisition Analysis (`1s7t975`)](https://www.reddit.com/r/Endfield/comments/1s7t975/an_analysis_of_first_featured_weapon_acquisition/)
   - [r/Endfield — Statistical Comparison Across Gachas (`1phygiz`)](https://www.reddit.com/r/Endfield/comments/1phygiz/statistical_analysis_of_endfield_and_other_gacha/)
   - [Steam Guide — Pulling with Warfarin: Mathematical Analysis](https://steamcommunity.com/sharedfiles/filedetails/?id=3820006597)
 - **Chinese (中文):**
+  - [GameKee 终末地 Wiki — 卡池资源与配额兑换所规则 (`zmd/691546`)](https://www.gamekee.com/zmd/691546.html)
   - [NGA — 终末地期望抽数与概率分布 (`tid=46012675`)](https://bbs.nga.cn/read.php?tid=46012675)
   - [NGA — 10W次模拟一年内5种抽卡策略对比 (`tid=46032396`)](https://bbs.nga.cn/read.php?tid=46032396)
   - [Bilibili — 终末地抽卡算法模拟与期望计算](https://www.bilibili.com/opus/1148888590502068279)
