@@ -71,7 +71,11 @@ For Endfield's operator banners: $E[N_6] = 53.8993 \implies \frac{1}{53.8993} = 
 
 Applies to **Chartered Headhunting (*特许寻访*)**, **RE-Factor Headhunting (*重构寻访*)**, and **Basic Headhunting (*基础寻访*)**.
 
-![Arknights: Endfield 6-Star Operator Per-Pull Probability Curve](./assets/operator-pity-curve.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/operator-pity-curve-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/operator-pity-curve-light.svg">
+  <img alt="Arknights: Endfield 6-Star Operator Per-Pull Probability Curve" src="./assets/operator-pity-curve-dark.svg">
+</picture>
 
 ### 2.1 How to Read the Graph (Per-Pull Formula)
 
@@ -181,7 +185,11 @@ On **Chartered Headhunting (*特许寻访*)**, every `6★` before the `120` spa
 - **Flat Rates (No Soft Pity):** `6★` = **`4.0%`** (`25%` featured → **`1.0%`** featured, `3.0%` off-rate), `5★` = `15.0%`, `4★` = `81.0%`.
 - **Pity & Milestones:** Every Issue guarantees `≥1` `5★+` (`6★` overrides `5★`). **4-Issue (`40`w) `6★` pity** (`25/75`, no carryover); **8-Issue (`80`w) one-time featured spark** (`15,840` AT, carries over only on same-weapon *RE-Factor Issues*). Milestones at Issue `10` (selector), `18` (featured copy), alternating every `8` Issues.
 
-![Arknights: Endfield Arsenal Issue Featured 6-Star Weapon Distribution](./assets/weapon-issue-dist.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/weapon-issue-dist-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/weapon-issue-dist-light.svg">
+  <img alt="Arknights: Endfield Arsenal Issue Featured 6-Star Weapon Distribution" src="./assets/weapon-issue-dist-dark.svg">
+</picture>
 
 <details>
 <summary><strong>Click to expand Issue-by-Issue Weapon Table (Issues 1..8, Two 40-Pity Interpretations)</strong></summary>

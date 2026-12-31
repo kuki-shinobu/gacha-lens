@@ -62,7 +62,11 @@ $$
 
 All non-beginner Convene (*唤取*) banners in *Wuthering Waves (鸣潮)* share the same 3-stage piecewise soft-pity curve (post-1.0, empirically reverse-engineered by OneBST from ~15M WuWaTracker pulls).
 
-![Wuthering Waves 5-Star Convene Per-Pull Probability Curve](./assets/convene-pity-curve.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/convene-pity-curve-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/convene-pity-curve-light.svg">
+  <img alt="Wuthering Waves 5-Star Convene Per-Pull Probability Curve" src="./assets/convene-pity-curve-dark.svg">
+</picture>
 
 ### 2.1 Piecewise Per-Pull Hazard Function $h_5(k)$
 
@@ -141,7 +145,11 @@ Convene pulls generate two coral currencies — **neither is modeled as a per-pu
 | **Afterglow Coral (*余波珊瑚*)** | **`5★` Resonator:** `15` (copies 1–7, incl. 1st copy) → `40` (8th+); **plus `+30` on any 50/50 loss** (`45` total, or `70` if standard `5★` is S6).<br>**`4★` Resonator:** `3` (copies 1–7) → `8` (8th+, post-S6).<br>**`5★` Weapon:** `15` · **`4★` Weapon:** `3` *(always; no 50/50 bonus)*. | **Saved for Resonance Chain *Wavebands (回音频段)* — NOT counted as a pull rebate.** One Waveband costs `360` coral (`= 45` pulls at `8`/Tide vs. `81.15` avg pulls on banner, limit `2` per featured `5★` = `720` coral). |
 | **Oscillated Coral (*残振珊瑚*)** | **`3★` Weapon:** `15` per pull (`85.95%` of all pulls). | **Excluded from per-pull math.** Capped per patch (`7` Radiant + `7` Forging + `7` Lustrous = `1,470`/patch) — saturated in active play, so treated as fixed per-patch free income. |
 
-![Wuthering Waves Afterglow Coral and S4 to S6 Distribution](./assets/afterglow-coral-s4-dist.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/afterglow-coral-s4-dist-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/afterglow-coral-s4-dist-light.svg">
+  <img alt="Wuthering Waves Afterglow Coral and 4+1 to 6+1 Distribution" src="./assets/afterglow-coral-s4-dist-dark.svg">
+</picture>
 
 ### 4.1 Pulls Needed for 1 Waveband (`360`) & 2 Wavebands (`720`)
 
