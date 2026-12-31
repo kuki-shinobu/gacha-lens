@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ENDFIELD_METADATA } from '@gacha-lens/endfield';
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<BaseLayout
+  title="Overview"
+  description="Exact gacha probability math, Markov-chain verification, and Americas/Europe USD value analysis for Arknights: Endfield and Wuthering Waves."
+  active="home"
+>
+  <section class="hero">
+    <h1>Exact Gacha Math &amp; Value Analysis</h1>
+    <p class="hero-lead">
+      Verified per-pull probability distributions, exact 2D Markov pity solvers, and transparent USD
+      shop pack valuation. Every formula below compiles directly from our audited Markdown specs with
+      bilingual English / Chinese (中文) terminology.
+    </p>
+  </section>
+
+  <h2 class="section-heading">Verified Probability Specs</h2>
+  <section class="card-grid" aria-label="Game math guides">
+    <a class="game-card" href={`${base}endfield/math/`}>
+      <span class="card-meta">{ENDFIELD_METADATA.region} · {ENDFIELD_METADATA.currency}</span>
+      <h2>{ENDFIELD_METADATA.nameEn} ({ENDFIELD_METADATA.nameZh})</h2>
+      <p>
+        Exact 6★-overrides-5★ 2D Markov chain, 120-pull spark, 30-pull Urgent Recruitment (加急招募),
+        60-pull Dossier (寻访情报书), Arsenal Issue (武库申领), and Bond Quota (保障配额) cashback.
+      </p>
+      <div class="card-stats">
+        <span><strong>53.90</strong> avg 6★</span>
+        <span><strong>71.71</strong> net featured (<strong>65.71</strong> w/ 保障配额)</span>
+        <span><strong>5.55</strong> weapon Issues</span>
+      </div>
+    </a>
+
+    <a class="game-card" href={`${base}wuwa/math/`}>
+      <span class="card-meta">Post-1.0 · 15M-Pull Empirical Audit</span>
+      <h2>Wuthering Waves (鸣潮)</h2>
+      <p>
+        Standalone 3-stage soft-pity hazard (66 / 71 / 76 / 79), 5★-overrides-4★ priority, 100%
+        weapon guarantee, and 1M-trial Afterglow Coral (余波珊瑚) 4+1 → 6+1 confidence intervals.
+      </p>
+      <div class="card-stats">
+        <span><strong>54.10</strong> avg 5★</span>
+        <span><strong>81.15</strong> featured Resonator</span>
+        <span><strong>558</strong> avg pulls for 2 chains</span>
+      </div>
+    </a>
+  </section>
+
+  <h2 class="section-heading">Build Roadmap (Incremental PRs)</h2>
+  <section class="roadmap-list" aria-label="Project build roadmap">
+    <div class="roadmap-item">
+      <span class="roadmap-tag live">Live · PR #1–#2</span>
+      <h3>Math Docs &amp; KaTeX Site</h3>
+      <p>Single-source Markdown specs rendered with KaTeX, adaptive dark/light SVGs, and per-PR HTML previews.</p>
+    </div>
+    <div class="roadmap-item">
+      <span class="roadmap-tag">Next · PR #3–#4</span>
+      <h3>Exact TypeScript Engine</h3>
+      <p>Game-agnostic 2D Markov solver, exact banner DP, seeded Monte Carlo, and Endfield benchmark tests.</p>
+    </div>
+    <div class="roadmap-item">
+      <span class="roadmap-tag">Planned · PR #5–#6</span>
+      <h3>USD Pack Optimizer</h3>
+      <p>Americas/Europe USD shop catalog, weapon-weight slider, and Bond Quota / Arsenal Ticket valuation.</p>
+    </div>
+    <div class="roadmap-item">
+      <span class="roadmap-tag">Planned · PR #7</span>
+      <h3>Browser Sim &amp; Pull Analyzer</h3>
+      <p>Web Worker Monte Carlo simulator plus 100% local JSON/CSV pull-history luck scorer.</p>
+    </div>
+  </section>
+</BaseLayout>
