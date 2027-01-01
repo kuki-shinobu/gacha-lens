@@ -138,6 +138,13 @@ describe('@gacha-lens/endfield seeded Monte Carlo consistency', () => {
     expect(combo.netExtraIssuesNeeded.mean).toBeGreaterThan(1.8);
     expect(combo.netExtraIssuesNeeded.mean).toBeLessThan(3.0);
     expect(combo.probBothWithinBudget(120, 15840)).toBe(1);
+
+    const outcome = combo.summarizeBudgetOutcome(120, 2 * 1980);
+    expect(outcome.charSuccessProb).toBe(1);
+    expect(outcome.jointSuccessProb).toBeGreaterThan(0.4);
+    expect(outcome.jointSuccessProb).toBeLessThan(0.75);
+    expect(outcome.meanLeftoverCharPulls).toBeGreaterThan(25);
+    expect(outcome.meanLeftoverIssues).toBeGreaterThan(0);
   });
 });
 

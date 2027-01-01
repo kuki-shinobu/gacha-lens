@@ -400,6 +400,19 @@ export interface EndfieldCombinedSimOptions {
   readonly seed?: number;
 }
 
+export interface EndfieldCombinedBudgetOutcome {
+  readonly jointSuccessProb: number;
+  readonly charSuccessProb: number;
+  /** Mean unused char pulls among runs that achieved BOTH targets. */
+  readonly meanLeftoverCharPulls: number;
+  /** Mean unused Arsenal Tickets among runs that achieved BOTH targets. */
+  readonly meanLeftoverAt: number;
+  /** Mean unused 10x Weapon Issues among runs that achieved BOTH targets. */
+  readonly meanLeftoverIssues: number;
+  /** Mean missing 10x Issues among runs where Operator succeeded but Weapon fell short. */
+  readonly meanWeaponShortfallIssues: number;
+}
+
 export interface EndfieldCombinedSimResult {
   readonly trials: number;
   readonly targetOperatorCopies: number;
@@ -417,6 +430,11 @@ export interface EndfieldCombinedSimResult {
   readonly probBothWithinBudget: (charPullBudget: number, startingAt: number) => number;
   /** Marginal CDF of net extra 10x Issues needed (beyond char-pull AT byproduct). */
   readonly probExtraIssuesWithin: (extraIssues: number) => number;
+  /** Detailed leftover & shortfall breakdown under strict-stop strategy for a given budget. */
+  readonly summarizeBudgetOutcome: (
+    charPullBudget: number,
+    startingAt: number,
+  ) => EndfieldCombinedBudgetOutcome;
 }
 
 /**
@@ -608,6 +626,46 @@ export function simulateEndfieldCombined(
     return lo / sortedExtraIssues.length;
   };
 
+  const summarizeBudgetOutcome = (
+    charPullBudget: number,
+    startingAt: number,
+  ): EndfieldCombinedBudgetOutcome => {
+    let charOk = 0;
+    let bothOk = 0;
+    let sumLeftoverChar = 0;
+    let sumLeftoverAt = 0;
+    let wpnFailCount = 0;
+    let sumWpnShortfallAt = 0;
+
+    for (let i = 0; i < trials; i++) {
+      const cp = charPullsArr[i] ?? Infinity;
+      if (cp <= charPullBudget) {
+        charOk++;
+        const neededAt = (wpnIssuesArr[i] ?? 0) * atPerIssue;
+        const totalAt = startingAt + (atEarnedArr[i] ?? 0);
+        if (totalAt >= neededAt) {
+          bothOk++;
+          sumLeftoverChar += charPullBudget - cp;
+          sumLeftoverAt += totalAt - neededAt;
+        } else {
+          wpnFailCount++;
+          sumWpnShortfallAt += neededAt - totalAt;
+        }
+      }
+    }
+
+    const meanLeftoverAt = bothOk > 0 ? sumLeftoverAt / bothOk : 0;
+    return {
+      jointSuccessProb: bothOk / trials,
+      charSuccessProb: charOk / trials,
+      meanLeftoverCharPulls: bothOk > 0 ? sumLeftoverChar / bothOk : 0,
+      meanLeftoverAt,
+      meanLeftoverIssues: meanLeftoverAt / atPerIssue,
+      meanWeaponShortfallIssues:
+        wpnFailCount > 0 ? sumWpnShortfallAt / wpnFailCount / atPerIssue : 0,
+    };
+  };
+
   return {
     trials,
     targetOperatorCopies: targetOp,
@@ -620,6 +678,7 @@ export function simulateEndfieldCombined(
     bondQuotaPulls: summarizeSamples(bqPullsArr),
     probBothWithinBudget,
     probExtraIssuesWithin,
+    summarizeBudgetOutcome,
   };
 }
 

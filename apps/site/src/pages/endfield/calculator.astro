@@ -189,9 +189,24 @@ const base = import.meta.env.BASE_URL.endsWith('/')
               <input id="ef-cb-start-issues" type="number" min="0" max="80" step="0.5" value="2" />
             </div>
           </div>
-          <span class="field-hint" style="display:block;margin-bottom:0.85rem;">
-            Char pulls automatically generate Arsenal Tickets (武库配额) that are added to your Saved Weapon Issues.
-          </span>
+          <div class="field-label-row" style="margin-bottom:0.85rem;">
+            <span class="field-hint">Strategy: <strong>Strict Stop</strong> (unused char pulls are saved, not burned for AT)</span>
+            <span class="tip-wrap" id="ef-cb-tip-wrap">
+              <button
+                id="ef-cb-tip-btn"
+                class="info-tip"
+                type="button"
+                aria-expanded="false"
+                aria-controls="ef-cb-tip-pop"
+                aria-label="Explain Op + Sig Weapon strict-stop strategy"
+              >?</button>
+              <span id="ef-cb-tip-pop" class="tip-popover" role="tooltip">
+                <strong>Strict-stop rule:</strong> Stops pulling the Operator banner immediately upon hitting your target copy.
+                Only Arsenal Tickets earned from those operator pulls are added to your Saved Weapon Issues — leftover char pulls are <strong>saved</strong>, not spent purely to farm extra AT.
+                If <code>Saved AT + Char-Pull AT &lt; Weapon AT needed</code>, that trial counts as a fail.
+              </span>
+            </span>
+          </div>
         </div>
 
         <button id="ef-sim-rerun" class="primary-btn" type="button">Re-run Simulation (New Seed)</button>
@@ -372,13 +387,14 @@ const base = import.meta.env.BASE_URL.endsWith('/')
       type EndfieldWeaponPityModel,
     } from '@gacha-lens/endfield';
     import type { ValuedPack } from '@gacha-lens/core';
-    import { renderBarSvg, renderCdfSvg } from '../../lib/charts';
+    import { mountBarChart, mountCdfChart } from '../../lib/charts';
 
     const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
 
     // Click-to-toggle popover tooltips (never triggers adjacent <select>)
     const tipPairs = [
       { wrap: $('ef-wp-tip-wrap'), btn: $<HTMLButtonElement>('ef-wp-tip-btn') },
+      { wrap: $('ef-cb-tip-wrap'), btn: $<HTMLButtonElement>('ef-cb-tip-btn') },
       { wrap: $('ef-dossier-tip-wrap'), btn: $<HTMLButtonElement>('ef-dossier-tip-btn') },
     ];
     for (const { wrap, btn } of tipPairs) {
@@ -514,18 +530,36 @@ const base = import.meta.env.BASE_URL.endsWith('/')
           $('ef-kpi-side-sub').textContent = `${Math.round(exact.expectedArsenalTickets).toLocaleString()} AT · +${sim.bondQuotaPulls.mean.toFixed(1)} BQ pulls`;
 
           const pts = exact.cdf.map((cdf, x) => ({ x, cdf }));
-          $('ef-sim-chart').innerHTML = renderCdfSvg(pts, {
+          mountCdfChart($('ef-sim-chart'), pts, {
             title: 'Exact Cumulative Probability vs. Paid Pulls (Chartered Headhunting)',
             xLabel: 'Additional Paid Pulls',
             yLabel: 'Cumulative Probability',
             markerValue: budget,
             markerLabel: `${budget} pulls: ${(probInBudget * 100).toFixed(1)}%`,
+            xMin: 0,
+            xMax: exact.cdf.length - 1,
+            hoverStep: 1,
+            evalCdfAt: (x) => {
+              const k = Math.round(x);
+              return k >= exact.cdf.length ? 1 : (exact.cdf[Math.max(0, k)] ?? 0);
+            },
+            formatHover: (x, cdf) => {
+              const k = Math.round(x);
+              return {
+                line1: `${k} pulls (${(k * 500).toLocaleString()} Oroberyl)`,
+                line2: `Chance to hit UP: ${(cdf * 100).toFixed(2)}%`,
+              };
+            },
           });
 
+          const leftover = Math.max(0, budget - exact.meanGrossPulls);
           $('ef-sim-notes').innerHTML =
             `<strong>Milestones:</strong> Hit ≤ 80 pulls: <strong>${(exact.probHitBy80 * 100).toFixed(1)}%</strong> · ` +
             `Reach 120 Spark: <strong>${(exact.probHitSpark120 * 100).toFixed(1)}%</strong> · ` +
-            `Trigger 60-pull Dossier: <strong>${(exact.probTriggerDossier * 100).toFixed(1)}%</strong>.`;
+            `Trigger 60-pull Dossier: <strong>${(exact.probTriggerDossier * 100).toFixed(1)}%</strong>.` +
+            (budget > exact.meanGrossPulls
+              ? `<br /><strong>Leftover on avg:</strong> ~<strong>${leftover.toFixed(1)}</strong> char pulls left · <strong>${Math.round(exact.expectedArsenalTickets).toLocaleString()} AT (${exact.expectedWeaponIssues.toFixed(2)} Issues)</strong> · <strong>+${sim.bondQuotaPulls.mean.toFixed(1)}</strong> Bond Quota pulls.`
+              : '');
         } else {
           const sim = simulateEndfieldOperator({
             targetCopies,
@@ -548,17 +582,27 @@ const base = import.meta.env.BASE_URL.endsWith('/')
           $('ef-kpi-side-sub').textContent = `${Math.round(sim.arsenalTickets.mean).toLocaleString()} AT · +${sim.bondQuotaPulls.mean.toFixed(1)} BQ pulls`;
 
           const xMax = Math.max(budget, Math.ceil(sim.paidPulls.p975 / 10) * 10);
-          const step = Math.max(1, Math.round(xMax / 80));
+          const step = Math.max(1, Math.round(xMax / 100));
           const pts: { x: number; cdf: number }[] = [];
           for (let x = 0; x <= xMax; x += step) {
             pts.push({ x, cdf: sim.probWithinPulls(x) });
           }
-          $('ef-sim-chart').innerHTML = renderCdfSvg(pts, {
+          if (pts[pts.length - 1]?.x !== xMax) pts.push({ x: xMax, cdf: sim.probWithinPulls(xMax) });
+
+          mountCdfChart($('ef-sim-chart'), pts, {
             title: `Simulated Cumulative Probability for ${targetCopies} Featured Copies (incl. 120 Spark & 240 Tokens)`,
             xLabel: 'Additional Paid Pulls',
             yLabel: 'Cumulative Probability',
             markerValue: budget,
             markerLabel: `${budget} pulls: ${(probInBudget * 100).toFixed(1)}%`,
+            xMin: 0,
+            xMax,
+            hoverStep: 1,
+            evalCdfAt: (x) => sim.probWithinPulls(Math.round(x)),
+            formatHover: (x, cdf) => ({
+              line1: `${Math.round(x)} pulls (${(Math.round(x) * 500).toLocaleString()} Oroberyl)`,
+              line2: `Chance for ${targetCopies} copies: ${(cdf * 100).toFixed(1)}%`,
+            }),
           });
 
           $('ef-sim-notes').innerHTML =
@@ -590,17 +634,24 @@ const base = import.meta.env.BASE_URL.endsWith('/')
             bars.push({
               label: `Iss ${i}`,
               value: exact.issuePmf[i] ?? 0,
+              cumulative: exact.issueCdf[i] ?? 0,
               highlight: i <= budget,
+              tooltipTitle: `Issue ${i} (${(i * 1980).toLocaleString()} AT)`,
             });
           }
-          $('ef-sim-chart').innerHTML = renderBarSvg(
+          mountBarChart(
+            $('ef-sim-chart'),
             bars,
             `Exact Hit Probability per 10× Issue (Highlighted ≤ Budget of ${budget} Issues)`,
             'Arsenal Issue Number (1,980 AT each)',
           );
+          const leftoverIssues = Math.max(0, budget - exact.meanIssues);
           $('ef-sim-notes').innerHTML =
             `<strong>Weapon rules:</strong> Flat 4% 6★ (25% featured = 1%/weapon), 4-Issue 6★ pity, 8-Issue featured spark (15,840 AT). ` +
-            `Long-run 6★ rate: <strong>${(exact.overallSixStarRate * 100).toFixed(3)}%</strong>. Weapon pulls generate <strong>0 Bond Quota</strong>.`;
+            `Long-run 6★ rate: <strong>${(exact.overallSixStarRate * 100).toFixed(3)}%</strong>. Weapon pulls generate <strong>0 Bond Quota</strong>.` +
+            (budget > exact.meanIssues
+              ? `<br /><strong>Leftover on avg:</strong> ~<strong>${leftoverIssues.toFixed(2)} Issues (${Math.round(leftoverIssues * 1980).toLocaleString()} AT)</strong> saved.`
+              : '');
         } else {
           const sim = simulateEndfieldWeapon({
             targetCopies,
@@ -623,18 +674,26 @@ const base = import.meta.env.BASE_URL.endsWith('/')
           for (let x = 0; x <= xMax; x++) {
             pts.push({ x, cdf: sim.probWithinIssues(x) });
           }
-          $('ef-sim-chart').innerHTML = renderCdfSvg(pts, {
+          mountCdfChart($('ef-sim-chart'), pts, {
             title: `Cumulative Probability for ${targetCopies} Featured Weapons (incl. Issue 8 Spark & 18/34/50 Milestones)`,
             xLabel: '10× Arsenal Issues',
             yLabel: 'Cumulative Probability',
             markerValue: budget,
             markerLabel: `${budget} Issues: ${(probInBudget * 100).toFixed(1)}%`,
+            xMin: 0,
+            xMax,
+            hoverStep: 1,
+            evalCdfAt: (x) => sim.probWithinIssues(Math.round(x)),
+            formatHover: (x, cdf) => ({
+              line1: `${Math.round(x)} Issues (${(Math.round(x) * 1980).toLocaleString()} AT)`,
+              line2: `Chance for ${targetCopies} weapons: ${(cdf * 100).toFixed(1)}%`,
+            }),
           });
           $('ef-sim-notes').innerHTML =
             `<strong>Milestones modeled:</strong> 8-Issue featured spark plus automatic featured weapon copies at Issues 18, 34, 50, …`;
         }
       } else {
-        // Coupled Operator + Signature Weapon (crediting char-pull AT directly to Arsenal Issues)
+        // Coupled Operator + Signature Weapon (strict-stop strategy)
         const targetOp = Number($<HTMLSelectElement>('ef-cb-op-copies').value) || 1;
         const targetWpn = Number($<HTMLSelectElement>('ef-cb-wp-copies').value) || 1;
         const startPity6 = Math.min(79, Math.max(0, Number($<HTMLInputElement>('ef-cb-pity').value) || 0));
@@ -653,15 +712,15 @@ const base = import.meta.env.BASE_URL.endsWith('/')
           seed,
         });
 
-        const jointProb = sim.probBothWithinBudget(charBudget, savedAt);
+        const outcome = sim.summarizeBudgetOutcome(charBudget, savedAt);
         const fundedIssues = sim.atFromOperatorPulls.mean / 1980;
         const selfFundedProb = sim.probExtraIssuesWithin(0);
 
         $('ef-sim-heading').textContent = `Coupled Target: P${targetOp - 1} Op + P${targetWpn - 1} Sig Weapon`;
-        $('ef-sim-badge').textContent = `Coupled MC (${sim.trials.toLocaleString()} trials)`;
+        $('ef-sim-badge').textContent = `Strict-Stop MC (${sim.trials.toLocaleString()} trials)`;
         $('ef-kpi-prob-label').textContent = 'Get BOTH in Budget';
-        $('ef-kpi-prob').textContent = `${(jointProb * 100).toFixed(1)}%`;
-        $('ef-kpi-prob-sub').textContent = `${charBudget} char pulls + ${savedIssues} saved Issues`;
+        $('ef-kpi-prob').textContent = `${(outcome.jointSuccessProb * 100).toFixed(1)}%`;
+        $('ef-kpi-prob-sub').textContent = `Op OK ${(outcome.charSuccessProb * 100).toFixed(1)}% · strict stop`;
 
         $('ef-kpi-mean-label').textContent = 'Char Pulls Needed';
         $('ef-kpi-mean').textContent = `${sim.paidCharPulls.mean.toFixed(1)} pulls`;
@@ -677,12 +736,12 @@ const base = import.meta.env.BASE_URL.endsWith('/')
 
         const xMax = Math.max(savedIssues + 1, Math.ceil(sim.netExtraIssuesNeeded.p975));
         const pts: { x: number; cdf: number }[] = [];
-        const steps = 40;
+        const steps = 60;
         for (let i = 0; i <= steps; i++) {
           const x = (xMax * i) / steps;
           pts.push({ x, cdf: sim.probExtraIssuesWithin(x) });
         }
-        $('ef-sim-chart').innerHTML = renderCdfSvg(pts, {
+        mountCdfChart($('ef-sim-chart'), pts, {
           title: 'Cumulative Probability vs. Saved Weapon Issues Needed (After Crediting Char-Pull AT)',
           xLabel: 'Extra Saved 10× Weapon Issues Needed (1,980 AT each)',
           yLabel: 'Probability Weapon Is Covered',
@@ -690,13 +749,27 @@ const base = import.meta.env.BASE_URL.endsWith('/')
           markerLabel: `${savedIssues} saved Issues: ${(sim.probExtraIssuesWithin(savedIssues) * 100).toFixed(1)}%`,
           xMin: 0,
           xMax,
+          hoverStep: 0.1,
+          evalCdfAt: (x) => sim.probExtraIssuesWithin(x),
+          formatHover: (x, cdf) => ({
+            line1: `${x.toFixed(1)} saved Issues (${Math.round(x * 1980).toLocaleString()} AT)`,
+            line2: `Weapon covered: ${(cdf * 100).toFixed(1)}%`,
+          }),
         });
 
+        const leftoverLine =
+          outcome.jointSuccessProb > 0
+            ? `<strong>Leftover on successful runs:</strong> avg <strong>+${outcome.meanLeftoverCharPulls.toFixed(1)} char pulls</strong> + <strong>+${outcome.meanLeftoverIssues.toFixed(2)} Issues (${Math.round(outcome.meanLeftoverAt).toLocaleString()} AT)</strong> + <strong>+${sim.bondQuotaPulls.mean.toFixed(1)}</strong> Bond Quota pulls saved.`
+            : `<strong>No runs succeeded in this budget</strong> — raise Char Pulls or Saved Weapon Issues.`;
+        const failLine =
+          outcome.meanWeaponShortfallIssues > 0
+            ? ` On runs where Op succeeds but Weapon falls short, avg gap is <strong>${outcome.meanWeaponShortfallIssues.toFixed(2)} Issues</strong>.`
+            : '';
+
         $('ef-sim-notes').innerHTML =
-          `<strong>How char pulls fund weapons:</strong> Your operator pulls generate an average of <strong>${Math.round(sim.atFromOperatorPulls.mean).toLocaleString()} AT (${fundedIssues.toFixed(2)} Issues)</strong> ` +
-          `plus <strong>+${sim.bondQuotaPulls.mean.toFixed(1)}</strong> Bond Quota pulls. ` +
-          `Weapon is 100% self-funded (0 extra AT) <strong>${(selfFundedProb * 100).toFixed(1)}%</strong> of the time; ` +
-          `saving <strong>${Math.ceil(sim.netExtraIssuesNeeded.p90 * 10) / 10} Issues (~${Math.round(sim.netExtraAtNeeded.p90).toLocaleString()} AT)</strong> covers 90% of runs.`;
+          `<strong>Strict-stop funding:</strong> Operator pulls generate <strong>${Math.round(sim.atFromOperatorPulls.mean).toLocaleString()} AT (${fundedIssues.toFixed(2)} Issues)</strong> on average (` +
+          `100% self-funded <strong>${(selfFundedProb * 100).toFixed(1)}%</strong> of the time; P90 extra needed: <strong>${sim.netExtraIssuesNeeded.p90.toFixed(1)} Issues</strong>).` +
+          `<br />${leftoverLine}${failLine}`;
       }
     }
 

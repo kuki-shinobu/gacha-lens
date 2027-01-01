@@ -266,7 +266,7 @@ const base = import.meta.env.BASE_URL.endsWith('/')
       type WuwaPackMetrics,
     } from '@gacha-lens/wuwa';
     import type { ValuedPack } from '@gacha-lens/core';
-    import { renderCdfSvg } from '../../lib/charts';
+    import { mountCdfChart } from '../../lib/charts';
 
     const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
 
@@ -364,21 +364,31 @@ const base = import.meta.env.BASE_URL.endsWith('/')
       $('ww-kpi-coral').textContent = `${sim.coralEarned.mean.toFixed(0)} coral`;
       $('ww-kpi-coral-sub').textContent =
         maxWavebandsToBuy > 0 && targetChar > 1
-          ? `Avg ${sim.wavebandsBought.mean.toFixed(2)} Wavebands bought`
+          ? `Avg ${sim.wavebandsBought.mean.toFixed(2)} Wavebands · ${sim.finalCoral.mean.toFixed(0)} left`
           : `P(≥360): ${(sim.probReach360Coral * 100).toFixed(1)}% · P(≥720): ${(sim.probReach720Coral * 100).toFixed(1)}%`;
 
       const xMax = Math.max(budget, Math.ceil(sim.totalPulls.p975 / 10) * 10);
-      const step = Math.max(1, Math.round(xMax / 80));
+      const step = Math.max(1, Math.round(xMax / 100));
       const pts: { x: number; cdf: number }[] = [];
       for (let x = 0; x <= xMax; x += step) {
         pts.push({ x, cdf: sim.probWithinPulls(x) });
       }
-      $('ww-sim-chart').innerHTML = renderCdfSvg(pts, {
+      if (pts[pts.length - 1]?.x !== xMax) pts.push({ x: xMax, cdf: sim.probWithinPulls(xMax) });
+
+      mountCdfChart($('ww-sim-chart'), pts, {
         title: `Cumulative Completion Probability for ${targetLabel} (Post-1.0 Soft Pity + Afterglow Coral)`,
         xLabel: 'Total Convene Pulls (Radiant + Forging)',
         yLabel: 'Cumulative Probability',
         markerValue: budget,
         markerLabel: `${budget} pulls: ${(probInBudget * 100).toFixed(1)}%`,
+        xMin: 0,
+        xMax,
+        hoverStep: 1,
+        evalCdfAt: (x) => sim.probWithinPulls(Math.round(x)),
+        formatHover: (x, cdf) => ({
+          line1: `${Math.round(x)} pulls (${(Math.round(x) * 160).toLocaleString()} Astrite)`,
+          line2: `Chance to reach ${targetLabel}: ${(cdf * 100).toFixed(1)}%`,
+        }),
       });
 
       const rawMean =
@@ -386,9 +396,12 @@ const base = import.meta.env.BASE_URL.endsWith('/')
         (targetWeapon > 0 ? solveWuwaFeaturedWeapon(targetWeapon, startWeaponPity5).mean : 0);
       const savedPulls = Math.max(0, rawMean - sim.totalPulls.mean);
       const savedUsd = savedPulls * (99.99 / (8080 / 160));
+      const avgLeftoverPulls = Math.max(0, budget - sim.totalPulls.mean);
 
       const notes: string[] = [
         `<strong>Exact raw mean (no Wavebands):</strong> ${rawMean.toFixed(1)} pulls.`,
+        `<strong>Leftover after ${targetLabel}:</strong> avg <strong>${sim.finalCoral.mean.toFixed(0)} Afterglow Coral</strong> left` +
+          (budget > sim.totalPulls.mean ? ` (+~<strong>${avgLeftoverPulls.toFixed(1)}</strong> pulls below budget).` : '.'),
         `<strong>Coral milestones (incl. ${startCoral} start coral):</strong> P(≥ 360) = <strong>${(sim.probReach360Coral * 100).toFixed(1)}%</strong>, P(≥ 720) = <strong>${(sim.probReach720Coral * 100).toFixed(1)}%</strong>.`,
       ];
       if (savedPulls >= 5) {
