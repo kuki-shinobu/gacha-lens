@@ -19,7 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        if: github.event.action != 'closed'
+        with:
+          ref: ${{ github.event.action == 'closed' && github.event.pull_request.base.ref || '' }}
 
       - uses: pnpm/action-setup@v4
         if: github.event.action != 'closed'
