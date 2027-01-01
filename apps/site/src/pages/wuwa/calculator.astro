@@ -516,23 +516,19 @@ const base = import.meta.env.BASE_URL.endsWith('/')
 
       const bucketSpecs: Array<{
         title: string;
-        range: string;
         packs: ValuedPack<WuwaPackMetrics>[];
         skipped?: boolean;
       }> = [
         {
-          title: 'Tier 1 · Monthly Pass',
-          range: '$0.27/pull',
+          title: 'Monthly Pass',
           packs: eligibleWith2x.filter((p) => p.id === 'lunite_subscription'),
         },
         {
-          title: 'Tier 2 · Weekly Pass',
-          range: '$0.70/pull',
+          title: 'Weekly Pass',
           packs: eligibleWith2x.filter((p) => p.id === 'weekly_subscription'),
         },
         {
-          title: 'Tier 3 · Anniversary Packs & Insider BP',
-          range: '$0.99 – $1.08/pull',
+          title: 'Anniv. + Insider BP',
           packs: eligibleWith2x.filter(
             (p) =>
               p.id === 'anniversary_micro_199' ||
@@ -541,24 +537,20 @@ const base = import.meta.env.BASE_URL.endsWith('/')
           ),
         },
         {
-          title: 'Tier 4 · All 6 Initial 2× Lunite Top-Ups',
-          range: '$1.21 – $1.33/pull',
+          title: 'Initial 2× Top-Ups (6)',
           packs: eligibleWith2x.filter((p) => p.meta.pack.category === 'topup_first'),
           skipped: usedFirst,
         },
         {
-          title: 'Tier 5 · $9.99 Per-Phase Bundles (Radiant + Forging)',
-          range: '$1.33/pull',
+          title: 'Per-Phase Bundles',
           packs: eligibleWith2x.filter((p) => p.id === 'radiant_999' || p.id === 'forging_999'),
         },
         {
-          title: 'Tier 6 · $19.99 Monthly & $39.99 Special Mega',
-          range: '$1.52/pull',
+          title: 'Monthly + Special Mega',
           packs: eligibleWith2x.filter((p) => p.id === 'monthly_1999' || p.id === 'special_mega_3999'),
         },
         {
-          title: 'Tier 7 · $29.99 Large Radiant Bundle',
-          range: '$1.65/pull',
+          title: 'Large Radiant Bundle',
           packs: eligibleWith2x.filter((p) => p.id === 'radiant_2999'),
         },
       ];
@@ -567,21 +559,32 @@ const base = import.meta.env.BASE_URL.endsWith('/')
       let cumPulls = 0;
       const bucketRows: string[] = [];
 
+      const SHORT_BUCKET_NAMES: Record<string, string> = {
+        lunite_subscription: 'Monthly Pass',
+        weekly_subscription: 'Weekly Pass',
+        anniversary_micro_199: 'Anniv. Micro',
+        anniversary_collection_1999: 'Anniv. Collection',
+        pioneer_podcast_insider: 'Insider BP',
+        special_mega_3999: 'Special Mega',
+      };
+      const shortBucketLabel = (p: ValuedPack<WuwaPackMetrics>) =>
+        SHORT_BUCKET_NAMES[p.id] ??
+        localizeRotatingName(p.id, p.nameEn, p.nameZh, eraIdx).en.replace(/\s*\([^)]*\)/g, '');
+
       for (const b of bucketSpecs) {
         if (b.packs.length === 0) continue;
         const s = sumPacks(b.packs);
-        const packLabels = b.packs
-          .map((p) => {
-            const loc = localizeRotatingName(p.id, p.nameEn, p.nameZh, eraIdx);
-            return p.meta.pack.category === 'topup_first'
-              ? `$${p.priceUsd.toFixed(2)}`
-              : `${loc.en} ($${p.priceUsd.toFixed(2)})`;
-          })
-          .join(' · ');
+        const isFirstGroup = b.packs.every((p) => p.meta.pack.category === 'topup_first');
+        const rowTitle =
+          b.packs.length === 1 && !isFirstGroup ? shortBucketLabel(b.packs[0]!) : b.title;
+        const subHtml =
+          b.packs.length > 1 && !isFirstGroup
+            ? `<div class="bucket-sub">${b.packs.map(shortBucketLabel).join(' · ')}</div>`
+            : '';
 
         if (b.skipped) {
           bucketRows.push(`<tr class="bucket-skipped">
-            <td><strong>${b.title}</strong><div style="font-size:0.76rem;color:var(--muted)">Already used — skipped in cumulative totals</div></td>
+            <td><strong>${rowTitle}</strong><div class="bucket-sub">Skipped (used)</div></td>
             <td class="num">$${s.usd.toFixed(2)}</td>
             <td class="num">${s.pulls.toFixed(1)}</td>
             <td class="num">$${s.rate.toFixed(2)}</td>
@@ -593,44 +596,38 @@ const base = import.meta.env.BASE_URL.endsWith('/')
           cumPulls += s.pulls;
           const cumRate = cumPulls > 0 ? cumUsd / cumPulls : Infinity;
           bucketRows.push(`<tr class="in-plan">
-            <td>
-              <strong>${b.title}</strong> <span class="badge">${b.range}</span>
-              <div style="font-size:0.76rem;color:var(--muted);margin-top:0.2rem">${packLabels}</div>
-            </td>
+            <td><strong>${rowTitle}</strong>${subHtml}</td>
             <td class="num">+$${s.usd.toFixed(2)}</td>
             <td class="num">+${s.pulls.toFixed(1)}</td>
             <td class="num"><strong>$${s.rate.toFixed(2)}</strong></td>
-            <td class="num"><strong>$${cumUsd.toFixed(2)}</strong><div style="font-size:0.75rem;color:var(--muted)">${cumPulls.toFixed(1)} pulls</div></td>
+            <td class="num"><strong>$${cumUsd.toFixed(2)}</strong><div class="bucket-sub">${cumPulls.toFixed(1)} pulls</div></td>
             <td class="num"><strong>$${cumRate.toFixed(2)}</strong></td>
           </tr>`);
         }
       }
 
-      // Tier 8: Unlimited Repeat $99.99 step
+      // Unlimited Repeat $99.99 step
       const rep99Usd = 99.99;
       const rep99Pulls = 8080 / 160;
       const after1RepUsd = cumUsd + rep99Usd;
       const after1RepPulls = cumPulls + rep99Pulls;
       bucketRows.push(`<tr>
-        <td>
-          <strong>Tier 8 · Repeat $99.99 Top-Up (Unlimited)</strong> <span class="badge warn">$1.98/pull</span>
-          <div style="font-size:0.76rem;color:var(--muted);margin-top:0.2rem">Only after clearing Tiers 1–7 · +$99.99 (+50.5 pulls) per repeat</div>
-        </td>
+        <td><strong>Repeat $99.99 (∞)</strong></td>
         <td class="num">+$99.99</td>
         <td class="num">+50.5</td>
         <td class="num">$1.98</td>
-        <td class="num">$${after1RepUsd.toFixed(2)}<div style="font-size:0.75rem;color:var(--muted)">${after1RepPulls.toFixed(1)} pulls</div></td>
+        <td class="num">$${after1RepUsd.toFixed(2)}<div class="bucket-sub">${after1RepPulls.toFixed(1)} pulls</div></td>
         <td class="num">$${(after1RepUsd / after1RepPulls).toFixed(2)}</td>
       </tr>`);
 
-      $('ww-buckets-table').innerHTML = `<table class="calc-table">
+      $('ww-buckets-table').innerHTML = `<table class="calc-table bucket-table">
         <thead><tr>
-          <th>Spending Bucket (Buy Top-Down)</th>
-          <th class="num">Tier $</th>
-          <th class="num">Tier Pulls</th>
-          <th class="num">Tier $/pull</th>
-          <th class="num">Cumulative</th>
-          <th class="num">Blended $/pull</th>
+          <th>Buy Order</th>
+          <th class="num">Cost</th>
+          <th class="num">Pulls</th>
+          <th class="num">$/pull</th>
+          <th class="num">Cumul.</th>
+          <th class="num">Avg</th>
         </tr></thead>
         <tbody>${bucketRows.join('')}</tbody>
       </table>`;

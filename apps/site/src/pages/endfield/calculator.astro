@@ -890,16 +890,34 @@ const base = import.meta.env.BASE_URL.endsWith('/')
       let currentGroup: ValuedPack<EndfieldPackMetrics>[] = [];
       let groupAnchorRate = 0;
 
+      const SHORT_PACK_NAMES: Record<string, string> = {
+        monthly_pass: 'Monthly Pass',
+        protocol_customized: 'Protocol Customized',
+        version_collection_2999: 'Version Collection',
+        grand_vision_arsenal: 'Grand Vision Arsenal',
+        all_rounder_bundle: 'All Rounder Bundle',
+        banner_hh_1499: 'Banner HH Bundle',
+        companionship_1499: 'Companionship Bundle',
+        protocol_flow_1999: 'Protocol Flow',
+        value_at_1399: 'Value AT Pack',
+        discount_at_1999: 'Discount AT',
+        loaded_at_4499: 'Loaded AT',
+        standard_at_2499: 'Standard AT',
+      };
+      const shortName = (p: ValuedPack<EndfieldPackMetrics>) =>
+        SHORT_PACK_NAMES[p.id] ?? p.nameEn.replace(/\s*\([^)]*\)/g, '');
+
       const flushGroup = () => {
         if (currentGroup.length === 0) return;
         const s = sumPacks(currentGroup);
         const first = currentGroup[0]!;
+        const qFirst = packQty(first);
         const title =
           currentGroup.length === 1
-            ? first.nameEn
+            ? `${qFirst > 1 ? `${qFirst}× ` : ''}${shortName(first)}`
             : first.meta.pack.category === 'bundle_at'
-              ? 'Pure AT Packs (Tiered Ladder)'
-              : 'Limited & Hybrid Bundles';
+              ? 'AT Pack Ladder'
+              : 'Limited Bundles';
         dynamicBuckets.push({
           sortRate: s.rate,
           title,
@@ -930,7 +948,7 @@ const base = import.meta.env.BASE_URL.endsWith('/')
         const fs = sumPacks(firstPacks);
         dynamicBuckets.push({
           sortRate: fs.rate,
-          title: 'All 6 Initial 3×/2× Origeometry Top-Ups',
+          title: `Initial 3×/2× Top-Ups (${firstPacks.length})`,
           packs: firstPacks,
           skipped: usedFirst,
         });
@@ -942,27 +960,22 @@ const base = import.meta.env.BASE_URL.endsWith('/')
       let cumPulls = 0;
       const bucketRows: string[] = [];
 
-      dynamicBuckets.forEach((b, idx) => {
+      for (const b of dynamicBuckets) {
         const s = sumPacks(b.packs);
-        const minR = Math.min(...b.packs.map((p) => p.usdPerPull));
-        const maxR = Math.max(...b.packs.map((p) => p.usdPerPull));
-        const rangeLabel =
-          Math.abs(maxR - minR) < 0.015
-            ? `$${s.rate.toFixed(2)}`
-            : `$${minR.toFixed(2)} – $${maxR.toFixed(2)}`;
-        const packLabels = b.packs
-          .map((p) => {
-            const q = packQty(p);
-            const qPrefix = q > 1 ? `${q}× ` : '';
-            return p.meta.pack.category === 'topup_first'
-              ? `$${p.priceUsd.toFixed(2)}`
-              : `${qPrefix}${p.nameEn} ($${p.priceUsd.toFixed(2)})`;
-          })
-          .join(' · ');
+        const isFirstGroup = b.packs.every((p) => p.meta.pack.category === 'topup_first');
+        const subHtml =
+          b.packs.length > 1 && !isFirstGroup
+            ? `<div class="bucket-sub">${b.packs
+                .map((p) => {
+                  const q = packQty(p);
+                  return q > 1 ? `${q}× ${shortName(p)}` : shortName(p);
+                })
+                .join(' · ')}</div>`
+            : '';
 
         if (b.skipped) {
           bucketRows.push(`<tr class="bucket-skipped">
-            <td><strong>Tier ${idx + 1} · ${b.title}</strong><div style="font-size:0.76rem;color:var(--muted)">Already used — skipped in cumulative totals</div></td>
+            <td><strong>${b.title}</strong><div class="bucket-sub">Skipped (used)</div></td>
             <td class="num">$${s.usd.toFixed(2)}</td>
             <td class="num">${s.pulls.toFixed(1)}</td>
             <td class="num">$${s.rate.toFixed(2)}</td>
@@ -974,43 +987,38 @@ const base = import.meta.env.BASE_URL.endsWith('/')
           cumPulls += s.pulls;
           const cumRate = cumPulls > 0 ? cumUsd / cumPulls : Infinity;
           bucketRows.push(`<tr class="in-plan">
-            <td>
-              <strong>Tier ${idx + 1} · ${b.title}</strong> <span class="badge">${rangeLabel}</span>
-              <div style="font-size:0.76rem;color:var(--muted);margin-top:0.2rem">${packLabels}</div>
-            </td>
+            <td><strong>${b.title}</strong>${subHtml}</td>
             <td class="num">+$${s.usd.toFixed(2)}</td>
             <td class="num">+${s.pulls.toFixed(1)}</td>
             <td class="num"><strong>$${s.rate.toFixed(2)}</strong></td>
-            <td class="num"><strong>$${cumUsd.toFixed(2)}</strong><div style="font-size:0.75rem;color:var(--muted)">${cumPulls.toFixed(1)} ${qtyUnit}</div></td>
+            <td class="num"><strong>$${cumUsd.toFixed(2)}</strong><div class="bucket-sub">${cumPulls.toFixed(1)} ${qtyUnit}</div></td>
             <td class="num"><strong>$${cumRate.toFixed(2)}</strong></td>
           </tr>`);
         }
-      });
+      }
 
       if (repeat69 && repeat69.effectivePulls > 0) {
         const afterRepUsd = cumUsd + repeat69.priceUsd;
         const afterRepPulls = cumPulls + repeat69.effectivePulls;
         bucketRows.push(`<tr>
-          <td>
-            <strong>Tier ${dynamicBuckets.length + 1} · Repeat $69.99 Top-Up (Unlimited)</strong> <span class="badge warn">$${repeat69.usdPerPull.toFixed(2)}</span>
-            <div style="font-size:0.76rem;color:var(--muted);margin-top:0.2rem">Only after clearing above tiers · +$69.99 (+${repeat69.effectivePulls.toFixed(1)} ${qtyUnit}) per repeat</div>
-          </td>
+          <td><strong>Repeat $69.99 (∞)</strong></td>
           <td class="num">+$69.99</td>
           <td class="num">+${repeat69.effectivePulls.toFixed(1)}</td>
           <td class="num">$${repeat69.usdPerPull.toFixed(2)}</td>
-          <td class="num">$${afterRepUsd.toFixed(2)}<div style="font-size:0.75rem;color:var(--muted)">${afterRepPulls.toFixed(1)} ${qtyUnit}</div></td>
+          <td class="num">$${afterRepUsd.toFixed(2)}<div class="bucket-sub">${afterRepPulls.toFixed(1)} ${qtyUnit}</div></td>
           <td class="num">$${(afterRepUsd / afterRepPulls).toFixed(2)}</td>
         </tr>`);
       }
 
-      $('ef-buckets-table').innerHTML = `<table class="calc-table">
+      const shortUnit = qtyUnit === 'Issues' ? '$/Iss' : '$/pull';
+      $('ef-buckets-table').innerHTML = `<table class="calc-table bucket-table">
         <thead><tr>
-          <th>Spending Bucket (Buy Top-Down)</th>
-          <th class="num">Tier $</th>
-          <th class="num">Tier ${qtyUnit}</th>
-          <th class="num">Tier ${unitLabel}</th>
-          <th class="num">Cumulative</th>
-          <th class="num">Blended ${unitLabel}</th>
+          <th>Buy Order</th>
+          <th class="num">Cost</th>
+          <th class="num">${qtyUnit === 'Issues' ? 'Issues' : 'Pulls'}</th>
+          <th class="num">${shortUnit}</th>
+          <th class="num">Cumul.</th>
+          <th class="num">Avg</th>
         </tr></thead>
         <tbody>${bucketRows.join('')}</tbody>
       </table>`;

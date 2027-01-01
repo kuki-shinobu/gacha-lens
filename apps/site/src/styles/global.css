@@ -1009,5 +1009,33 @@ a:hover {
   text-decoration: line-through;
 }
 
+.bucket-sub {
+  font-size: 0.73rem;
+  color: var(--muted);
+  margin-top: 0.12rem;
+  line-height: 1.3;
+}
+
+.bucket-table td:first-child,
+.bucket-table th:first-child {
+  max-width: 15rem;
+}
+
+@media (max-width: 640px) {
+  .bucket-table {
+    font-size: 0.78rem;
+  }
+
+  .bucket-table th,
+  .bucket-table td {
+    padding: 0.4rem 0.38rem;
+  }
+
+  .bucket-table td:first-child,
+  .bucket-table th:first-child {
+    max-width: 9.5rem;
+  }
+}
+
 
 
