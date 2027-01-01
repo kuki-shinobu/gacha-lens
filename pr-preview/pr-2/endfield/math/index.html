@@ -10,7 +10,9 @@
     </script><link rel="stylesheet" href="/gacha-lens/pr-preview/pr-2/_astro/math.5_AfTSiy.css"></head> <body> <header class="site-header"> <div class="header-inner"> <a class="brand" href="/gacha-lens/pr-preview/pr-2/"> <span>Gacha Lens</span> <span class="brand-sub">Probability &amp; USD Value</span> </a> <nav class="nav-links" aria-label="Primary navigation"> <a class="nav-link" href="/gacha-lens/pr-preview/pr-2/">
 Overview
 </a> <a class="nav-link" href="/gacha-lens/pr-preview/pr-2/endfield/math/" aria-current="page">
-Endfield (终末地)
+Endfield Math (终末地)
+</a> <a class="nav-link" href="/gacha-lens/pr-preview/pr-2/endfield/usd-value/">
+Endfield USD
 </a> <a class="nav-link" href="/gacha-lens/pr-preview/pr-2/wuwa/math/">
 WuWa (鸣潮)
 </a> <a class="nav-link" href="https://github.com/kuki-shinobu/gacha-lens" target="_blank" rel="noreferrer">
@@ -130,22 +132,22 @@ View Markdown on GitHub ↗
 </tr>
 <tr>
 <td align="left">Paid Premium Currency</td>
-<td align="left">Origeometry</td>
+<td align="left">Origeometry (<code>1</code> = <code>75</code> Oroberyl / <code>25</code> AT)</td>
 <td align="left">衍质源石</td>
 <td align="left">展延源石</td>
 <td align="left">오리지오메트리</td>
 </tr>
 <tr>
 <td align="left">Standard Pull Currency</td>
-<td align="left">Oroberyl</td>
-<td align="left">嵌晶玉</td>
-<td align="left">赤晶玉</td>
-<td align="left">오로베릴</td>
+<td align="left">Oroberyl (<code>500</code>/pull)</td>
+<td align="left">嵌晶玉 (<code>500</code>/抽)</td>
+<td align="left">赤晶玉 (<code>500</code>/回)</td>
+<td align="left">오로베릴 (<code>500</code>/회)</td>
 </tr>
 <tr>
 <td align="left">Weapon Pull Currency</td>
-<td align="left">Arsenal Tickets (AT)</td>
-<td align="left">武库配额</td>
+<td align="left">Arsenal Tickets / AT (<code>1,980</code>/10× Issue)</td>
+<td align="left">武库配额 (<code>1,980</code>/十连)</td>
 <td align="left">武庫配給</td>
 <td align="left">무기고 징표</td>
 </tr>
@@ -669,6 +671,126 @@ View Markdown on GitHub ↗
 </table></div>
 <aside class="callout callout-important"><div class="callout-title">Important</div><div class="callout-body"><p><strong>Valuation rule:</strong> Because <strong>AIC Quota (<em>集成配额</em>)</strong> is always over-capped for pulls (<code>350</code>/banner), extra AIC Quota from weapon pulls or extra character pulls adds <strong>zero marginal character pulls</strong>. Only <strong>Bond Quota (<em>保障配额</em>)</strong> scales with pull count — and <strong>weapon pulls produce ZERO Bond Quota</strong>, giving character pulls an extra <code>5.36%–9.08%</code> pull rebate that weapon pulls do not have.</p>
 </div></aside>
+<h3 id="51-per-pull-refund-expectation--confidence-intervals">5.1 Per-Pull Refund Expectation &#x26; Confidence Intervals</h3>
+<p><strong>Currency &#x26; potential baseline:</strong> <code>1</code> <strong>Origeometry (<em>衍质源石</em>)</strong> = <code>75</code> <strong>Oroberyl (<em>嵌晶玉</em>)</strong> (<code>0.15</code> char pull at <code>500</code>/pull) = <code>25</code> <strong>Arsenal Tickets (<em>武库配额</em>)</strong> (<code>79.2</code> Orig = <code>1,980</code> AT = <code>1</code> <code>10×</code> <em>Arsenal Issue</em>). Both operators and weapons max at <strong><code>P5</code> (<code>5/5</code> Potential / <em>潜能</em>) = <code>6</code> total copies</strong> (<code>1</code> base + <code>5</code> dupes); <em>Bond Quota (保障配额)</em> starts on the <strong>2nd copy (<code>P1</code>)</strong>, while excess <em>Endpoint / AIC Quota</em> starts after <code>P5</code> (<code>7th+</code> copy). <em>(For US USD top-up &#x26; shop pack rankings, see <a href="/gacha-lens/pr-preview/pr-2/endfield/usd-value/">US USD Shop &#x26; Pack Value Analysis</a>.)</em></p>
+<p>Per <strong>1 character pull</strong> (steady-state <code>trunc_reset</code>, excluding 30/60 banner milestones and capped <em>AIC Quota</em>):</p>
+<ul>
+<li><strong>Character pull refund</strong> (<em>Bond Quota / 保障配额</em>, <code>25</code> = <code>1</code> pull):
+<ul>
+<li><strong>Realistic non-dupe UP (Year-1 saver: <code>~96%</code> <code>5★</code> dupes, <code>~50%</code> off-rate <code>6★</code> dupes, UP <code>6★</code> new):</strong> <strong><code>~0.061</code></strong> per raw pull (<strong><code>~0.064–0.068</code></strong> per paid Chartered pull once free 30-pull <em>Urgent Recruitment</em> drops are credited).</li>
+<li><strong>Veteran non-dupe UP (all <code>5★</code> + all off-rate <code>6★</code> owned, UP <code>6★</code> new):</strong> <strong><code>0.072</code></strong> per raw pull.</li>
+<li><strong>Floor (<code>5★</code> dupes only, <code>0</code> <code>6★</code> dupes):</strong> <strong><code>0.054</code></strong> per raw pull.</li>
+<li><strong>Whale / dupe-pulling ceiling (UP <code>6★</code> also a dupe):</strong> <strong><code>0.091</code></strong> per raw pull (<strong><code>0.100</code></strong> if reinvested).</li>
+</ul>
+</li>
+<li><strong>Weapon Issue equivalent</strong> (<em>Arsenal Tickets / 武库配额</em>, <code>1,980</code> AT = <code>1</code> <code>10×</code> Issue; unaffected by dupe status): <strong><code>0.0408</code> Issues</strong> per raw pull (<code>80.88</code> AT/pull, <code>1</code> Issue per <code>24.5</code> pulls; <strong><code>0.046</code> Issues</strong> per paid Chartered pull incl. 30-pull <em>Urgent Recruitment</em> + <code>120</code> spark).</li>
+<li><strong>From weapon Issues:</strong> <strong><code>0</code></strong> marginal character pulls (<code>0</code> <em>Bond Quota</em>; <code>40.0</code> <em>AIC Quota</em> per <code>10×</code> Issue is absorbed by the <code>350</code>/banner cap).</li>
+</ul>
+<p>Over real pulling batches (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> pulls; 200,000-trial exact 2D Markov simulation, <strong>realistic Year-1 non-dupe-UP baseline</strong>, stationary start):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="center">Batch Size <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span></th>
+<th align="center">Char Pull Refund / Pull — <strong>50% CI (IQR)</strong></th>
+<th align="center">Char Pull Refund / Pull — <strong>90% CI</strong></th>
+<th align="center"><code>10×</code> Weapon Issue Eq. / Pull — <strong>50% CI (IQR)</strong></th>
+<th align="center"><code>10×</code> Weapon Issue Eq. / Pull — <strong>90% CI</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center"><strong>10 pulls</strong></td>
+<td align="center"><code>0.040 – 0.080</code></td>
+<td align="center"><code>0.000 – 0.160</code></td>
+<td align="center"><code>0.019 – 0.028</code></td>
+<td align="center"><code>0.019 – 0.119</code></td>
+</tr>
+<tr>
+<td align="center"><strong>60 pulls</strong></td>
+<td align="center"><code>0.047 – 0.073</code></td>
+<td align="center"><code>0.040 – 0.093</code></td>
+<td align="center"><code>0.037 – 0.042</code></td>
+<td align="center"><code>0.022 – 0.059</code></td>
+</tr>
+<tr>
+<td align="center"><strong>120 pulls</strong> <em>(1 spark)</em></td>
+<td align="center"><code>0.050 – 0.070</code></td>
+<td align="center"><code>0.043 – 0.083</code></td>
+<td align="center"><code>0.037 – 0.046</code></td>
+<td align="center"><code>0.031 – 0.054</code></td>
+</tr>
+<tr>
+<td align="center"><strong>300 pulls</strong></td>
+<td align="center"><code>0.055 – 0.067</code></td>
+<td align="center"><code>0.048 – 0.075</code></td>
+<td align="center"><code>0.038 – 0.043</code></td>
+<td align="center"><code>0.035 – 0.048</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>(Single-pull discrete outcomes: <code>84.7%</code> <code>4★</code> → <code>0</code> char, <code>0.010</code> Issue; <code>13.4%</code> <code>5★</code> → <code>0.40</code> char if dupe, <code>0.101</code> Issue; <code>1.86%</code> <code>6★</code> → <code>2.00</code> char if dupe, <code>1.01</code> Issues. For a Veteran who already owns all off-rate <code>6★</code>s (<code>0.072</code> mean), the <code>N = 120</code> Char Refund 90% CI shifts to <code>0.047 – 0.100</code>; for a whale pulling UP dupes (<code>0.091</code> mean), <code>0.070 – 0.117</code>.)</em></p>
+<details>
+<summary><strong>Click to expand Day-1 F2P Conservative 120-Saver Simulation (Why Real Refunds Stay ~0.060–0.068 in Year 1)</strong></summary>
+<p>40,000 simulated Day-1 F2P accounts (<code>2</code> starter <code>5★</code>s + <code>40</code> <em>New Horizons</em> + <code>98</code> launch Basic + <code>8</code>/banner Basic + 300-pull std selector; <code>150</code> launch Chartered + <code>40</code>/banner; <strong>pull only when savings <code>≥ 120</code></strong>, stop at 1 UP copy, exact 3-Banner Relay <code>5</code> std + <code>2</code> previous limiteds):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">Milestone (Year 1 = 16 Banners)</th>
+<th align="center"><code>5★</code> Dupe Rate</th>
+<th align="center">Std <code>6★</code> Owned (All <code>5</code>?)</th>
+<th align="center">Off-Rate <code>6★</code> Dupe Rate</th>
+<th align="center">Char Refund / Raw Pull <em>(90% CI)</em></th>
+<th align="center">Char Refund / Paid Pull <em>(incl. 30-UR, 90% CI)</em></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Banner 1 (~1 mo)</strong></td>
+<td align="center"><code>95.0%</code></td>
+<td align="center"><code>2.48 / 5</code> (<code>0.7%</code>)</td>
+<td align="center"><code>45.9%</code></td>
+<td align="center"><code>0.054</code> (<code>0.029–0.080</code>)</td>
+<td align="center"><code>0.060</code> (<code>0.030–0.089</code>)</td>
+</tr>
+<tr>
+<td align="left"><strong>6 mo — Active 120-Saver</strong></td>
+<td align="center"><code>96.6%</code></td>
+<td align="center"><code>3.69 / 5</code> (<code>16.1%</code>)</td>
+<td align="center"><code>58.3%</code></td>
+<td align="center"><code>0.060</code> (<code>0.050–0.071</code>)</td>
+<td align="center"><code>0.067</code> (<code>0.056–0.079</code>)</td>
+</tr>
+<tr>
+<td align="left"><strong>6 mo — Selective (1 in 3)</strong></td>
+<td align="center"><code>95.5%</code></td>
+<td align="center"><code>3.36 / 5</code> (<code>8.4%</code>)</td>
+<td align="center"><code>44.3%</code></td>
+<td align="center"><code>0.056</code> (<code>0.044–0.070</code>)</td>
+<td align="center"><code>0.063</code> (<code>0.049–0.078</code>)</td>
+</tr>
+<tr>
+<td align="left"><strong>12 mo — Active 120-Saver</strong></td>
+<td align="center"><code>96.7%</code></td>
+<td align="center"><code>4.36 / 5</code> (<code>47.0%</code>)</td>
+<td align="center"><code>65.2%</code></td>
+<td align="center"><code>0.061</code> (<code>0.054–0.069</code>)</td>
+<td align="center"><code>0.068</code> (<code>0.060–0.077</code>)</td>
+</tr>
+<tr>
+<td align="left"><strong>12 mo — Selective (1 in 3)</strong></td>
+<td align="center"><code>94.9%</code></td>
+<td align="center"><code>4.05 / 5</code> (<code>30.1%</code>)</td>
+<td align="center"><code>49.4%</code></td>
+<td align="center"><code>0.057</code> (<code>0.048–0.067</code>)</td>
+<td align="center"><code>0.064</code> (<code>0.054–0.074</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong><code>5★</code>s saturate in Month 1 (<code>95%–97%</code> dupes)</strong>, so the <code>5★</code> floor (<code>0.054</code>) kicks in almost immediately.</li>
+<li><strong>Standard <code>6★</code>s stay incomplete all year</strong> (<code>53%–70%</code> of F2P savers still lack at least one standard <code>6★</code> at 12 months), and skipping banners leaves the <code>2</code> recent limiteds in the 3-Banner Relay unowned — keeping overall <code>6★</code> dupes at just <code>18%–26%</code> of all <code>6★</code> hits.</li>
+</ul>
+</details>
 <details>
 <summary><strong>Click to expand Exact Bond Quota (保障配额) Rebate Math &#x26; Why AIC Quota (集成配额) Is Always Saturated</strong></summary>
 <h4 id="1-bond-quota-保障配额-uncapped-rebate-25--1-chartered-pull">1. Bond Quota (<em>保障配额</em>) Uncapped Rebate (<code>25</code> = 1 Chartered Pull)</h4>
