@@ -5,7 +5,7 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description: string;
-  active?: 'home' | 'endfield' | 'wuwa';
+  active?: 'home' | 'endfield' | 'endfield-usd' | 'wuwa';
 }
 
 const { title, description, active = 'home' } = Astro.props;
@@ -53,7 +53,14 @@ const base = import.meta.env.BASE_URL.endsWith('/')
             href={`${base}endfield/math/`}
             aria-current={active === 'endfield' ? 'page' : undefined}
           >
-            Endfield (终末地)
+            Endfield Math (终末地)
+          </a>
+          <a
+            class="nav-link"
+            href={`${base}endfield/usd-value/`}
+            aria-current={active === 'endfield-usd' ? 'page' : undefined}
+          >
+            Endfield USD
           </a>
           <a
             class="nav-link"

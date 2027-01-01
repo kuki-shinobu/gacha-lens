@@ -72,17 +72,49 @@ function wrapTables(html: string): string {
     .replace(/<\/table>/g, '</table></div>');
 }
 
-export async function renderGameMathDoc(
+/**
+ * Rewrites relative Markdown cross-links (./gacha-math.md, ./usd-value.md)
+ * to their rendered Astro routes, preserving any hash anchors.
+ */
+function rewriteRelativeDocLinks(md: string, game: string, base: string): string {
+  const routeMap: Record<string, string> = {
+    'gacha-math.md': joinBase(base, `/${game}/math/`),
+    'usd-value.md': joinBase(base, `/${game}/usd-value/`),
+  };
+
+  return md.replace(
+    /\]\(\.\/(gacha-math\.md|usd-value\.md)(#[^)]*)?\)/g,
+    (_match, file: string, hash: string | undefined) => {
+      const target = routeMap[file] ?? `./${file}`;
+      return `](${target}${hash ?? ''})`;
+    }
+  );
+}
+
+/**
+ * Converts GitHub-style fenced ```math blocks into $$ ... $$ display math blocks
+ * so remark-math + rehype-katex renders them identically to $$ blocks.
+ */
+function normalizeFencedMath(md: string): string {
+  return md.replace(/```math\r?\n([\s\S]*?)```/g, (_match, body: string) => {
+    return `$$\n${body.trim()}\n$$`;
+  });
+}
+
+export async function renderGameDoc(
   game: 'endfield' | 'wuwa',
+  filename: 'gacha-math.md' | 'usd-value.md',
   base: string
 ): Promise<{ html: string; title: string }> {
-  const mdPath = path.join(repoRoot, 'docs', game, 'gacha-math.md');
+  const mdPath = path.join(repoRoot, 'docs', game, filename);
   const raw = fs.readFileSync(mdPath, 'utf-8');
 
   const h1Match = raw.match(/^#\s+(.+)$/m);
-  const title = h1Match?.[1]?.replace(/\*/g, '') ?? `${game} Gacha Math`;
+  const title = h1Match?.[1]?.replace(/\*/g, '') ?? `${game} ${filename}`;
 
-  const preprocessed = rewriteThemedPictures(raw, game, base);
+  const preprocessed = normalizeFencedMath(
+    rewriteRelativeDocLinks(rewriteThemedPictures(raw, game, base), game, base)
+  );
 
   const file = await unified()
     .use(remarkParse)
@@ -97,4 +129,11 @@ export async function renderGameMathDoc(
 
   const html = wrapTables(transformGithubAlerts(String(file)));
   return { html, title };
+}
+
+export async function renderGameMathDoc(
+  game: 'endfield' | 'wuwa',
+  base: string
+): Promise<{ html: string; title: string }> {
+  return renderGameDoc(game, 'gacha-math.md', base);
 }
