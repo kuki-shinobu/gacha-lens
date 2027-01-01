@@ -60,11 +60,11 @@ describe('@gacha-lens/wuwa exact math benchmarks (docs/wuwa/gacha-math.md)', () 
 
   it('matches analytical Afterglow Coral per-pull rates across all account tiers (§4.1)', () => {
     expect(solveWuwaExpectedCoralPerPull('veteran', 'resonator').meanCoralPerPull).toBeCloseTo(
-      1.31,
+      1.34,
       2,
     );
     expect(solveWuwaExpectedCoralPerPull('whale', 'resonator').meanCoralPerPull).toBeCloseTo(
-      1.46,
+      1.49,
       2,
     );
     expect(solveWuwaExpectedCoralPerPull('mid', 'resonator').meanCoralPerPull).toBeCloseTo(
@@ -76,7 +76,7 @@ describe('@gacha-lens/wuwa exact math benchmarks (docs/wuwa/gacha-math.md)', () 
       2,
     );
     expect(solveWuwaExpectedCoralPerPull('veteran', 'weapon').meanCoralPerPull).toBeCloseTo(
-      0.72,
+      0.75,
       2,
     );
   });
@@ -94,10 +94,10 @@ describe('@gacha-lens/wuwa seeded Monte Carlo (4+1 -> 6+1 Afterglow Coral proof)
     });
     expect(s4r1.totalPulls.mean).toBeGreaterThan(455);
     expect(s4r1.totalPulls.mean).toBeLessThan(465);
-    expect(s4r1.coralEarned.mean).toBeGreaterThan(560);
-    expect(s4r1.coralEarned.mean).toBeLessThan(578);
-    expect(s4r1.probReach720Coral).toBeGreaterThan(0.095);
-    expect(s4r1.probReach720Coral).toBeLessThan(0.125);
+    expect(s4r1.coralEarned.mean).toBeGreaterThan(574);
+    expect(s4r1.coralEarned.mean).toBeLessThan(592);
+    expect(s4r1.probReach720Coral).toBeGreaterThan(0.12);
+    expect(s4r1.probReach720Coral).toBeLessThan(0.155);
 
     const optS6r1 = simulateWuwaTarget({
       targetResonatorCopies: 7,
@@ -107,9 +107,9 @@ describe('@gacha-lens/wuwa seeded Monte Carlo (4+1 -> 6+1 Afterglow Coral proof)
       trials: 25_000,
       seed: 102,
     });
-    // Doc exact: 522.1 pulls average starting from 0 coral
-    expect(optS6r1.totalPulls.mean).toBeGreaterThan(516);
-    expect(optS6r1.totalPulls.mean).toBeLessThan(528);
+    // Doc exact: 518.7 pulls average starting from 0 coral (50/50 off-rate 4★ split)
+    expect(optS6r1.totalPulls.mean).toBeGreaterThan(513);
+    expect(optS6r1.totalPulls.mean).toBeLessThan(525);
   });
 });
 

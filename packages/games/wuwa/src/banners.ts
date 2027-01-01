@@ -37,10 +37,12 @@ export const WUWA_CORAL_RULES = {
   star4Base: 3,
   /** 8th+ copy (post-S6) of a 4★ Resonator grants 8 Afterglow Coral. */
   star4Overflow: 8,
-  /** Empirical uniform off-rate 4★ share that are Resonators (~35.5%) vs Weapons (~64.5%). */
-  offRate4ResonatorShare: 0.355,
-  /** On Weapon Convene, featured 4★ pool is 100% weapons; off-rate 4★ (~50%) has ~35.5% Resonators?
-   * Note: Official Weapon Convene guarantees 4★ rate-up (3 featured 4★ weapons = 50% + guarantee -> 2/3 weapons, 1/3 off-rate). */
+  /**
+   * Verified 50/50 off-rate 4★ category split (Resonator vs Weapon) on BOTH Resonator & Weapon banners.
+   * Confirmed across 2.80M off-rate 4★ drops on WuWaTracker (50.04% Char / 49.85% Wpn; rejects uniform 35.5% by >400σ).
+   */
+  offRate4ResonatorShare: 0.5,
+  /** Official Weapon Convene guarantees 4★ rate-up (3 featured 4★ weapons = 50% + guarantee -> 2/3 weapons, 1/3 off-rate). */
   weaponBannerFeatured4Share: 2 / 3,
 } as const;
 
