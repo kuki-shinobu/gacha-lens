@@ -191,17 +191,19 @@ On **Chartered Headhunting (*特许寻访*)**, every `6★` before the `120` spa
   <img alt="Arknights: Endfield Arsenal Issue Featured 6-Star Weapon Distribution" src="./assets/weapon-issue-dist-dark.svg">
 </picture>
 
-### 4.1 40-Weapon Pity: Model A Confirmed (Issue-Level 40th-Slot Pity)
+### 4.1 40-Weapon Pity: Confirmed Issue-Level 40th-Slot Mechanism
 
-**Confirmed mechanism (*按申领次数计数的第40格硬保底*):** The official rule (*武库申领 — 申领详情*) states: *"如果连续3次申领均没有获取6星武器，则第4次申领必定能获取6星武器"* (*"If 3 consecutive Issues yield no `6★` weapon, the 4th Issue is guaranteed to yield a `6★` weapon"*). Across **`4.22M` unscaled weapon pulls** from 3 independent global trackers, the server unambiguously implements **Issue-level Model A**:
+**Confirmed mechanism (*按申领次数计数的第40格硬保底*):** The official rule (*武库申领 — 申领详情*) states: *"如果连续3次申领均没有获取6星武器，则第4次申领必定能获取6星武器"* (*"If 3 consecutive Issues yield no `6★` weapon, the 4th Issue is guaranteed to yield a `6★` weapon"*). Because Hypergryph does not specify the internal slot order on a 4th dry Issue, community models split between two interpretations:
 
-- **How the 4th dry Issue resolves:** The counter tracks **consecutive dry Issues** (`0..3`). On a 4th dry Issue, slots `1–9` roll normally at `4%` (`1%` featured); **slot `10` forces a `6★` (`25%` featured) only if slots `1–9` all missed**. If any slot `1–9` rolls a natural `6★`, slot `10` rolls normally at `4%` and the dry-Issue counter resets to `0`.
-- **Headline numbers:** `s_pity = 26.18%` featured chance on a 4th dry Issue · **`5.547` Issues (`10,984` AT)** expected cost for 1st featured weapon · **`43.00%`** hit the Issue-8 spark · **`4.814%`** long-run `6★` rate (`5.21%–5.26%` with Issue-8 spark banner mix).
+- **Conditional 40th-slot override (Confirmed):** Tracks **consecutive dry Issues** (`0..3`). On a 4th dry Issue, slots `1–9` roll normally at `4%` (`1%` featured); **slot `10` forces a `6★` (`25%` featured) only if slots `1–9` all missed**. If any slot `1–9` rolls a natural `6★`, slot `10` rolls normally at `4%` and the dry-Issue counter resets to `0`.
+- **Unconditional 1-slot reservation (Rejected `> 25σ`):** On a 4th dry Issue, `1` slot is unconditionally reserved as a `6★` (`25%` featured) and the other `9` slots still roll independently at `4%` (causing `30.75%` of 4th dry Issues to drop `≥2` `6★` weapons instead of `5.82%`).
+
+**Headline numbers (confirmed conditional override):** `s_pity = 26.18%` featured chance on a 4th dry Issue · **`5.547` Issues (`10,984` AT)** expected cost for 1st featured weapon · **`43.00%`** hit the Issue-8 spark · **`4.814%`** long-run `6★` rate (`5.21%–5.26%` with Issue-8 spark banner mix).
 
 > [!IMPORTANT]
 > **Sub-detail discovered — why pull-to-pull gaps reach `Pity 41–49`:** Because the pity counter resets on **Issue boundaries** (`3` consecutive dry `10×` Issues) rather than per individual weapon (`1..40`), hitting a `6★` in **slots `1–9`** of an Issue leaves `1–9` dry weapons at the tail of that Issue. If the next `3` Issues are completely dry (`30` weapons), the guaranteed `6★` at slot `10` of the 4th dry Issue lands **`41–49` individual weapons** after your previous `6★`.
 >
-> - **Predicted vs. observed (`TrackMyPulls`):** Issue-level Model A predicts **`8.82%`** of `6★`s at exact `Pity 40` + **`5.81%`** at **`Pity 41–49`** (`14.64%` combined), plus a small upward bump at exact **`Pity 10`** over `Pity 9` (`+6%` to `+14%`) from the Issue-8 spark. `TrackMyPulls` observes **`9.14%`** at exact `Pity 40` + **`5.70%`** at **`Pity > 40`** (`14.84%` combined) and a **`+6.4%` bump at `Pity 10`** — directly ruling out a pure per-pull `40`-weapon counter (`0.00%` above `40`).
+> - **Predicted vs. observed (`TrackMyPulls`):** An Issue-level counter predicts **`8.82%`** of `6★`s at exact `Pity 40` + **`5.81%`** at **`Pity 41–49`** (`14.64%` combined), plus a small upward bump at exact **`Pity 10`** over `Pity 9` (`+6%` to `+14%`) from the Issue-8 spark. `TrackMyPulls` observes **`9.14%`** at exact `Pity 40` + **`5.70%`** at **`Pity > 40`** (`14.84%` combined) and a **`+6.4%` bump at `Pity 10`** — directly ruling out a pure per-pull `40`-weapon counter (`0.00%` above `40`).
 > - **Impact on featured-weapon cost:** Negligible (`5.547` vs. `5.542` Issues, a `10` AT difference); the distinction matters for individual pull-gap histograms and tracker pity charts.
 
 #### Empirical Verification (`4,218,046` Unscaled Weapon Pulls, `218,451` `6★` Weapons)
@@ -211,23 +213,23 @@ On **Chartered Headhunting (*特许寻访*)**, every `6★` before the `120` spa
 | **TrackMyPulls** *(Global, Dec 2026)* | `2,529,231` | `131,446` | **`5.197%`** | `Pity 1–9` = `35.22%`; `Pity 40` = `9.14%`; **`Pity > 40` = `5.70%`**; `Pity 10 > 9` (`+6.4%`) |
 | **Goyfield.moe** *(16 Event Banners)* | `1,510,525` | `77,762` | **`5.148%`** | `Smelting Forge` (`256k` pulls): `15×` spike at `Pity 40` (`13.66%`); `25:75` win = `~25.0%` |
 | **EndfieldPlus** *(10 Event Banners, unscaled `/11`\*)* | `178,290` | `9,243` | **`5.184%`** | Smooth `Pity 31–39` decay + `22.2×` spike at `Pity 40`; 40-bin $\chi^2 = 39.6$ (**`p = 0.44`**) |
-| **Combined 3-Tracker Total** | **`4,218,046`** | **`218,451`** | **`5.179%`** | **Model A (`4.81%–5.26%`) confirmed; Model B (`5.51%–5.56%`) rejected (`> 25σ`)** |
+| **Combined 3-Tracker Total** | **`4,218,046`** | **`218,451`** | **`5.179%`** | **Conditional override (`4.81%–5.26%`) confirmed; 1-slot reservation (`5.51%–5.56%`) rejected (`> 25σ`)** |
 
-**Four independent proofs confirming Issue-level Model A (and rejecting Model B — unconditionally reserving `1` `6★` slot + `9` normal slots on the 4th dry Issue):**
+**Four independent proofs confirming Issue-level conditional override (and rejecting unconditional 1-slot reservation):**
 
-1. **Overall `6★` Rate (`> 25σ` vs. Model B):** Every tracker clusters tightly around **`5.15%–5.20%`** (combined **`5.179%`**), squarely inside Model A's spark-mixed **`4.81%–5.26%`** band (`4.900%` on `Basic Weapon` with no Issue-8 spark) and `> 25σ` below Model B's **`5.51%–5.56%`** (`p < 10⁻¹⁰⁰`).
-2. **`Pity 1–9` Share Rejects `B_slot10` (`> 35σ`):** If the server unconditionally forced a `6★` at slot `10` of a 4th dry Issue, any natural `6★` in slots `1–9` (`30.75%` of dry-4 Issues) would be followed by the forced slot-10 `6★` `1–9` weapons later, inflating `Pity 1–9` to **`39.8%–40.3%`**. `TrackMyPulls` observes **`35.22%`** (`46,295 / 131,446`), matching Model A (`35.7%–36.3%`) and rejecting `B_slot10` by **`> 35σ`**.
-3. **`Pity 40` Spike + `Pity 41–49` Overflow (`> 100σ` vs. `B_random`):** Randomly placing a forced `6★` across slots `31–40` (`B_random`) would flatten `Pity 31–39` (`16.7%`) and cut `Pity 40` to `4.9%`. Instead, `EndfieldPlus` (`22.2×` spike at `40`, `p = 0.44`) and `Goyfield.moe` (`15×` spike at `40`) show pure exponential decay across `31–39` followed by a sharp spike at `40` — and `TrackMyPulls` shows the **`5.70%` overflow at `Pity > 40`** unique to the **Issue-level** counter.
-4. **Same-Banner `5★` Weapon Pity Cross-Check (`> 150σ`):** On the exact same `2.53M` `TrackMyPulls` weapon pulls (`433,682` `5★` weapons), the observed `5★` profile (**`17.15%`** rate · **`4.7`** avg pity · **`66.6%`** by pity 5 · **`14.4%`** at pity 10) matches **conditional-override Model A** (`17.04%` · `4.56` · `66.2%` · `15.6%`) and rejects unconditional slot reservation (`21.83%` · `3.69` · `77.4%` · `5.5%`) by **`> 150σ`**.
+1. **Overall `6★` Rate (`> 25σ`):** Every tracker clusters tightly around **`5.15%–5.20%`** (combined **`5.179%`**), squarely inside conditional override's spark-mixed **`4.81%–5.26%`** band (`4.900%` on `Basic Weapon` with no Issue-8 spark) and `> 25σ` below unconditional reservation's **`5.51%–5.56%`** (`p < 10⁻¹⁰⁰`).
+2. **`Pity 1–9` Share Rejects Slot-10 Reservation (`> 35σ`):** If the server unconditionally forced a `6★` at slot `10` of a 4th dry Issue, any natural `6★` in slots `1–9` (`30.75%` of dry-4 Issues) would be followed by that forced slot-10 `6★` `1–9` weapons later, inflating `Pity 1–9` to **`39.8%–40.3%`**. `TrackMyPulls` observes **`35.22%`** (`46,295 / 131,446`), matching conditional override (`35.7%–36.3%`) and rejecting slot-10 reservation by **`> 35σ`**.
+3. **`Pity 40` Spike + `Pity 41–49` Overflow Rejects Random-Slot Reservation (`> 100σ`):** Randomly placing an unconditionally reserved `6★` across slots `31–40` would flatten `Pity 31–39` (`16.7%`) and cut `Pity 40` to `4.9%`. Instead, `EndfieldPlus` (`22.2×` spike at `40`, `p = 0.44`) and `Goyfield.moe` (`15×` spike at `40`) show pure exponential decay across `31–39` followed by a sharp spike at `40` — and `TrackMyPulls` shows the **`5.70%` overflow at `Pity > 40`** unique to the **Issue-level** counter.
+4. **Same-Banner `5★` Weapon Pity Cross-Check (`> 150σ`):** On the exact same `2.53M` `TrackMyPulls` weapon pulls (`433,682` `5★` weapons), the observed `5★` profile (**`17.15%`** rate · **`4.7`** avg pity · **`66.6%`** by pity 5 · **`14.4%`** at pity 10) matches **conditional override** (`17.04%` · `4.56` · `66.2%` · `15.6%`) and rejects unconditional slot reservation (`21.83%` · `3.69` · `77.4%` · `5.5%`) by **`> 150σ`**.
 
 *\*Data hygiene note: Every displayed weapon count on `endfieldplus.com` is an exact multiple of `11`; all `EndfieldPlus` counts above were divided by `11` before computing totals and $\chi^2$ statistics so statistical power is never inflated. No public tracker currently exposes raw per-player `seqId` weapon pull dumps, so verification relies on cross-tracker aggregated histograms.*
 
 <details>
-<summary><strong>Click to expand Rejected Model B Comparison &amp; Issue-by-Issue Table (Issues 1..8)</strong></summary>
+<summary><strong>Click to expand Confirmed vs. Rejected Mechanism Comparison &amp; Issue-by-Issue Table (Issues 1..8)</strong></summary>
 
-Before empirical confirmation, batch-level `10`-pull Markov analyses (e.g., `r/Endfield`) tested an alternative **Model B (`1-slot forced 6★`)** that unconditionally reserves `1` slot as a `6★` and rolls the other `9` slots normally (`s_pity = 31.49%`). Model B is rejected by `> 25σ` across all four tests above and has been removed from the interactive calculator; its theoretical values are retained below for reference:
+Before empirical confirmation, some batch-level `10`-pull Markov analyses (e.g., `r/Endfield`) modeled the 4th dry Issue via **unconditional 1-slot reservation** (`s_pity = 31.49%`). That hypothesis is rejected by `> 25σ` across all four tests above and is excluded from the interactive calculator; its theoretical values are retained below for reference:
 
-| Metric | **Model A — Confirmed (`Issue-level 40th-slot pity`)** | **Model B — Rejected (`1-slot forced 6★`)** |
+| Metric | **Confirmed (`Conditional 40th-slot override`)** | **Rejected (`Unconditional 1-slot reservation`)** |
 | :--- | :---: | :---: |
 | Featured hit chance on 4th dry Issue (`s_pity`) | **`26.18%`** | `31.49%` |
 | Expected cost for 1st featured weapon | **`5.547` Issues (`10,984` AT)** | `5.474` Issues (`10,838` AT) |
@@ -236,7 +238,7 @@ Before empirical confirmation, batch-level `10`-pull Markov analyses (e.g., `r/E
 | Banner `6★` rate *(spark-mixed / stop at 1st featured)* | **`5.21%–5.27%`** *(obs. `5.18%`)* | `5.51%–5.58%` *(rejected `> 25σ`)* |
 | `P(≥2 6★)` inside a 4th dry Issue | **`5.82%`** *(same as a normal 10-pull)* | `30.75%` *(`1 - 0.96^9`, `5.3×` higher)* |
 
-| Issue (Weapons) | Cost (*Arsenal Tickets / 武库配额*) | Model A: Exact PMF | Model A: Cum. | Model B (Rejected): PMF | Model B (Rejected): Cum. |
+| Issue (Weapons) | Cost (*Arsenal Tickets / 武库配额*) | Confirmed: Exact PMF | Confirmed: Cum. | Rejected: PMF | Rejected: Cum. |
 | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 (`10`) | `1,980` | `9.56%` | `9.56%` | `9.56%` | `9.56%` |
 | 2 (`20`) | `3,960` | `8.65%` | `18.21%` | `8.65%` | `18.21%` |
@@ -373,6 +375,6 @@ Because Endfield still lacks a large-scale, bias-filtered empirical pull-log aud
 
 1. **Disclosed `+5%` Ramp Audit:** Kaplan-Meier hazard check across `k = 66..80` (filtering accounts with `N ≥ 500` pulls to remove early-reroll upload bias).
 2. **`5★` Rate Inside `6★` Soft Pity:** Distinguish `trunc_reset` (`13.41%` `5★`) vs. `prop_reset` (`13.34%`) vs. `trunc_defer` (`14.13%`) on pulls `k = 66..79` and on `p5 = 9` collisions.
-3. **Weapon 4-Issue Pity Slot Behavior *(Resolved — see [§4.1](#41-40-weapon-pity-model-a-confirmed-issue-level-40th-slot-pity))*:** Issue-level Model A (`40th-slot hard pity`, `43.00%` hit Issue 8, `Pity 41–49` pull gaps) is confirmed across `4.22M` unscaled pulls from 3 independent trackers (Model B rejected `> 25σ`); raw `seqId` in-block position logs remain a secondary future check if published.
+3. **Weapon 4-Issue Pity Slot Behavior *(Resolved — see [§4.1](#41-40-weapon-pity-confirmed-issue-level-40th-slot-mechanism))*:** Issue-level conditional 40th-slot override (`43.00%` hit Issue 8, `Pity 41–49` pull gaps) is confirmed across `4.22M` unscaled pulls from 3 independent trackers (unconditional 1-slot reservation rejected `> 25σ`); raw `seqId` in-block position logs remain a secondary future check if published.
 
 </details>
