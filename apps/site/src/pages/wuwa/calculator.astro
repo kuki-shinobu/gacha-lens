@@ -48,6 +48,7 @@ const base = import.meta.env.BASE_URL.endsWith('/')
           <button type="button" class="preset-btn" data-c="3" data-w="1" data-wb="2" data-b="220">S2R1 (2+1)</button>
           <button type="button" class="preset-btn" data-c="5" data-w="1" data-wb="0" data-b="500">S4R1 (4+1)</button>
           <button type="button" class="preset-btn" data-c="7" data-w="1" data-wb="2" data-b="550">S6R1 (6+1)</button>
+          <button type="button" class="preset-btn" data-c="7" data-w="5" data-wb="2" data-b="750">S6R5 (6+5)</button>
         </div>
 
         <div class="field-row">
@@ -173,25 +174,20 @@ const base = import.meta.env.BASE_URL.endsWith('/')
     <div class="calc-grid">
       <div>
         <div class="calc-card">
-          <h2>Shop Settings &amp; Budget</h2>
+          <h2>Shop Filters &amp; Status</h2>
           <div class="field">
             <label for="ww-era">Display Pack Names for Version Era</label>
             <select id="ww-era"></select>
             <span class="field-hint">Rotating shop bundles keep identical USD price &amp; pull contents across every arc.</span>
           </div>
 
-          <div class="field">
-            <label for="ww-budget-usd">USD Spending Budget ($)</label>
-            <input id="ww-budget-usd" type="number" min="0" max="2000" step="5" value="100" />
-          </div>
-
+          <label class="check-field">
+            <input id="ww-used-first" type="checkbox" />
+            <span><strong>Initial 2× Lunite top-ups already used</strong> (skip Bucket 2)</span>
+          </label>
           <label class="check-field">
             <input id="ww-res-only" type="checkbox" />
             <span><strong>Resonator-only</strong> (ignore Forging Tides / 铸潮波纹 = 0)</span>
-          </label>
-          <label class="check-field">
-            <input id="ww-used-first" type="checkbox" />
-            <span>Already used all 6 first-time 2× Lunite top-ups</span>
           </label>
           <label class="check-field">
             <input id="ww-excl-anniv" type="checkbox" />
@@ -226,27 +222,30 @@ const base = import.meta.env.BASE_URL.endsWith('/')
       <div>
         <div class="calc-card">
           <h2>
-            <span>Recommended Buy Cart</span>
-            <span id="ww-cart-blended" class="badge good">—</span>
+            <span>Spending Buckets (Strict <code>$/pull</code> Priority)</span>
+            <span id="ww-2x-status" class="badge good">Initial 2× Available</span>
           </h2>
           <div class="kpi-grid">
             <div class="kpi">
-              <div class="kpi-label">Planned Spend</div>
-              <div id="ww-cart-spend" class="kpi-value">—</div>
-              <div id="ww-cart-rem" class="kpi-sub">—</div>
+              <div class="kpi-label">With Initial 2× (Pre-Repeat)</div>
+              <div id="ww-kpi-with2x" class="kpi-value accent">—</div>
+              <div id="ww-kpi-with2x-sub" class="kpi-sub">—</div>
             </div>
             <div class="kpi">
-              <div class="kpi-label">Limited Pulls</div>
-              <div id="ww-cart-pulls" class="kpi-value accent">—</div>
-              <div id="ww-cart-astrite" class="kpi-sub">—</div>
+              <div class="kpi-label">Without Initial 2× (Pre-Repeat)</div>
+              <div id="ww-kpi-no2x" class="kpi-value amber">—</div>
+              <div id="ww-kpi-no2x-sub" class="kpi-sub">—</div>
             </div>
             <div class="kpi">
-              <div class="kpi-label">vs. Repeat $99.99</div>
-              <div id="ww-cart-save" class="kpi-value amber">—</div>
-              <div class="kpi-sub">Baseline: $1.98/pull</div>
+              <div class="kpi-label">Unlimited Repeat Floor</div>
+              <div class="kpi-value">$1.98/pull</div>
+              <div class="kpi-sub">$99.99 = 50.50 pulls (+1,600 bonus)</div>
             </div>
           </div>
-          <div id="ww-cart-list" class="calc-table-wrap"></div>
+          <div id="ww-buckets-table" class="calc-table-wrap"></div>
+          <div class="advisory-box" style="margin-top:0.75rem;">
+            <strong>How to use buckets:</strong> Buy top-down in strict <code>$/pull</code> order and stop at whichever cumulative tier fits your pull goal — never buy a worse-value pack just to land closer to a round dollar budget.
+          </div>
         </div>
 
         <div class="calc-card">
@@ -261,13 +260,14 @@ const base = import.meta.env.BASE_URL.endsWith('/')
     import {
       WUWA_PACK_NAME_ERAS,
       evaluateWuwaAccessory,
-      planWuwaShopPurchases,
       simulateWuwaTarget,
       solveWuwaFeaturedResonator,
       solveWuwaFeaturedWeapon,
       valueWuwaShop,
       type WuwaAccountTier,
+      type WuwaPackMetrics,
     } from '@gacha-lens/wuwa';
+    import type { ValuedPack } from '@gacha-lens/core';
     import { renderCdfSvg } from '../../lib/charts';
 
     const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
@@ -383,7 +383,6 @@ const base = import.meta.env.BASE_URL.endsWith('/')
         markerLabel: `${budget} pulls: ${(probInBudget * 100).toFixed(1)}%`,
       });
 
-      // Exact no-waveband reference mean for savings comparison
       const rawMean =
         (targetChar > 0 ? solveWuwaFeaturedResonator(targetChar, startCharPity5, startCharGuaranteed).mean : 0) +
         (targetWeapon > 0 ? solveWuwaFeaturedWeapon(targetWeapon, startWeaponPity5).mean : 0);
@@ -411,7 +410,7 @@ const base = import.meta.env.BASE_URL.endsWith('/')
       runSim();
     });
 
-    // --- TAB 2: US USD SHOP OPTIMIZER ---
+    // --- TAB 2: CUMULATIVE $/PULL SPENDING BUCKETS ---
     const eraSelect = $<HTMLSelectElement>('ww-era');
     WUWA_PACK_NAME_ERAS.forEach((era, idx) => {
       const opt = document.createElement('option');
@@ -452,7 +451,6 @@ const base = import.meta.env.BASE_URL.endsWith('/')
 
     function renderShop() {
       const eraIdx = Number(eraSelect.value);
-      const budgetUsd = Math.max(0, Number($<HTMLInputElement>('ww-budget-usd').value) || 0);
       const resonatorOnly = $<HTMLInputElement>('ww-res-only').checked;
       const usedFirst = $<HTMLInputElement>('ww-used-first').checked;
       const exclAnniv = $<HTMLInputElement>('ww-excl-anniv').checked;
@@ -460,69 +458,168 @@ const base = import.meta.env.BASE_URL.endsWith('/')
       const spendingEvent = $<HTMLInputElement>('ww-spending-event').checked;
 
       const valued = valueWuwaShop({ resonatorOnly });
-      const excludedIds = new Set<string>();
-      for (const p of valued) {
-        if (usedFirst && p.meta.pack.category === 'topup_first') excludedIds.add(p.id);
-        if (exclAnniv && (p.meta.pack.category === 'anniversary' || p.cadence === 'event')) excludedIds.add(p.id);
+      const repeatFloor = 99.99 / (8080 / 160); // $1.98/pull
+
+      const isPackEligible = (p: ValuedPack<WuwaPackMetrics>, ignoreFirst2xCheck: boolean): boolean => {
+        if (p.effectivePulls <= 0) return false;
+        if (p.id === 'pioneer_podcast_connoisseur' || p.id === 'mats_trap_1999') return false;
+        if (p.meta.pack.category === 'topup_repeat') return false;
+        // Drop packs worse than Repeat $99.99 (e.g., weapon-locked bundles in Resonator-only mode)
+        if (p.usdPerPull > repeatFloor + 1e-6) return false;
+        if (!ignoreFirst2xCheck && usedFirst && p.meta.pack.category === 'topup_first') return false;
+        if (exclAnniv && (p.meta.pack.category === 'anniversary' || p.cadence === 'event')) return false;
         if (
           exclTimegated &&
           (p.id === 'lunite_subscription' ||
             p.id === 'weekly_subscription' ||
-            p.id === 'pioneer_podcast_insider' ||
-            p.id === 'pioneer_podcast_connoisseur')
+            p.id === 'pioneer_podcast_insider')
         ) {
-          excludedIds.add(p.id);
+          return false;
         }
-        if (spendingEvent && !p.meta.pack.countsForSpendingEvents) excludedIds.add(p.id);
-        // Never auto-recommend Connoisseur BP or Mats trap over better repeat top-ups unless forced
-        if (p.id === 'pioneer_podcast_connoisseur' || p.id === 'mats_trap_1999') excludedIds.add(p.id);
-      }
+        if (spendingEvent && !p.meta.pack.countsForSpendingEvents) return false;
+        return true;
+      };
 
-      const plan = planWuwaShopPurchases({ budgetUsd, excludedIds }, { resonatorOnly });
-      const repeatFloor = 99.99 / (8080 / 160);
-      const savePct = plan.totalPulls > 0 ? (1 - plan.blendedUsdPerPull / repeatFloor) * 100 : 0;
+      // Build natural $/pull spending buckets
+      const eligibleWith2x = valued.filter((p) => isPackEligible(p, true));
+      const eligibleNo2x = eligibleWith2x.filter((p) => p.meta.pack.category !== 'topup_first');
 
-      $('ww-cart-spend').textContent = `$${plan.totalUsd.toFixed(2)}`;
-      $('ww-cart-rem').textContent = `$${plan.remainingBudgetUsd.toFixed(2)} unspent`;
-      $('ww-cart-pulls').textContent = plan.totalPulls.toFixed(1);
-      $('ww-cart-astrite').textContent = `${Math.round(plan.totalPulls * 160).toLocaleString()} Astrite equiv.`;
-      $('ww-cart-blended').textContent =
-        plan.totalPulls > 0 ? `$${plan.blendedUsdPerPull.toFixed(2)} / pull` : 'No packs fit';
-      $('ww-cart-save').textContent = plan.totalPulls > 0 ? `+${savePct.toFixed(1)}%` : '—';
+      const sumPacks = (arr: ValuedPack<WuwaPackMetrics>[]) => {
+        const usd = arr.reduce((s, p) => s + p.priceUsd, 0);
+        const pulls = arr.reduce((s, p) => s + p.effectivePulls, 0);
+        return { usd, pulls, rate: pulls > 0 ? usd / pulls : Infinity };
+      };
 
-      const inPlanIds = new Set(plan.items.map((i) => i.pack.id));
+      const with2xSum = sumPacks(eligibleWith2x);
+      const no2xSum = sumPacks(eligibleNo2x);
 
-      if (plan.items.length === 0) {
-        $('ww-cart-list').innerHTML = `<div style="padding:0.85rem;color:var(--muted);font-size:0.86rem;">Increase budget or uncheck exclusions to generate a buy plan.</div>`;
-      } else {
-        const cartRows = plan.items
-          .map((item) => {
-            const loc = localizeRotatingName(item.pack.id, item.pack.nameEn, item.pack.nameZh, eraIdx);
-            return `<tr>
-              <td><strong>${loc.en}</strong> <span style="color:var(--muted)">(${loc.zh})</span></td>
-              <td class="num">${item.quantity}×</td>
-              <td class="num">$${item.subtotalUsd.toFixed(2)}</td>
-              <td class="num">${item.subtotalPulls.toFixed(2)}</td>
-              <td class="num"><strong>$${item.pack.usdPerPull.toFixed(2)}</strong></td>
-            </tr>`;
+      $('ww-2x-status').textContent = usedFirst ? 'Initial 2× Already Used' : 'Initial 2× Available';
+      $('ww-2x-status').className = `badge ${usedFirst ? 'warn' : 'good'}`;
+
+      $('ww-kpi-with2x').textContent = `$${with2xSum.usd.toFixed(0)} → ${with2xSum.pulls.toFixed(0)} pulls`;
+      $('ww-kpi-with2x-sub').textContent =
+        with2xSum.pulls > 0 ? `Blended $${with2xSum.rate.toFixed(2)}/pull across ${eligibleWith2x.length} packs` : 'No packs selected';
+      $('ww-kpi-no2x').textContent = `$${no2xSum.usd.toFixed(0)} → ${no2xSum.pulls.toFixed(0)} pulls`;
+      $('ww-kpi-no2x-sub').textContent =
+        no2xSum.pulls > 0 ? `Blended $${no2xSum.rate.toFixed(2)}/pull across ${eligibleNo2x.length} packs` : 'No packs selected';
+
+      const bucketSpecs: Array<{
+        title: string;
+        range: string;
+        packs: ValuedPack<WuwaPackMetrics>[];
+        skipped?: boolean;
+      }> = [
+        {
+          title: 'Bucket 1 · Ultra-Value Passes',
+          range: '≤ $1.10/pull',
+          packs: eligibleWith2x.filter((p) => p.usdPerPull <= 1.15),
+        },
+        {
+          title: 'Bucket 2 · All 6 Initial 2× Lunite Top-Ups',
+          range: '$1.21 – $1.33/pull',
+          packs: eligibleWith2x.filter((p) => p.meta.pack.category === 'topup_first'),
+          skipped: usedFirst,
+        },
+        {
+          title: 'Bucket 3 · Per-Phase & Monthly Bundles',
+          range: '$1.33 – $1.65/pull',
+          packs: eligibleWith2x.filter(
+            (p) => p.usdPerPull > 1.15 && p.meta.pack.category !== 'topup_first',
+          ),
+        },
+      ];
+
+      let cumUsd = 0;
+      let cumPulls = 0;
+      const bucketRows: string[] = [];
+
+      for (const b of bucketSpecs) {
+        if (b.packs.length === 0) continue;
+        const s = sumPacks(b.packs);
+        const packLabels = b.packs
+          .map((p) => {
+            const loc = localizeRotatingName(p.id, p.nameEn, p.nameZh, eraIdx);
+            return p.meta.pack.category === 'topup_first'
+              ? `$${p.priceUsd.toFixed(2)}`
+              : `${loc.en} ($${p.priceUsd.toFixed(2)})`;
           })
-          .join('');
-        $('ww-cart-list').innerHTML = `<table class="calc-table">
-          <thead><tr><th>Pack</th><th class="num">Qty</th><th class="num">Subtotal</th><th class="num">Pulls</th><th class="num">$/pull</th></tr></thead>
-          <tbody>${cartRows}</tbody>
-        </table>`;
+          .join(' · ');
+
+        if (b.skipped) {
+          bucketRows.push(`<tr class="bucket-skipped">
+            <td><strong>${b.title}</strong><div style="font-size:0.76rem;color:var(--muted)">Already used — skipped in cumulative totals</div></td>
+            <td class="num">$${s.usd.toFixed(2)}</td>
+            <td class="num">${s.pulls.toFixed(1)}</td>
+            <td class="num">$${s.rate.toFixed(2)}</td>
+            <td class="num">—</td>
+            <td class="num">—</td>
+          </tr>`);
+        } else {
+          cumUsd += s.usd;
+          cumPulls += s.pulls;
+          const cumRate = cumPulls > 0 ? cumUsd / cumPulls : Infinity;
+          bucketRows.push(`<tr class="in-plan">
+            <td>
+              <strong>${b.title}</strong> <span class="badge">${b.range}</span>
+              <div style="font-size:0.76rem;color:var(--muted);margin-top:0.2rem">${packLabels}</div>
+            </td>
+            <td class="num">+$${s.usd.toFixed(2)}</td>
+            <td class="num">+${s.pulls.toFixed(1)}</td>
+            <td class="num"><strong>$${s.rate.toFixed(2)}</strong></td>
+            <td class="num"><strong>$${cumUsd.toFixed(2)}</strong><div style="font-size:0.75rem;color:var(--muted)">${cumPulls.toFixed(1)} pulls</div></td>
+            <td class="num"><strong>$${cumRate.toFixed(2)}</strong></td>
+          </tr>`);
+        }
       }
+
+      // Bucket 4: Unlimited Repeat $99.99 step
+      const rep99Usd = 99.99;
+      const rep99Pulls = 8080 / 160;
+      const after1RepUsd = cumUsd + rep99Usd;
+      const after1RepPulls = cumPulls + rep99Pulls;
+      bucketRows.push(`<tr>
+        <td>
+          <strong>Bucket 4 · Repeat $99.99 Top-Up (Unlimited)</strong> <span class="badge warn">$1.98/pull</span>
+          <div style="font-size:0.76rem;color:var(--muted);margin-top:0.2rem">Only after clearing Buckets 1–3 · +$99.99 (+50.5 pulls) per repeat</div>
+        </td>
+        <td class="num">+$99.99</td>
+        <td class="num">+50.5</td>
+        <td class="num">$1.98</td>
+        <td class="num">$${after1RepUsd.toFixed(2)}<div style="font-size:0.75rem;color:var(--muted)">${after1RepPulls.toFixed(1)} pulls</div></td>
+        <td class="num">$${(after1RepUsd / after1RepPulls).toFixed(2)}</td>
+      </tr>`);
+
+      $('ww-buckets-table').innerHTML = `<table class="calc-table">
+        <thead><tr>
+          <th>Spending Bucket (Buy Top-Down)</th>
+          <th class="num">Tier $</th>
+          <th class="num">Tier Pulls</th>
+          <th class="num">Tier $/pull</th>
+          <th class="num">Cumulative</th>
+          <th class="num">Blended $/pull</th>
+        </tr></thead>
+        <tbody>${bucketRows.join('')}</tbody>
+      </table>`;
+
+      const activeIds = new Set(
+        (usedFirst ? eligibleNo2x : eligibleWith2x).map((p) => p.id),
+      );
 
       const tableRows = valued
         .map((p, idx) => {
           const isZero = p.effectivePulls <= 0;
           const isTrap = isZero || p.id === 'pioneer_podcast_connoisseur' || p.id === 'mats_trap_1999';
+          const isSkippedFirst = usedFirst && p.meta.pack.category === 'topup_first';
           const loc = localizeRotatingName(p.id, p.nameEn, p.nameZh, eraIdx);
-          const rowClass = isTrap ? 'trap-row' : inPlanIds.has(p.id) ? 'in-plan' : '';
+          const rowClass = isTrap
+            ? 'trap-row'
+            : isSkippedFirst
+              ? 'bucket-skipped'
+              : activeIds.has(p.id)
+                ? 'in-plan'
+                : '';
           const delta = p.meta.vsRepeat9999DeltaPct;
-          const deltaStr = isZero
-            ? '0 lim.'
-            : `${delta >= 0 ? '+' : ''}${delta.toFixed(1)}%`;
+          const deltaStr = isZero ? '0 lim.' : `${delta >= 0 ? '+' : ''}${delta.toFixed(1)}%`;
           return `<tr class="${rowClass}">
             <td class="num">${isZero ? '—' : idx + 1}</td>
             <td><strong>${loc.en}</strong> <span style="color:var(--muted)">(${loc.zh})</span></td>
@@ -554,9 +651,8 @@ const base = import.meta.env.BASE_URL.endsWith('/')
         `(vs. your marginal pack at $${marginal.toFixed(2)}/pull).`;
     }
 
-    ['ww-era', 'ww-budget-usd', 'ww-res-only', 'ww-used-first', 'ww-excl-anniv', 'ww-excl-timegated', 'ww-spending-event', 'ww-acc-tier']
+    ['ww-era', 'ww-res-only', 'ww-used-first', 'ww-excl-anniv', 'ww-excl-timegated', 'ww-spending-event', 'ww-acc-tier']
       .forEach((id) => $(id).addEventListener('change', renderShop));
-    $('ww-budget-usd').addEventListener('input', renderShop);
 
     runSim();
     renderShop();

@@ -181,7 +181,7 @@ const base = import.meta.env.BASE_URL.endsWith('/')
               <strong id="ef-w-display">1.00×</strong>
             </label>
             <input id="ef-w-slider" type="range" min="0" max="2.5" step="0.05" value="1.0" />
-            <span class="field-hint">1.0 = sig weapon valued equally to 1 wanted UP operator.</span>
+            <span id="ef-w-hint" class="field-hint">1.0 = sig weapon valued equally to 1 wanted UP operator.</span>
           </div>
           <div class="preset-row" id="ef-w-presets">
             <button type="button" class="preset-btn" data-w="0">0 (Char-Only)</button>
@@ -192,11 +192,24 @@ const base = import.meta.env.BASE_URL.endsWith('/')
           </div>
 
           <div class="field">
-            <label for="ef-dossier-mode">60-Pull Dossier Mode</label>
+            <label for="ef-dossier-mode">
+              <span>
+                60-Pull Dossier Habit (寻访情报书)
+                <span
+                  class="info-tip"
+                  tabindex="0"
+                  title="Pulling 60+ times on a Chartered banner grants 10 free pulls usable only on the next banner. Pulling consecutively lowers avg UP operator cost from 79.29 to 71.71 pulls (so 1 weapon Issue = 71.71/5.55 = 12.93×w char pulls); skipping banners lets the Dossier expire (79.29/5.55 = 14.29×w)."
+                  aria-label="Explain 60-Pull Dossier impact"
+                >?</span>
+              </span>
+            </label>
             <select id="ef-dossier-mode">
-              <option value="consecutive" selected>Consecutive banners (k = 12.93)</option>
-              <option value="saver_120">120-Saver skipping banners (k = 14.29)</option>
+              <option value="consecutive" selected>Pull consecutive banners (use 10× Dossier → 71.7 avg/UP)</option>
+              <option value="saver_120">Skip banners / 120-saver (Dossier expires → 79.3 avg/UP)</option>
             </select>
+            <span class="field-hint">
+              Determines whether the free next-banner 10-pull lowers your UP operator cost (<a href={`${base}endfield/usd-value/#5-methodology-assumptions--verified-sources`}>formula details</a>).
+            </span>
           </div>
 
           <div class="field">
@@ -529,8 +542,15 @@ const base = import.meta.env.BASE_URL.endsWith('/')
 
     function setW(w: number) {
       currentW = w;
-      $('ef-w-display').textContent = Number.isFinite(w) ? `${w.toFixed(2)}×` : '∞ (AT-Only)';
-      if (Number.isFinite(w)) wSlider.value = String(Math.min(2.5, Math.max(0, w)));
+      const isInf = !Number.isFinite(w);
+      $('ef-w-display').textContent = isInf ? '∞ (AT-Only)' : `${w.toFixed(2)}×`;
+      wSlider.value = isInf ? wSlider.max : String(Math.min(2.5, Math.max(0, w)));
+      wSlider.classList.toggle('slider-inf', isInf);
+      $('ef-w-hint').textContent = isInf
+        ? 'AT-Only mode (w → ∞): ranking strictly by $/10× Issue (1:25 Orig→AT). Drag slider to return to finite w.'
+        : w === 0
+          ? 'Char-Only mode (w = 0): ignoring Arsenal Tickets completely ($/char pull).'
+          : `${w.toFixed(2)}× = 1 sig weapon valued at ${w.toFixed(2)}× of 1 wanted UP operator.`;
       wPresets.forEach((btn) => {
         const bw = btn.dataset.w === 'inf' ? Infinity : Number(btn.dataset.w);
         btn.classList.toggle('active', bw === w);
