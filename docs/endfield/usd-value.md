@@ -82,19 +82,19 @@
 
 ## 2. All 6 US Origeometry (*衍质源石*) Top-Up Tiers
 
-Conversion baseline: `1` **Origeometry (*衍质源石*)** = `75` **Oroberyl (*嵌晶玉*)** (`0.15` char pull at `500`/pull) = `25` **Arsenal Tickets (*武库配额*)** (`79.2` Orig = `1,980` AT = `1` `10×` Issue). *(First-time bonuses are one-time per account and reset on Anniversary, e.g., v2.0.)*
+Conversion baseline: `1` **Origeometry (*衍质源石*)** = `75` **Oroberyl (*嵌晶玉*)** (`0.15` direct char pull; `0.256` equiv pulls at `w = 1.0`) = `25` **Arsenal Tickets (*武库配额*)**. *(First-time bonuses reset on Anniversary, e.g., v2.0.)*
 
-| US Price | Pack Name | Base | First-Time Bonus *(Total)* | First Orig / \$1 *(Rank)* | Repeat Bonus *(Total)* | Repeat Orig / \$1 *(Rank)* |
+| US Price | Pack Name | Base | First-Time Bonus *(Total)* | First `$/pull` (`w = 1.0`) *(Rank)* | Repeat Bonus *(Total)* | Repeat `$/pull` (`w = 1.0`) *(Rank)* |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| **\$1.99** | Mine bits of Origeometry | `4` | **`+8`** (`3×` = **`12`**) | **`6.030`** **(#1)** | **`+2`** (`6`) | `3.015` (#5) |
-| **\$69.99** | Mine a crate of Origeometry | `194` | `+194` (`2×` = `388`) | `5.544` (#2) | **`+48`** (`242`) | **`3.458`** **(#1)** |
-| **\$20.99** | Mine a bag of Origeometry | `57` | `+57` (`2×` = `114`) | `5.431` (#3) | **`+11`** (`68`) | `3.240` (#3) |
-| **\$33.99** | Mine a box of Origeometry | `92` | `+92` (`2×` = `184`) | `5.413` (#4) | **`+20`** (`112`) | `3.295` (#2) |
-| **\$12.99** | Mine a pile of Origeometry | `34` | `+34` (`2×` = `68`) | `5.235` (#5) | **`+6`** (`40`) | `3.079` (#4) |
-| **\$8.99** | Mine a set of Origeometry | `21` | `+21` (`2×` = `42`) | **`4.672`** **(#6 Worst)** | **`+5`** (`26`) | **`2.892`** **(#6 Worst)** |
+| **\$1.99** | Mine bits of Origeometry | `4` | **`+8`** (`3×` = **`12`**) | **`$0.65`** **(#1)** | **`+2`** (`6`) | `$1.30` (#5) |
+| **\$69.99** | Mine a crate of Origeometry | `194` | `+194` (`2×` = `388`) | `$0.70` (#2) | **`+48`** (`242`) | **`$1.13`** **(#1)** |
+| **\$20.99** | Mine a bag of Origeometry | `57` | `+57` (`2×` = `114`) | `$0.72` (#3) | **`+11`** (`68`) | `$1.21` (#3) |
+| **\$33.99** | Mine a box of Origeometry | `92` | `+92` (`2×` = `184`) | `$0.72` (#4) | **`+20`** (`112`) | `$1.19` (#2) |
+| **\$12.99** | Mine a pile of Origeometry | `34` | `+34` (`2×` = `68`) | `$0.75` (#5) | **`+6`** (`40`) | `$1.27` (#4) |
+| **\$8.99** | Mine a set of Origeometry | `21` | `+21` (`2×` = `42`) | **`$0.84`** **(#6 Worst)** | **`+5`** (`26`) | **`$1.35`** **(#6 Worst)** |
 
-- **Regional USD quirk:** On first purchase, **\$20.99 slightly beats \$33.99** (`5.431` vs. `5.413`); on repeat, **\$33.99 beats \$20.99** (`3.295` vs. `3.240`) and **\$1.99 beats \$8.99** (`3.015` vs. `2.892`).
-- **Every first-time tier beats every repeat tier:** Even worst first-time (**\$8.99**, `4.672`) gives **`+35.1%` more Orig/\$1** than best repeat (**\$69.99**, `3.458`).
+- **Regional USD quirk:** On first purchase, **\$20.99 slightly beats \$33.99** (`$0.719` vs. `$0.721/pull`); on repeat, **\$33.99 beats \$20.99** (`$1.19` vs. `$1.21/pull`) and **\$1.99 beats \$8.99** (`$1.30` vs. `$1.35/pull`).
+- **Every first-time tier beats every repeat tier:** Even worst first-time (**\$8.99**, `$0.84/pull`) is **`26%` cheaper per pull** (`+35.1%` more pulls/\$1) than best repeat (**\$69.99**, `$1.13/pull`).
 
 ---
 
@@ -102,28 +102,30 @@ Conversion baseline: `1` **Origeometry (*衍质源石*)** = `75` **Oroberyl (*�
 
 New Operator Outfits and Accessories (starting in v2.0, e.g., Zhuang Fangyi's *Court of Shedding Plum* outfit + weapon shell and *Shade of Setting Plum* accessory) can be bought with **either direct USD or Origeometry (*衍质源石*, the yellow stones — NOT Oroberyl / *嵌晶玉*)**.
 
-| Cosmetic Item (v2.0 Official Pricing) | Origeometry Cost | Direct USD Cost | Implied Rate (`Orig / $1`) | Direct Pull Opportunity Cost | Cost via Repeat \$69.99 Top-Up |
+Paying direct USD instead of Origeometry saves your stones for pulls — below is the exact **`$/pull`** (`w = 1.0`, same unit as Table 1) you are effectively paying for those saved pulls:
+
+| Cosmetic Item (v2.0 Official Pricing) | Origeometry Cost *(Equiv. Pulls)* | Direct USD Cost | Implied `$/pull` (`w = 1.0`) | Implied `$/pull` (`w = 0`, Char-Only) | Cost via Repeat \$69.99 Top-Up |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Operator Outfit — 2.0 Launch Discount** *(e.g. Court of Shedding Plum)* | **`98` Orig** | **\$23.99** | **`4.085` Orig/\$1** | `14.7` pulls | \$28.34 *(USD saves `15.4%`)* |
-| **Operator Outfit — Post-2.0 Full Price** | **`128` Orig** | **\$29.99** | **`4.268` Orig/\$1** | `19.2` pulls | \$37.02 *(USD saves `19.0%`)* |
-| **Operator Accessory** *(e.g. Shade of Setting Plum)* | **`18` Orig** | **\$3.99** | **`4.511` Orig/\$1** | `2.7` pulls | \$5.21 *(USD saves `23.4%`)* |
+| **Operator Outfit — 2.0 Launch Discount** *(e.g. Court of Shedding Plum)* | **`98` Orig** *(`25.1`)* | **\$23.99** | **`$0.96`** | `$1.52` | \$28.34 *(USD saves `15.4%`)* |
+| **Operator Outfit — Post-2.0 Full Price** | **`128` Orig** *(`32.8`)* | **\$29.99** | **`$0.91`** | `$1.46` | \$37.02 *(USD saves `19.0%`)* |
+| **Operator Accessory** *(e.g. Shade of Setting Plum)* | **`18` Orig** *(`4.6`)* | **\$3.99** | **`$0.87`** | `$1.38` | \$5.21 *(USD saves `23.4%`)* |
 
 ### Which Currency to Use — By Spending Tier
 
-The decision is a pure comparison between the cosmetic's implied rate (`4.085 – 4.511` Orig/\$1) and your **marginal cost of Origeometry / pulls**:
+Compare the outfit's implied **`$0.87 – $0.96/pull`** directly against your **next marginal pack in Table 1** *(cheaper next pack → spend Origeometry; pricier next pack → pay direct USD; the breakpoint is identical at every `w`)*:
 
-| Spending Tier | Marginal Rate (`Orig / $1`) | Recommendation | Why |
+| Spending Tier | Next Pack Cost (`$/pull`, `w = 1.0`) | Recommendation | Why |
 | :--- | :---: | :---: | :--- |
-| **F2P (`$0` budget)** | Free saved Orig *(~`326` in Year 1)* | **Use Origeometry** | Only way to buy without spending cash (weigh against `14.7` / `19.2` pulls). |
-| **Light Spender *(Monthly / BP + unused First-Time Top-Ups)*** | **`4.672 – 6.030`** *(all 6 first-time tiers)* | **Use Origeometry** *(top up a first-time tier instead of paying direct USD!)* | **Every first-time tier beats direct USD!** Example: buying **\$20.99 first-time (`114` Orig)** buys the `98`-Orig outfit **plus `16` leftover Orig (`2.4` pulls)** for **\$3.00 less cash** than paying \$23.99 directly. *(v2.0 resets all first-time bonuses!)* |
-| **Mid Spender *(exhausted first-time top-ups, still buying `$1.50`/pull HH bundles)*** | **`4.447` equiv.** *(`$14.99` / `$44.99` bundles)* | **Origeometry for Outfits** (`4.085` / `4.268`); **tie / slight USD edge on \$3.99 Accessory** (`4.511`) | Spending \$23.99 on `$1.50`/pull bundles yields `16.0` pulls vs. `14.7` pulls saved by keeping `98` Orig — so spend Orig on the outfit and save your cash for `$1.50`/pull bundles. |
-| **Dolphin / Whale *(buying Repeat Top-Ups)*** | **`2.892 – 3.458`** *(repeat \$8.99–\$69.99)* | **ALWAYS Pay Direct USD** | Direct USD beats even repeat \$69.99 (`3.458` Orig/\$1) by **`15.4%`** (discount outfit), **`19.0%`** (full outfit), and **`23.4%`** (accessory). Keep your Origeometry for pulls. |
+| **F2P (`$0` budget)** | Free saved Orig *(~`326` in Year 1)* | **Use Origeometry** | Only way to buy without spending cash (weigh against `25.1` / `32.8` equiv pulls). |
+| **Light Spender *(Monthly / BP + unused First-Time Top-Ups)*** | **`$0.65 – $0.84/pull`** *(all 6 first-time tiers)* | **Use Origeometry** *(top up a first-time tier instead of direct USD!)* | **Every first-time tier is cheaper than `$0.87 – $0.96/pull`.** Example: **\$20.99 first-time (`114` Orig)** buys the `98`-Orig outfit **plus `16` leftover Orig** for **\$3.00 less cash** than paying \$23.99 directly. *(v2.0 resets all first-time bonuses!)* |
+| **Mid Spender *(exhausted first-time top-ups, buying `$0.88/pull` HH bundles)*** | **`$0.88/pull`** *(`$14.99` / `$44.99` bundles)* | **Origeometry for Outfits** (`$0.96` / `$0.91`); **tie / slight USD edge on \$3.99 Accessory** (`$0.87`) | `$0.88/pull` bundles beat paying `$0.96` / `$0.91/pull` via direct USD — spend Orig on outfits and save cash for `$14.99` / `$44.99` HH bundles. |
+| **Dolphin / Whale *(buying Protocol Flow or Repeat Top-Ups)*** | **`$1.00 – $1.35/pull`** *(Protocol Flow & repeat tiers)* | **ALWAYS Pay Direct USD** | Paying `$0.87 – $0.96/pull` via direct USD beats even repeat \$69.99 (`$1.13/pull`) by **`15.4%`** (discount outfit), **`19.0%`** (full outfit), and **`23.4%`** (accessory). Keep Origeometry for pulls. |
 
 ---
 
 ## 4. Key Takeaways & Traps
 
-1. **\$1.99 is `3×` (`4 + 8 = 12`), not `2×`:** Makes \$1.99 the **#1 first-time top-up tier** (`$0.65/pull`, `6.030` Orig/\$1) — beating \$69.99 (`$0.70/pull`) and beating the \$13.99 AT pack even on pure AT (`$13.13` vs. `$13.85 / Issue`).
+1. **\$1.99 is `3×` (`4 + 8 = 12`), not `2×`:** Makes \$1.99 the **#1 first-time top-up tier** (`$0.65/pull`) — beating \$69.99 (`$0.70/pull`) and beating the \$13.99 AT pack even on pure AT (`$13.13` vs. `$13.85 / Issue`).
 2. **Protocol Customized (*协议定制*, \$9.99) is a monster weapon + pull pack:** Even ignoring the BP `6★` Weapon Supply box and materials, `36` Orig + `2,400` AT delivers **`$0.40/pull`** (and **`$5.99 – $6.76 / Issue`**, over `2×` cheaper than \$13.99 Value AT).
 3. **Comparing the *worst* first-time tier (\$8.99 `2×`) against \$13.99 AT:**
    - **Wanting char pulls too:** Even worst first-time **\$8.99** (`$0.84/pull` at `w = 1.0`) beats \$13.99 AT (`$1.07/pull`) unless you value a sig weapon at **`> 1.54×`** a wanted UP character.
@@ -144,9 +146,9 @@ The decision is a pure comparison between the cosmetic's implied rate (`4.085 �
 #### 1. `$/pull` Formula & Universal Weapon-vs-Char Ratio (`w`)
 Let **`w` = (value of `1` featured sig weapon) ÷ (value of `1` wanted UP character)** — universally **Weapon ÷ Character**, centered at **`w = 1.0`**. Since `1` featured sig weapon averages **`5.547` `10×` Issues** and `1` wanted UP character averages **`71.71` paid pulls** (using the 60-pull *Headhunting Dossier*), `1` `10×` Issue is worth $k \cdot w$ character pulls where $k = \frac{71.71}{5.547} = \mathbf{12.93}$:
 
-$$
+```math
 \text{USD per Equiv. Pull}(P, w) = \frac{1}{C + (12.93 \cdot w) \cdot W}
-$$
+```
 
 where $C$ = reinvested character pulls/\$1 and $W$ = total `10×` Issues/\$1 (direct AT + char-pull AT byproduct).
 
@@ -163,9 +165,9 @@ where $C$ = reinvested character pulls/\$1 and $W$ = total `10×` Issues/\$1 (di
 - **Naive raw math (`11.88`, ignoring side outputs):** `79.2` Origeometry converts either to `1.000` `10×` Issue (`1,980` AT at `1:25`) or to `11.88` direct char pulls (`5,940` Oroberyl at `1:75`), giving the raw `11.88` pulls/Issue ratio (`w = 11.88 / 12.93 = 0.92×`).
 - **Actual math (counting *Bond Quota* + *AT byproduct*):** Spending those `11.88` direct char pulls on a Chartered banner actually yields **`12.72` reinvested char pulls** (`11.88 × 1.071`) **+ `0.585` FREE `10×` Issues** (`12.72 × 0.046`). So converting `79.2` Origeometry directly to AT only adds **`1.000 − 0.585 = 0.415` NET extra Issues** at the cost of **`12.72` char pulls**:
 
-$$
-\frac{12.72}{1.000 - 0.585} = \mathbf{30.7}\text{ char pulls per }10\times\text{ Issue} \;\Longleftrightarrow\; w_{\text{cap}} = \frac{30.7}{12.93} = \mathbf{2.37\times}
-$$
+```math
+\frac{12.72}{1.000 - 0.585} = \mathbf{30.7}\text{ char pulls per }10\times\text{ Issue} \quad \Longleftrightarrow \quad w_{\text{cap}} = \frac{30.7}{12.93} = \mathbf{2.37}\times
+```
 
 - (`w_cap = 2.14×` for a 120-saver; `2.02×` without 30-pull *Urgent Recruitment*.) Bottom line: **never** convert Origeometry `1:25` directly into AT unless you value a sig weapon at **`> 2.37×`** a wanted UP character.
 
