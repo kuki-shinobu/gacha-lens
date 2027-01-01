@@ -191,11 +191,29 @@ On **Chartered Headhunting (*特许寻访*)**, every `6★` before the `120` spa
   <img alt="Arknights: Endfield Arsenal Issue Featured 6-Star Weapon Distribution" src="./assets/weapon-issue-dist-dark.svg">
 </picture>
 
-<details>
-<summary><strong>Click to expand Issue-by-Issue Weapon Table (Issues 1..8, Two 40-Pity Interpretations)</strong></summary>
+### 4.1 40-Weapon Pity: Model A vs. Model B
 
-- **Model A (`40th-slot hard pity`, conservative default):** Slots `1–9` roll normally (`4%`); slot `10` forces a `6★` only if all `39` prior weapons missed → `s_pity = 26.18%`, **`E = 5.547` Issues (`10,984` AT)**, **`43.00%`** reach Issue 8.
-- **Model B (`1-slot forced 6★ in 4th 10-pull`):** One slot in Issue 4 is unconditionally a `6★` (`25%` featured) + 9 normal slots → `s_pity = 31.49%`, **`E = 5.474` Issues (`10,838` AT)**, **`40.93%`** reach Issue 8.
+**Why two models exist (*4次申领保底机制*):** The official in-game rule (*武库申领 — 申领详情*) states: *"如果连续3次申领均没有获取6星武器，则第4次申领必定能获取6星武器"* (*"If 3 consecutive Issues yield no `6★` weapon, the 4th Issue is guaranteed to yield a `6★` weapon"*). Because *Arsenal Issue* forces `10×` pulls and Hypergryph does **not** publish a consolidated `6★` weapon rate (*综合概率*) or the server's internal slot order inside a 4th dry Issue, community calculators split into two exact interpretations:
+
+- **Model A (`40th-slot hard pity`, conservative default):** Pull-level counter (`1..40`). Slots `1–9` of the 4th dry Issue roll at the normal `4%` rate; slot `10` (weapon `#40`) forces a `6★` (`25%` featured) **only if** all `39` prior weapons missed (if any slot `1–9` rolls a natural `6★`, slot `10` rolls normally at `4%`). Used by *EndfieldTools*, *GachaFans* (`"simulated as pull 40"`), CN NGA theorycraft (`tid=46133862`), and Steam's *Pulling with Warfarin* (`5.55` Issues / `10,984` AT).
+- **Model B (`1-slot forced 6★ in 4th Issue`):** Batch-level slot reservation. On the 4th dry Issue, `1` slot is unconditionally reserved as a guaranteed `6★` (`25%` featured) and the remaining `9` slots roll independently at `4%` (`1%` featured). Used by batch-level `10`-pull Markov analyses (e.g., `r/Endfield`, `s_pity = 31.49%`).
+
+| Metric | **Model A (`40th-slot hard pity`)** | **Model B (`1-slot forced 6★`)** |
+| :--- | :---: | :---: |
+| Featured hit chance on 4th dry Issue (`s_pity`) | `26.18%` | `31.49%` |
+| Expected cost for 1st featured weapon | **`5.547` Issues** (`10,984` AT) | **`5.474` Issues** (`10,838` AT) |
+| Probability of hitting Issue 8 spark (`15,840` AT) | `43.00%` | `40.93%` |
+| Long-run `6★` rate *(no Issue-8 spark)* | **`4.814%`** (`1` per `2.08` Issues) | **`5.175%`** (`1` per `1.93` Issues) |
+| Banner `6★` rate *(stop at 1st featured, incl. Issue-8 spark)* | **`5.270%`** | **`5.577%`** |
+| **`P(≥2 6★)` in a 4th dry Issue** *(decisive empirical test)* | **`5.82%`** *(same as a normal 10-pull)* | **`30.75%`** *(`1 - 0.96^9`, `5.3×` higher)* |
+
+**What existing data favors:** Current evidence **leans toward Model A**, though no public tracker has yet published the decisive slot-level 4th-Issue test:
+1. **Empirical pull-log rates (`EndfieldPlus` / `EndfieldBuild` Oct 2026 snapshot):** Across **`3,130,050` pulls** on *All Weapons* (`13,321` players, `29.38%` rate-up share), the observed `6★` rate is **`5.19%`**; across **`252,670` pulls** on *Basic Weapon* (`7,150` players), it is **`4.91%`**. Both fall squarely inside Model A's **`4.81%–5.27%`** range (mixing multi-copy/abandoned runs with stop-at-Issue-8-spark banners) and below Model B's stop-at-featured expectation (`~5.35%–5.58%`). *(Caveat: self-selected tracker aggregates mix partial runs and cannot formally prove slot mechanics on their own.)*
+2. **Engine consistency:** Endfield's `10`-pull `5★+` pity already uses a per-pull counter (roll slots `1–9` normally; override slot `10` only if still dry); the same counter at weapon `#40` produces Model A directly.
+3. **Decisive test & practical impact:** Counting **`P(≥2 6★)` inside 4th dry Issues** (`5.82%` vs. `30.75%`) in raw pull logs settles the two models decisively with `~100` dry-streak samples. Practically, the two models differ by only **`0.073` Issues (`146` AT, `1.3%`)** in expected cost, so we use **Model A as the conservative default** and keep Model B selectable in the calculator.
+
+<details>
+<summary><strong>Click to expand Issue-by-Issue Weapon Table (Issues 1..8, Model A vs. Model B)</strong></summary>
 
 | Issue (Weapons) | Cost (*Arsenal Tickets / 武库配额*) | Model A: Exact PMF | Model A: Cum. | Model B: Exact PMF | Model B: Cum. |
 | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -207,8 +225,6 @@ On **Chartered Headhunting (*特许寻访*)**, every `6★` before the `120` spa
 | 6 (`60`) | `11,880` | `6.31%` | `51.40%` | `6.48%` | `53.35%` |
 | 7 (`70`) | `13,860` | `5.60%` | `57.00%` | `5.72%` | `59.07%` |
 | 8 (`80`, Spark) | `15,840` | **`43.00%`** | `100.00%` | **`40.93%`** | `100.00%` |
-
-*Long-run `6★` weapon rate with 4-Issue pity (excl. milestones): `0.4814` `6★`/Issue (`4.814%` overall, 1 every `2.08` Issues).*
 
 </details>
 

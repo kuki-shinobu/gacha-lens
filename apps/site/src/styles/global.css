@@ -977,6 +977,24 @@ a:hover {
   z-index: 60;
 }
 
+.tip-popover::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 10px;
+}
+
+.tip-popover a.tip-link {
+  display: inline-block;
+  margin-top: 0.4rem;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .tip-wrap:hover .tip-popover,
 .tip-wrap.open .tip-popover {
   display: block;
