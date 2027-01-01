@@ -1,0 +1,936 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Arknights: Endfield (明日方舟：终末地) — Gacha Probability Math &amp; Backing Evidence · Gacha Lens</title><meta name="description" content="Arknights: Endfield (明日方舟：终末地) exact gacha probability math, 6★-overrides-5★ Markov chain, Arsenal Issue, and Bond Quota rebate specification."><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1117'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%232dd4bf' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23f59e0b'/%3E%3C/svg%3E"><script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('gacha-lens-theme');
+          if (saved === 'light' || saved === 'dark') {
+            document.documentElement.setAttribute('data-theme', saved);
+          }
+        } catch (_) {}
+      })();
+    </script><link rel="stylesheet" href="/gacha-lens/pr-preview/pr-4/assets/math.BuF88S09.css"></head> <body> <header class="site-header"> <div class="header-inner"> <a class="brand" href="/gacha-lens/pr-preview/pr-4/"> <span>Gacha Lens</span> <span class="brand-sub">Probability &amp; USD Value</span> </a> <nav class="nav-links" aria-label="Primary navigation"> <a class="nav-link" href="/gacha-lens/pr-preview/pr-4/">
+Overview
+</a> <a class="nav-link" href="/gacha-lens/pr-preview/pr-4/endfield/math/" aria-current="page">
+Endfield Math (终末地)
+</a> <a class="nav-link" href="/gacha-lens/pr-preview/pr-4/endfield/usd-value/">
+Endfield USD
+</a> <a class="nav-link" href="/gacha-lens/pr-preview/pr-4/wuwa/math/">
+WuWa Math (鸣潮)
+</a> <a class="nav-link" href="/gacha-lens/pr-preview/pr-4/wuwa/usd-value/">
+WuWa USD
+</a> <a class="nav-link" href="https://github.com/kuki-shinobu/gacha-lens" target="_blank" rel="noreferrer">
+GitHub
+</a> <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle color theme">
+Light mode
+</button> </nav> </div> </header> <main class="site-main">  <div class="doc-toolbar"> <span>Source: <code>docs/endfield/gacha-math.md</code></span> <a href="https://github.com/kuki-shinobu/gacha-lens/blob/main/docs/endfield/gacha-math.md" target="_blank" rel="noreferrer">
+View Markdown on GitHub ↗
+</a> </div> <article class="prose"><h1 id="arknights-endfield-明日方舟终末地--gacha-probability-math--backing-evidence">Arknights: Endfield (<em>明日方舟：终末地</em>) — Gacha Probability Math &#x26; Backing Evidence</h1>
+<blockquote>
+<p><strong>Scope:</strong> Standalone mathematical specification and multilingual backing evidence (EN / 中文 / 日本語 / 한국어) for <strong>Arknights: Endfield (<em>明日方舟：终末地</em>)</strong> (Americas/Europe Global v1.7, Dec 2026).</p>
+</blockquote>
+<p><strong>Quick Jump:</strong>
+<a href="#tldr-quick-reference">TL;DR</a> ·
+<a href="#1-what-overall-rate-%E7%BB%BC%E5%90%88%E6%A6%82%E7%8E%87-means">1. What "Overall Rate (综合概率)" Means</a> ·
+<a href="#2-operator-banners-chartered-headhunting--%E7%89%B9%E8%AE%B8%E5%AF%BB%E8%AE%BF">2. Operator Banners &#x26; <code>6★</code> Overrides <code>5★</code></a> ·
+<a href="#3-featured-operator-cost--bonus-mechanics">3. Featured Operator &#x26; 120 Spark</a> ·
+<a href="#4-weapon-banner-arsenal-issue--%E6%AD%A6%E5%BA%93%E7%94%B3%E9%A2%86">4. Weapon Banner (<em>Arsenal Issue / 武库申领</em>)</a> ·
+<a href="#5-side-outputs--pull-rebates-quota-exchange--%E9%85%8D%E9%A2%9D%E5%85%91%E6%8D%A2%E6%89%80">5. Side Outputs &#x26; Pull Rebates (<em>配额兑换所</em>)</a> ·
+<a href="#6-backing-evidence--multilingual-cross-check">6. Backing Evidence &#x26; Open Audits</a></p>
+<hr>
+<h2 id="tldr-quick-reference">TL;DR Quick Reference</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">Banner</th>
+<th align="center">Base Top Rate</th>
+<th align="center">Soft Pity (<em>软保底</em>)</th>
+<th align="center">Hard Pity (<em>硬保底</em>)</th>
+<th align="center">Featured Guarantee</th>
+<th align="center">Exact Mean / Overall Rate (<em>综合概率</em>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Chartered Headhunting (<em>特许寻访</em>)</strong> — Any <code>6★</code></td>
+<td align="center"><code>0.8%</code></td>
+<td align="center">Pull <code>66+</code> (<code>+5.0%</code>/pull)</td>
+<td align="center">Pull <code>80</code> (<code>100%</code>)</td>
+<td align="center"><code>50/50</code> <em>(carries <code>80</code>-pity)</em></td>
+<td align="center"><strong><code>53.90</code> pulls</strong> (<code>1.855%</code>)</td>
+</tr>
+<tr>
+<td align="left"><strong>Chartered Headhunting (<em>特许寻访</em>)</strong> — Featured <code>6★</code></td>
+<td align="center"><code>0.4%</code></td>
+<td align="center">Same <code>80</code>-pity counter</td>
+<td align="center"><code>120</code> Spark <em>(no carryover)</em></td>
+<td align="center">1× per banner (<code>240</code> token)</td>
+<td align="center"><strong><code>79.29</code> gross / <code>71.71</code> net</strong>* (<code>65.71</code> w/ <em>保障配额</em>)</td>
+</tr>
+<tr>
+<td align="left"><strong>Arsenal Issue (<em>武库申领</em>)</strong> — Any <code>6★</code> Weapon</td>
+<td align="center"><code>4.0%</code></td>
+<td align="center"><strong>None</strong></td>
+<td align="center"><code>4</code> Issues (<code>40</code> weapons)</td>
+<td align="center"><code>25/75</code> <em>(no carryover)</em></td>
+<td align="center"><strong><code>2.08</code> Issues</strong> (<code>4.814%</code>)</td>
+</tr>
+<tr>
+<td align="left"><strong>Arsenal Issue (<em>武库申领</em>)</strong> — Featured <code>6★</code> Weapon</td>
+<td align="center"><code>1.0%</code></td>
+<td align="center"><strong>None</strong></td>
+<td align="center"><code>8</code> Issues (<code>80</code> weapons)</td>
+<td align="center">1× per banner (<code>15,840</code> AT)</td>
+<td align="center"><strong><code>5.55</code> Issues</strong> (<code>10,984</code> AT)</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>*<code>79.29</code> gross and <code>71.71</code> net (with 60-pull Dossier) are <strong>pre-rebate</strong>; factoring in uncapped <strong>Bond Quota (保障配额)</strong> cashback lowers steady-state net cost to <strong><code>65.71</code> pulls</strong> (see <a href="#5-side-outputs--pull-rebates-quota-exchange--%E9%85%8D%E9%A2%9D%E5%85%91%E6%8D%A2%E6%89%80">Section 5</a>).</em></p>
+<details>
+<summary><strong>Bilingual Glossary (EN / 中文 / 日本語 / 한국어)</strong></summary>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">Concept</th>
+<th align="left">English (Americas/Europe)</th>
+<th align="left">Chinese (简体中文)</th>
+<th align="left">Japanese (日本語)</th>
+<th align="left">Korean (한국어)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Limited Character Banner</td>
+<td align="left">Chartered Headhunting</td>
+<td align="left">特许寻访</td>
+<td align="left">特別スカウト</td>
+<td align="left">특별 허가 헤드헌팅</td>
+</tr>
+<tr>
+<td align="left">Rerun Character Banner</td>
+<td align="left">RE-Factor Headhunting</td>
+<td align="left">重构寻访</td>
+<td align="left">再構築スカウト</td>
+<td align="left">재구축 헤드헌팅</td>
+</tr>
+<tr>
+<td align="left">Standard Character Banner</td>
+<td align="left">Basic Headhunting</td>
+<td align="left">基础寻访</td>
+<td align="left">通常スカウト</td>
+<td align="left">기초 헤드헌팅</td>
+</tr>
+<tr>
+<td align="left">Beginner Banner (40 pulls)</td>
+<td align="left">New Horizons Headhunting</td>
+<td align="left">启程寻访</td>
+<td align="left">旅立ちスカウト</td>
+<td align="left">여정의 시작 헤드헌팅</td>
+</tr>
+<tr>
+<td align="left">Weapon Banner (10x only)</td>
+<td align="left">Arsenal Issue</td>
+<td align="left">武库申领</td>
+<td align="left">武庫申請</td>
+<td align="left">무기고 신청</td>
+</tr>
+<tr>
+<td align="left">Paid Premium Currency</td>
+<td align="left">Origeometry (<code>1</code> = <code>75</code> Oroberyl / <code>25</code> AT)</td>
+<td align="left">衍质源石</td>
+<td align="left">展延源石</td>
+<td align="left">오리지오메트리</td>
+</tr>
+<tr>
+<td align="left">Standard Pull Currency</td>
+<td align="left">Oroberyl (<code>500</code>/pull)</td>
+<td align="left">嵌晶玉 (<code>500</code>/抽)</td>
+<td align="left">赤晶玉 (<code>500</code>/回)</td>
+<td align="left">오로베릴 (<code>500</code>/회)</td>
+</tr>
+<tr>
+<td align="left">Weapon Pull Currency</td>
+<td align="left">Arsenal Tickets / AT (<code>1,980</code>/10× Issue)</td>
+<td align="left">武库配额 (<code>1,980</code>/十连)</td>
+<td align="left">武庫配給</td>
+<td align="left">무기고 징표</td>
+</tr>
+<tr>
+<td align="left">30-Pull Free 10x Bonus</td>
+<td align="left">Urgent Recruitment</td>
+<td align="left">加急招募</td>
+<td align="left">緊急招集</td>
+<td align="left">긴급 모집</td>
+</tr>
+<tr>
+<td align="left">60-Pull Next-Banner 10x</td>
+<td align="left">Headhunting Dossier</td>
+<td align="left">寻访情报书</td>
+<td align="left">スカウト情報ファイル</td>
+<td align="left">헤드헌팅 정보서</td>
+</tr>
+<tr>
+<td align="left">Dupe Shop (Acquisition Center)</td>
+<td align="left">Quota Exchange</td>
+<td align="left">配额兑换所</td>
+<td align="left">配給交換所</td>
+<td align="left">징표 교환소</td>
+</tr>
+<tr>
+<td align="left">Uncapped Pull Rebate Currency</td>
+<td align="left">Bond Quota</td>
+<td align="left">保障配额</td>
+<td align="left">保証配給</td>
+<td align="left">보장 징표</td>
+</tr>
+<tr>
+<td align="left">Capped Banner-Permit Currency</td>
+<td align="left">AIC Quota</td>
+<td align="left">集成配额</td>
+<td align="left">集成配給</td>
+<td align="left">통합 징표</td>
+</tr>
+<tr>
+<td align="left">Excess <code>6★</code> Weapon Currency</td>
+<td align="left">Endpoint Quota</td>
+<td align="left">终点配额</td>
+<td align="left">高級配給</td>
+<td align="left">최후의 징표</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<hr>
+<h2 id="1-what-overall-rate-综合概率-means">1. What "Overall Rate (<em>综合概率</em>)" Means</h2>
+<p><strong>Short answer: Yes — it is literally the inverse of the expected pulls per hit as total pulls go to infinity (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>→</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">T \to \infty</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord">∞</span></span></span></span>).</strong></p>
+<p>Because pulling resets your pity counter to <code>0</code> every time you get a <code>6★</code>, each cycle is an independent renewal taking <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> pulls with mathematical expectation <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false">[</mo><mi>N</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">E[N]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mopen">[</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">]</span></span></span></span>. By the <strong>Elementary Renewal Theorem</strong>:</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Overall Rate (综合概率)</mtext><mo>=</mo><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>T</mi><mo>→</mo><mi mathvariant="normal">∞</mi></mrow></munder><mfrac><mrow><mtext>Total </mtext><mn>6</mn><mo>⋆</mo><mtext> obtained in </mtext><mi>T</mi><mtext> pulls</mtext></mrow><mi>T</mi></mfrac><mo>=</mo><mfrac><mn>1</mn><mrow><mi>E</mi><mo stretchy="false">[</mo><mi>N</mi><mo stretchy="false">]</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\text{Overall Rate (综合概率)} = \lim_{T \to \infty} \frac{\text{Total } 6\star \text{ obtained in } T \text{ pulls}}{T} = \frac{1}{E[N]}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">Overall Rate (</span><span class="mord cjk_fallback">综合概率</span><span class="mord">)</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.1158em;vertical-align:-0.7443em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-2.3557em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span><span class="mrel mtight">→</span><span class="mord mtight">∞</span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">lim</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7443em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">Total </span></span><span class="mord">6</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋆</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord text"><span class="mord"> obtained in </span></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord text"><span class="mord"> pulls</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.2574em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mopen">[</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">]</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span>
+<p>For Endfield's operator banners: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false">[</mo><msub><mi>N</mi><mn>6</mn></msub><mo stretchy="false">]</mo><mo>=</mo><mn>53.8993</mn><mtext>  </mtext><mo>⟹</mo><mtext>  </mtext><mfrac><mn>1</mn><mn>53.8993</mn></mfrac><mo>=</mo><mrow><mn mathvariant="bold">1.8553</mn><mi mathvariant="bold">%</mi></mrow></mrow><annotation encoding="application/x-tex">E[N_6] = 53.8993 \implies \frac{1}{53.8993} = \mathbf{1.8553\%}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mopen">[</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">6</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">]</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6684em;vertical-align:-0.024em;"></span><span class="mord">53.8993</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⟹</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">53.8993</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord"><span class="mord mathbf">1.8553%</span></span></span></span></span>.</p>
+<aside class="callout callout-note"><div class="callout-title">Note</div><div class="callout-body"><p><strong>Two practical caveats:</strong></p>
+<ol>
+<li><strong>Conservative rounding:</strong> Publishers typically round down slightly (e.g., to <code>1.8%</code>) for regulatory safety.</li>
+<li><strong>Infinite stream vs. finite session:</strong> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mi>E</mi><mo stretchy="false">[</mo><mi>N</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">1 / E[N]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mopen">[</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">]</span></span></span></span> assumes leftover pity is never abandoned. If you do <code>60</code> pulls on a banner and stop playing, your realized rate is closer to the <code>0.8%</code> base rate, not <code>1.855%</code>. On <em>Chartered Headhunting (特许寻访)</em>, the <code>120</code>-pull spark also nudges the <em>effective</em> featured rate above <code>1.855% / 2</code>.</li>
+</ol>
+</div></aside>
+<hr>
+<h2 id="2-operator-banners-chartered-headhunting--特许寻访">2. Operator Banners (<em>Chartered Headhunting / 特许寻访</em>)</h2>
+<p>Applies to <strong>Chartered Headhunting (<em>特许寻访</em>)</strong>, <strong>RE-Factor Headhunting (<em>重构寻访</em>)</strong>, and <strong>Basic Headhunting (<em>基础寻访</em>)</strong>.</p>
+<figure class="themed-chart">
+  <img class="chart-img chart-dark" src="/gacha-lens/pr-preview/pr-4/docs-assets/endfield/operator-pity-curve-dark.svg" alt="Arknights: Endfield 6-Star Operator Per-Pull Probability Curve" loading="lazy" decoding="async">
+  <img class="chart-img chart-light" src="/gacha-lens/pr-preview/pr-4/docs-assets/endfield/operator-pity-curve-light.svg" alt="Arknights: Endfield 6-Star Operator Per-Pull Probability Curve" loading="lazy" decoding="async">
+</figure>
+<h3 id="21-how-to-read-the-graph-per-pull-formula">2.1 How to Read the Graph (Per-Pull Formula)</h3>
+<p>Let <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>∈</mo><mo stretchy="false">{</mo><mn>1</mn><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><mn>80</mn><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">k \in \{1, \dots, 80\}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7335em;vertical-align:-0.0391em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">80</span><span class="mclose">}</span></span></span></span> be the pull index since the last <code>6★</code>:</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>h</mi><mn>6</mn></msub><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mn>6</mn><mo>⋆</mo><mtext> on pull </mtext><mi>k</mi><mo>∣</mo><mtext>no </mtext><mn>6</mn><mo>⋆</mo><mtext> in pulls </mtext><mn>1</mn><mo>…</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true">{</mo><mtable rowspacing="0.36em" columnalign="left left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0.008</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>1</mn><mo>≤</mo><mi>k</mi><mo>≤</mo><mn>65</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>0.008</mn><mo>+</mo><mn>0.05</mn><mtext> </mtext><mo stretchy="false">(</mo><mi>k</mi><mo>−</mo><mn>65</mn><mo stretchy="false">)</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>66</mn><mo>≤</mo><mi>k</mi><mo>≤</mo><mn>79</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1.00</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>k</mi><mo>=</mo><mn>80</mn></mrow></mstyle></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">h_6(k) = P(6\star \text{ on pull } k \mid \text{no } 6\star \text{ in pulls } 1 \dots k-1) =
+\begin{cases}
+0.008 &#x26; 1 \le k \le 65 \\
+0.008 + 0.05\,(k - 65) &#x26; 66 \le k \le 79 \\
+1.00 &#x26; k = 80
+\end{cases}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">6</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord">6</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋆</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord"> on pull </span></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord text"><span class="mord">no </span></span><span class="mord">6</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋆</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord"> in pulls </span></span><span class="mord">1</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:4.32em;vertical-align:-1.91em;"></span><span class="minner"><span class="mopen"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.35em;"><span style="top:-2.2em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎩</span></span></span><span style="top:-2.192em;"><span class="pstrut" style="height:3.15em;"></span><span style="height:0.316em;width:0.8889em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.8889em" height="0.316em" style="width:0.8889em" viewBox="0 0 888.89 316" preserveAspectRatio="xMinYMin"><path d="M384 0 H504 V316 H384z M384 0 H504 V316 H384z"></path></svg></span></span><span style="top:-3.15em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎨</span></span></span><span style="top:-4.292em;"><span class="pstrut" style="height:3.15em;"></span><span style="height:0.316em;width:0.8889em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.8889em" height="0.316em" style="width:0.8889em" viewBox="0 0 888.89 316" preserveAspectRatio="xMinYMin"><path d="M384 0 H504 V316 H384z M384 0 H504 V316 H384z"></path></svg></span></span><span style="top:-4.6em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎧</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.85em;"><span></span></span></span></span></span></span><span class="mord"><span class="mtable"><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.41em;"><span style="top:-4.41em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">0.008</span></span></span><span style="top:-2.97em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">0.008</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">0.05</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">65</span><span class="mclose">)</span></span></span><span style="top:-1.53em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">1.00</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.91em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:1em;"></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.41em;"><span style="top:-4.41em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">65</span></span></span><span style="top:-2.97em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">66</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">79</span></span></span><span style="top:-1.53em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">80</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.91em;"><span></span></span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span>
+<ul>
+<li><strong>Panel A (Per-pull conditional chance):</strong> Flat at <code>0.8%</code> through pull <code>65</code>, climbs linearly by <code>+5.0%</code>/pull from pull <code>66</code> (<code>5.8%</code>) to pull <code>79</code> (<code>70.8%</code>), then jumps to <code>100%</code> at pull <code>80</code>.</li>
+<li><strong>Panel B (Where hits actually land):</strong> <strong><code>40.7%</code></strong> of <code>6★</code> hits occur early (<code>≤ 65</code>). The remaining <code>59.3%</code> pile up sharply at pulls <strong><code>66–72</code></strong> (<strong>Median: <code>67</code></strong>, <strong>Mode: <code>69</code></strong> at <code>8.73%</code>), so reaching pull <code>80</code> happens only <strong><code>0.03%</code></strong> of the time (<strong>1 in 3,341</strong>).</li>
+</ul>
+<details>
+<summary><strong>Click to expand Full Pull-by-Pull Table (k = 1..65 checkpoints &#x26; every pull k = 66..80)</strong></summary>
+<h4 id="flat-base-rate-zone-1-le-k-le-65-constant-h_6k--08">Flat Base-Rate Zone (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>k</mi><mo>≤</mo><mn>65</mn></mrow><annotation encoding="application/x-tex">1 \le k \le 65</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7804em;vertical-align:-0.136em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8304em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">65</span></span></span></span>, constant <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>6</mn></msub><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0.8</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">h_6(k) = 0.8\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">6</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">0.8%</span></span></span></span>)</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="center">Pull <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></th>
+<th align="center">Per-Pull Chance <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>6</mn></msub><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">h_6(k)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">6</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">)</span></span></span></span></th>
+<th align="center">Exact Hit PMF <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>N</mi><mo>=</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(N=k)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">)</span></span></span></span></th>
+<th align="center">Cumulative <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>N</mi><mo>≤</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(N \le k)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">)</span></span></span></span></th>
+<th align="center">Still Dry <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>N</mi><mo>></mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(N > k)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">)</span></span></span></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">1</td>
+<td align="center"><code>0.8%</code></td>
+<td align="center"><code>0.8000%</code></td>
+<td align="center"><code>0.80%</code></td>
+<td align="center"><code>99.20%</code></td>
+</tr>
+<tr>
+<td align="center">10</td>
+<td align="center"><code>0.8%</code></td>
+<td align="center"><code>0.7442%</code></td>
+<td align="center"><code>7.72%</code></td>
+<td align="center"><code>92.28%</code></td>
+</tr>
+<tr>
+<td align="center">20</td>
+<td align="center"><code>0.8%</code></td>
+<td align="center"><code>0.6868%</code></td>
+<td align="center"><code>14.84%</code></td>
+<td align="center"><code>85.16%</code></td>
+</tr>
+<tr>
+<td align="center">30</td>
+<td align="center"><code>0.8%</code></td>
+<td align="center"><code>0.6338%</code></td>
+<td align="center"><code>21.41%</code></td>
+<td align="center"><code>78.59%</code></td>
+</tr>
+<tr>
+<td align="center">40</td>
+<td align="center"><code>0.8%</code></td>
+<td align="center"><code>0.5849%</code></td>
+<td align="center"><code>27.48%</code></td>
+<td align="center"><code>72.52%</code></td>
+</tr>
+<tr>
+<td align="center">50</td>
+<td align="center"><code>0.8%</code></td>
+<td align="center"><code>0.5397%</code></td>
+<td align="center"><code>33.08%</code></td>
+<td align="center"><code>66.92%</code></td>
+</tr>
+<tr>
+<td align="center">60</td>
+<td align="center"><code>0.8%</code></td>
+<td align="center"><code>0.4981%</code></td>
+<td align="center"><code>38.24%</code></td>
+<td align="center"><code>61.76%</code></td>
+</tr>
+<tr>
+<td align="center">65</td>
+<td align="center"><code>0.8%</code></td>
+<td align="center"><code>0.4785%</code></td>
+<td align="center"><code>40.67%</code></td>
+<td align="center"><code>59.33%</code></td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="soft-pity-ramp-66-le-k-le-80-50-per-pull-hard-cap-at-80">Soft Pity Ramp (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>66</mn><mo>≤</mo><mi>k</mi><mo>≤</mo><mn>80</mn></mrow><annotation encoding="application/x-tex">66 \le k \le 80</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7804em;vertical-align:-0.136em;"></span><span class="mord">66</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8304em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">80</span></span></span></span>, <code>+5.0%</code> per pull, hard cap at 80)</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="center">Pull <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></th>
+<th align="center">Per-Pull Chance <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>6</mn></msub><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">h_6(k)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">6</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">)</span></span></span></span></th>
+<th align="center">Exact Hit PMF <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>N</mi><mo>=</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(N=k)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">)</span></span></span></span></th>
+<th align="center">Cumulative <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>N</mi><mo>≤</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(N \le k)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">)</span></span></span></span></th>
+<th align="center">Still Dry <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>N</mi><mo>></mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(N > k)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">)</span></span></span></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">66</td>
+<td align="center"><code>5.8%</code></td>
+<td align="center"><code>3.4410%</code></td>
+<td align="center"><code>44.11%</code></td>
+<td align="center"><code>55.8868%</code></td>
+</tr>
+<tr>
+<td align="center">67</td>
+<td align="center"><code>10.8%</code></td>
+<td align="center"><code>6.0358%</code></td>
+<td align="center"><strong><code>50.15%</code></strong> <em>(Median)</em></td>
+<td align="center"><code>49.8511%</code></td>
+</tr>
+<tr>
+<td align="center">68</td>
+<td align="center"><code>15.8%</code></td>
+<td align="center"><code>7.8765%</code></td>
+<td align="center"><code>58.03%</code></td>
+<td align="center"><code>41.9746%</code></td>
+</tr>
+<tr>
+<td align="center">69</td>
+<td align="center"><code>20.8%</code></td>
+<td align="center"><strong><code>8.7307%</code></strong> <em>(Mode)</em></td>
+<td align="center"><code>66.76%</code></td>
+<td align="center"><code>33.2439%</code></td>
+</tr>
+<tr>
+<td align="center">70</td>
+<td align="center"><code>25.8%</code></td>
+<td align="center"><code>8.5769%</code></td>
+<td align="center"><code>75.33%</code></td>
+<td align="center"><code>24.6670%</code></td>
+</tr>
+<tr>
+<td align="center">71</td>
+<td align="center"><code>30.8%</code></td>
+<td align="center"><code>7.5974%</code></td>
+<td align="center"><code>82.93%</code></td>
+<td align="center"><code>17.0695%</code></td>
+</tr>
+<tr>
+<td align="center">72</td>
+<td align="center"><code>35.8%</code></td>
+<td align="center"><code>6.1109%</code></td>
+<td align="center"><code>89.04%</code></td>
+<td align="center"><code>10.9586%</code></td>
+</tr>
+<tr>
+<td align="center">73</td>
+<td align="center"><code>40.8%</code></td>
+<td align="center"><code>4.4711%</code></td>
+<td align="center"><code>93.51%</code></td>
+<td align="center"><code>6.4875%</code></td>
+</tr>
+<tr>
+<td align="center">74</td>
+<td align="center"><code>45.8%</code></td>
+<td align="center"><code>2.9713%</code></td>
+<td align="center"><code>96.48%</code></td>
+<td align="center"><code>3.5162%</code></td>
+</tr>
+<tr>
+<td align="center">75</td>
+<td align="center"><code>50.8%</code></td>
+<td align="center"><code>1.7862%</code></td>
+<td align="center"><code>98.27%</code></td>
+<td align="center"><code>1.7300%</code></td>
+</tr>
+<tr>
+<td align="center">76</td>
+<td align="center"><code>55.8%</code></td>
+<td align="center"><code>0.9653%</code></td>
+<td align="center"><code>99.24%</code></td>
+<td align="center"><code>0.7647%</code></td>
+</tr>
+<tr>
+<td align="center">77</td>
+<td align="center"><code>60.8%</code></td>
+<td align="center"><code>0.4649%</code></td>
+<td align="center"><code>99.70%</code></td>
+<td align="center"><code>0.2997%</code></td>
+</tr>
+<tr>
+<td align="center">78</td>
+<td align="center"><code>65.8%</code></td>
+<td align="center"><code>0.1972%</code></td>
+<td align="center"><code>99.90%</code></td>
+<td align="center"><code>0.1025%</code></td>
+</tr>
+<tr>
+<td align="center">79</td>
+<td align="center"><code>70.8%</code></td>
+<td align="center"><code>0.0726%</code></td>
+<td align="center"><code>99.97%</code></td>
+<td align="center"><code>0.0299%</code></td>
+</tr>
+<tr>
+<td align="center">80</td>
+<td align="center"><code>100.0%</code></td>
+<td align="center"><code>0.0299%</code> <em>(1 in 3,341)</em></td>
+<td align="center"><code>100.00%</code></td>
+<td align="center"><code>0.0000%</code></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="22-exact-6-overrides-5-transition-rule">2.2 Exact <code>6★</code> Overrides <code>5★</code> Transition Rule</h3>
+<p>Every <code>10</code> pulls guarantees <em>"at least one <code>5★</code> or higher"</em>. Track the 2D state <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>p</mi><mn>6</mn></msub><mo separator="true">,</mo><msub><mi>p</mi><mn>5</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(p_6, p_5)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">6</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">5</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span> where <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>6</mn></msub><mo>∈</mo><mo stretchy="false">{</mo><mn>0</mn><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><mn>79</mn><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">p_6 \in \{0,\dots,79\}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7335em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">6</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">79</span><span class="mclose">}</span></span></span></span> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>5</mn></msub><mo>∈</mo><mo stretchy="false">{</mo><mn>0</mn><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><mn>9</mn><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">p_5 \in \{0,\dots,9\}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7335em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">5</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">9</span><span class="mclose">}</span></span></span></span>, with <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mn>6</mn></msub><mo>=</mo><msub><mi>h</mi><mn>6</mn></msub><mo stretchy="false">(</mo><msub><mi>p</mi><mn>6</mn></msub><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">q_6 = h_6(p_6 + 1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">6</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">6</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">6</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span>:</p>
+<ol>
+<li><strong>Resolve <code>6★</code> first:</strong> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mn>6</mn><mo>⋆</mo><mo stretchy="false">)</mo><mo>=</mo><msub><mi>q</mi><mn>6</mn></msub></mrow><annotation encoding="application/x-tex">P(6\star) = q_6</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord">6</span><span class="mord">⋆</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">6</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>. On hit, <strong>both counters reset</strong> → <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0, 0)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0</span><span class="mclose">)</span></span></span></span>.</li>
+<li><strong>If <code>p5 = 9</code> (10th pull without <code>5★+</code>):</strong> <code>6★</code> overrides <code>5★</code>, so <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mn>5</mn><mo>⋆</mo><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><msub><mi>q</mi><mn>6</mn></msub></mrow><annotation encoding="application/x-tex">P(5\star) = 1 - q_6</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord">5</span><span class="mord">⋆</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">6</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mn>4</mn><mo>⋆</mo><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">P(4\star) = 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord">4</span><span class="mord">⋆</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>. At simultaneous hard pity <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>79</mn><mo separator="true">,</mo><mn>9</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(79, 9)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">79</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">9</span><span class="mclose">)</span></span></span></span>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mn>6</mn><mo>⋆</mo><mo stretchy="false">)</mo><mo>=</mo><mn>100</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">P(6\star) = 100\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord">6</span><span class="mord">⋆</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">100%</span></span></span></span> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mn>5</mn><mo>⋆</mo><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">P(5\star) = 0\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord">5</span><span class="mord">⋆</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">0%</span></span></span></span>.</li>
+<li><strong>If <code>p5 &#x3C; 9</code>:</strong> Primary model (<code>trunc_reset</code>) uses <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mn>5</mn><mo>⋆</mo><mo stretchy="false">)</mo><mo>=</mo><mi>min</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>0.08</mn><mo separator="true">,</mo><mtext> </mtext><mn>1</mn><mo>−</mo><msub><mi>q</mi><mn>6</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(5\star) = \min(0.08,\, 1 - q_6)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord">5</span><span class="mord">⋆</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">min</span><span class="mopen">(</span><span class="mord">0.08</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">6</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mn>4</mn><mo>⋆</mo><mo stretchy="false">)</mo><mo>=</mo><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mtext> </mtext><mn>1</mn><mo>−</mo><msub><mi>q</mi><mn>6</mn></msub><mo>−</mo><mi>P</mi><mo stretchy="false">(</mo><mn>5</mn><mo>⋆</mo><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(4\star) = \max(0,\, 1 - q_6 - P(5\star))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord">4</span><span class="mord">⋆</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">max</span><span class="mopen">(</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">6</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord">5</span><span class="mord">⋆</span><span class="mclose">))</span></span></span></span>.</li>
+</ol>
+<details>
+<summary><strong>Click to expand 6★-Overrides-5★ Variant Sensitivity &#x26; Raw Arsenal Ticket Yield</strong></summary>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">Override Variant</th>
+<th align="left">Rule Summary</th>
+<th align="center">Overall <code>6★</code></th>
+<th align="center">Overall <code>5★</code></th>
+<th align="center">Overall <code>4★</code></th>
+<th align="center">Raw <em>Arsenal Tickets (武库配额)</em> / Pull</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong><code>trunc_reset</code> (Primary)</strong></td>
+<td align="left"><code>6★</code> overrides <code>5★</code>, resets <code>p5 → 0</code>, <code>p5 = min(0.08, 1 - q6)</code></td>
+<td align="center"><strong><code>1.8553%</code></strong> (<code>1/53.90</code>)</td>
+<td align="center"><strong><code>13.4113%</code></strong> (<code>1/7.46</code>)</td>
+<td align="center"><strong><code>84.7334%</code></strong></td>
+<td align="center"><strong><code>80.88</code> AT</strong></td>
+</tr>
+<tr>
+<td align="left"><code>prop_reset</code></td>
+<td align="left"><code>6★</code> overrides <code>5★</code>, resets <code>p5 → 0</code>, <code>p5 = (1 - q6) × 8/99.2</code></td>
+<td align="center"><code>1.8553%</code> (<code>1/53.90</code>)</td>
+<td align="center"><code>13.3409%</code> (<code>1/7.50</code>)</td>
+<td align="center"><code>84.8038%</code></td>
+<td align="center"><code>80.75</code> AT</td>
+</tr>
+<tr>
+<td align="left"><code>trunc_defer</code></td>
+<td align="left"><code>6★</code> overrides <code>5★</code>, does <strong>not</strong> reset <code>p5</code> (defers guarantee)</td>
+<td align="center"><code>1.8553%</code> (<code>1/53.90</code>)</td>
+<td align="center"><code>14.1271%</code> (<code>1/7.08</code>)</td>
+<td align="center"><code>84.0176%</code></td>
+<td align="center"><code>82.16</code> AT</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Byproduct yields per operator pull: <code>6★</code> = <code>2,000</code> AT, <code>5★</code> = <code>200</code> AT, <code>4★</code> = <code>20</code> AT.</em></p>
+</details>
+<hr>
+<h2 id="3-featured-operator-cost--bonus-mechanics">3. Featured Operator Cost &#x26; Bonus Mechanics</h2>
+<p>On <strong>Chartered Headhunting (<em>特许寻访</em>)</strong>, every <code>6★</code> before the <code>120</code> spark is an independent <code>50/50</code> (losing does <strong>not</strong> guarantee the next <code>6★</code>). Instead, pull <code>120</code> is a one-time featured guarantee (no carryover).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">Pulling Strategy (Start at <code>0</code> Pity, Stop at Featured <code>6★</code>)</th>
+<th align="center">Expected Pulls</th>
+<th align="center">Hit <code>≤ 80</code></th>
+<th align="center">Hit <code>120</code> Spark</th>
+<th align="center">Total <code>6★</code> Obtained</th>
+<th align="center">Expected <em>Arsenal Tickets (武库配额)</em></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Baseline (ignoring 30/60 bonuses &#x26; rebates)</strong></td>
+<td align="center"><code>81.38</code></td>
+<td align="center"><code>55.85%</code></td>
+<td align="center"><code>34.10%</code></td>
+<td align="center"><code>1.659</code></td>
+<td align="center"><code>6,873</code> AT (<code>3.47</code> Issues)</td>
+</tr>
+<tr>
+<td align="left"><strong>With 30-Pull <em>Urgent Recruitment (加急招募)</em></strong> <em>(gross, pre-rebate)</em></td>
+<td align="center"><strong><code>79.29</code></strong></td>
+<td align="center"><strong><code>57.59%</code></strong></td>
+<td align="center"><strong><code>32.76%</code></strong></td>
+<td align="center"><strong><code>1.674</code></strong></td>
+<td align="center"><strong><code>7,170</code> AT</strong> (<code>3.62</code> Issues)</td>
+</tr>
+<tr>
+<td align="left"><strong>Consecutive Banners (+ 60-Pull <em>Dossier / 寻访情报书</em>)</strong> <em>(net, pre-rebate)</em></td>
+<td align="center"><strong><code>71.71</code></strong></td>
+<td align="center"><code>57.59%</code></td>
+<td align="center"><code>32.76%</code></td>
+<td align="center"><code>1.674</code></td>
+<td align="center"><code>7,170</code> AT (<code>100.0</code> AT/net pull)</td>
+</tr>
+<tr>
+<td align="left"><strong>Consecutive Banners (+ <em>Dossier</em> + <em>Bond Quota / 保障配额</em> rebate)</strong> <em>(mature acct)</em></td>
+<td align="center"><strong><code>65.71</code></strong></td>
+<td align="center"><code>57.59%</code></td>
+<td align="center"><code>32.76%</code></td>
+<td align="center"><code>1.674</code></td>
+<td align="center"><code>7,170</code> AT (<code>109.1</code> AT/net pull)</td>
+</tr>
+</tbody>
+</table></div>
+<details>
+<summary><strong>Click to expand Carryover Matrix, Urgent Recruitment &#x26; 3-Banner Relay Rules</strong></summary>
+<ul>
+<li><strong>80-Pull <code>6★</code> Pity (<code>50/50</code>):</strong> <strong>Carries over</strong> between <em>Chartered Headhunting (特许寻访)</em> banners. Triggering the <code>120</code> spark resets this counter to <code>0</code>.</li>
+<li><strong>120-Pull Spark &#x26; 240-Pull Token:</strong> <strong>Do NOT carry over</strong> between Chartered banners. The <code>120</code> spark disappears if you pull the featured operator earlier via regular pulls; every <code>240</code> pulls grants a bonus Potential Token.</li>
+<li><strong>30-Pull <em>Urgent Recruitment (加急招募)</em>:</strong> Triggered <code>89.03%</code> of the time. Grants a free 10-pull on the current banner with <strong>flat base rates</strong> (<code>0.8%</code> <code>6★</code>, <code>8%</code> <code>5★</code> + 10-pull <code>5★+</code> pity; avg <code>574.05</code> AT). Does <strong>not</strong> touch <code>80</code>/<code>120</code>/<code>60</code>/<code>240</code> counters, and even pulling the featured operator inside it does not consume the <code>120</code> spark.</li>
+<li><strong>60-Pull <em>Headhunting Dossier (寻访情报书)</em>:</strong> Triggered <code>75.84%</code> of the time (with UR). Converts into <strong>10 normal, pity-counting permits</strong> usable <em>only</em> on the immediately following Chartered banner (expires when that banner ends).</li>
+<li><strong>3-Banner Off-Rate Relay (<em>除外规则</em>):</strong> Newly released Chartered <code>6★</code> operators stay in the <code>50%</code> off-rate pool for the <strong>next 2 Chartered banners</strong>, then exit (not added to <em>Basic Headhunting / 基础寻访</em>).</li>
+<li><strong>RE-Factor Headhunting (<em>重构寻访</em>, Reruns):</strong> Same <code>65/80/120</code> curve, pool reduced to <code>1</code> rerun + <code>5</code> standards, <em>Urgent Recruitment</em> triggers 3× (<code>30</code>/<code>60</code>/<code>90</code>), no Dossier, and <code>120</code>/<code>240</code> progress <strong>carries over across same-series RE-Factor banners</strong>.</li>
+</ul>
+</details>
+<hr>
+<h2 id="4-weapon-banner-arsenal-issue--武库申领">4. Weapon Banner (<em>Arsenal Issue / 武库申领</em>)</h2>
+<ul>
+<li><strong>Forced 10-Pull Unit ("1 Issue"):</strong> <code>1,980</code> <em>Arsenal Tickets (武库配额)</em> per 10 weapons (no single pulls).</li>
+<li><strong>Flat Rates (No Soft Pity):</strong> <code>6★</code> = <strong><code>4.0%</code></strong> (<code>25%</code> featured → <strong><code>1.0%</code></strong> featured, <code>3.0%</code> off-rate), <code>5★</code> = <code>15.0%</code>, <code>4★</code> = <code>81.0%</code>.</li>
+<li><strong>Pity &#x26; Milestones:</strong> Every Issue guarantees <code>≥1</code> <code>5★+</code> (<code>6★</code> overrides <code>5★</code>). <strong>4-Issue (<code>40</code>w) <code>6★</code> pity</strong> (<code>25/75</code>, no carryover); <strong>8-Issue (<code>80</code>w) one-time featured spark</strong> (<code>15,840</code> AT, carries over only on same-weapon <em>RE-Factor Issues</em>). Milestones at Issue <code>10</code> (selector), <code>18</code> (featured copy), alternating every <code>8</code> Issues.</li>
+</ul>
+<figure class="themed-chart">
+  <img class="chart-img chart-dark" src="/gacha-lens/pr-preview/pr-4/docs-assets/endfield/weapon-issue-dist-dark.svg" alt="Arknights: Endfield Arsenal Issue Featured 6-Star Weapon Distribution" loading="lazy" decoding="async">
+  <img class="chart-img chart-light" src="/gacha-lens/pr-preview/pr-4/docs-assets/endfield/weapon-issue-dist-light.svg" alt="Arknights: Endfield Arsenal Issue Featured 6-Star Weapon Distribution" loading="lazy" decoding="async">
+</figure>
+<details>
+<summary><strong>Click to expand Issue-by-Issue Weapon Table (Issues 1..8, Two 40-Pity Interpretations)</strong></summary>
+<ul>
+<li><strong>Model A (<code>40th-slot hard pity</code>, conservative default):</strong> Slots <code>1–9</code> roll normally (<code>4%</code>); slot <code>10</code> forces a <code>6★</code> only if all <code>39</code> prior weapons missed → <code>s_pity = 26.18%</code>, <strong><code>E = 5.547</code> Issues (<code>10,984</code> AT)</strong>, <strong><code>43.00%</code></strong> reach Issue 8.</li>
+<li><strong>Model B (<code>1-slot forced 6★ in 4th 10-pull</code>):</strong> One slot in Issue 4 is unconditionally a <code>6★</code> (<code>25%</code> featured) + 9 normal slots → <code>s_pity = 31.49%</code>, <strong><code>E = 5.474</code> Issues (<code>10,838</code> AT)</strong>, <strong><code>40.93%</code></strong> reach Issue 8.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="center">Issue (Weapons)</th>
+<th align="center">Cost (<em>Arsenal Tickets / 武库配额</em>)</th>
+<th align="center">Model A: Exact PMF</th>
+<th align="center">Model A: Cum.</th>
+<th align="center">Model B: Exact PMF</th>
+<th align="center">Model B: Cum.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">1 (<code>10</code>)</td>
+<td align="center"><code>1,980</code></td>
+<td align="center"><code>9.56%</code></td>
+<td align="center"><code>9.56%</code></td>
+<td align="center"><code>9.56%</code></td>
+<td align="center"><code>9.56%</code></td>
+</tr>
+<tr>
+<td align="center">2 (<code>20</code>)</td>
+<td align="center"><code>3,960</code></td>
+<td align="center"><code>8.65%</code></td>
+<td align="center"><code>18.21%</code></td>
+<td align="center"><code>8.65%</code></td>
+<td align="center"><code>18.21%</code></td>
+</tr>
+<tr>
+<td align="center">3 (<code>30</code>)</td>
+<td align="center"><code>5,940</code></td>
+<td align="center"><code>7.82%</code></td>
+<td align="center"><code>26.03%</code></td>
+<td align="center"><code>7.82%</code></td>
+<td align="center"><code>26.03%</code></td>
+</tr>
+<tr>
+<td align="center">4 (<code>40</code>, <code>6★</code> pity)</td>
+<td align="center"><code>7,920</code></td>
+<td align="center"><code>11.96%</code></td>
+<td align="center"><code>37.99%</code></td>
+<td align="center"><code>13.52%</code></td>
+<td align="center"><code>39.55%</code></td>
+</tr>
+<tr>
+<td align="center">5 (<code>50</code>)</td>
+<td align="center"><code>9,900</code></td>
+<td align="center"><code>7.10%</code></td>
+<td align="center"><code>45.09%</code></td>
+<td align="center"><code>7.32%</code></td>
+<td align="center"><code>46.87%</code></td>
+</tr>
+<tr>
+<td align="center">6 (<code>60</code>)</td>
+<td align="center"><code>11,880</code></td>
+<td align="center"><code>6.31%</code></td>
+<td align="center"><code>51.40%</code></td>
+<td align="center"><code>6.48%</code></td>
+<td align="center"><code>53.35%</code></td>
+</tr>
+<tr>
+<td align="center">7 (<code>70</code>)</td>
+<td align="center"><code>13,860</code></td>
+<td align="center"><code>5.60%</code></td>
+<td align="center"><code>57.00%</code></td>
+<td align="center"><code>5.72%</code></td>
+<td align="center"><code>59.07%</code></td>
+</tr>
+<tr>
+<td align="center">8 (<code>80</code>, Spark)</td>
+<td align="center"><code>15,840</code></td>
+<td align="center"><strong><code>43.00%</code></strong></td>
+<td align="center"><code>100.00%</code></td>
+<td align="center"><strong><code>40.93%</code></strong></td>
+<td align="center"><code>100.00%</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Long-run <code>6★</code> weapon rate with 4-Issue pity (excl. milestones): <code>0.4814</code> <code>6★</code>/Issue (<code>4.814%</code> overall, 1 every <code>2.08</code> Issues).</em></p>
+</details>
+<hr>
+<h2 id="5-side-outputs--pull-rebates-quota-exchange--配额兑换所">5. Side Outputs &#x26; Pull Rebates (<em>Quota Exchange / 配额兑换所</em>)</h2>
+<p>In the <strong>Quota Exchange (<em>配额兑换所</em>)</strong>, <strong>only Bond Quota (<em>保障配额</em>) acts as a true per-pull rebate</strong> (scaling with pull count). <strong>AIC Quota (<em>集成配额</em>)</strong> is <strong>excluded from per-pull rebate math</strong> because its <code>5</code>-permit/banner cap (<code>350</code> <em>集成配额</em>) is always saturated in normal play — making those <code>5</code> permits <strong>fixed free per-banner income</strong> (like login tickets), not a rebate proportional to pulls spent.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">Side Output Currency (EN / 中文)</th>
+<th align="left">From Operator Pulls (<em>寻访</em>)</th>
+<th align="left">From Weapon Pulls (<em>武库申领</em>)</th>
+<th align="left">Role in Pull Math</th>
+<th align="left">Pull Shop Price &#x26; Cap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Bond Quota (<em>保障配额</em>)</strong> <em>(red)</em></td>
+<td align="left"><code>6★</code> dupe: <strong><code>50</code></strong> · <code>5★</code> dupe: <strong><code>10</code></strong> · <code>4★</code>: <strong><code>0</code></strong> <em>(2nd+ copy)</em></td>
+<td align="left"><strong>No (<code>0</code>)</strong></td>
+<td align="left"><strong>Counted as per-pull rebate</strong> (<code>5.36%–9.08%</code>)</td>
+<td align="left"><strong><code>25</code> each · Unlimited</strong> (<em>Chartered HH Permit / 特许寻访凭证</em>)</td>
+</tr>
+<tr>
+<td align="left"><strong>AIC Quota (<em>集成配额</em>)</strong> <em>(blue)</em></td>
+<td align="left">New op (v1.1+): <strong><code>30</code></strong> · Excess max-pot token: <code>5★</code> <strong><code>20</code></strong>, <code>4★</code> <strong><code>5</code></strong></td>
+<td align="left"><strong>Yes:</strong> <code>6★</code>w <strong><code>50</code></strong> · <code>5★</code>w <strong><code>10</code></strong> · <code>4★</code>w <strong><code>0</code></strong> <em>(also direct buys)</em></td>
+<td align="left"><strong>Ignored as pull rebate</strong> <em>(fixed <code>+5</code> free pulls/banner; excess buys mats only)</em></td>
+<td align="left"><strong><code>70</code> each · Max <code>5</code> / banner</strong> (<code>350</code> cap, banner-locked)</td>
+</tr>
+<tr>
+<td align="left"><strong>Endpoint Quota (<em>终点配额</em>)</strong></td>
+<td align="left">Excess max-pot <code>6★</code> token: <strong><code>10</code></strong></td>
+<td align="left"><strong>No (<code>0</code>)</strong></td>
+<td align="left"><strong>No pull value</strong> <em>(standard <code>6★</code> weapon = <code>20</code>)</em></td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left"><strong>Arsenal Tickets (<em>武库配额</em>)</strong></td>
+<td align="left"><code>6★</code>: <strong><code>2,000</code></strong> · <code>5★</code>: <strong><code>200</code></strong> · <code>4★</code>: <strong><code>20</code></strong> <em>(every copy)</em></td>
+<td align="left"><strong>No (<code>0</code>)</strong></td>
+<td align="left"><strong>Weapon funding byproduct</strong> <em>(valued via weight <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span></span></span></span> in optimizer)</em></td>
+<td align="left"><code>1,980</code> per 10x Issue</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="callout callout-important"><div class="callout-title">Important</div><div class="callout-body"><p><strong>Valuation rule:</strong> Because <strong>AIC Quota (<em>集成配额</em>)</strong> is always over-capped for pulls (<code>350</code>/banner), extra AIC Quota from weapon pulls or extra character pulls adds <strong>zero marginal character pulls</strong>. Only <strong>Bond Quota (<em>保障配额</em>)</strong> scales with pull count — and <strong>weapon pulls produce ZERO Bond Quota</strong>, giving character pulls an extra <code>5.36%–9.08%</code> pull rebate that weapon pulls do not have.</p>
+</div></aside>
+<h3 id="51-per-pull-refund-expectation--confidence-intervals">5.1 Per-Pull Refund Expectation &#x26; Confidence Intervals</h3>
+<p><strong>Currency &#x26; potential baseline:</strong> <code>1</code> <strong>Origeometry (<em>衍质源石</em>)</strong> = <code>75</code> <strong>Oroberyl (<em>嵌晶玉</em>)</strong> (<code>0.15</code> char pull at <code>500</code>/pull) = <code>25</code> <strong>Arsenal Tickets (<em>武库配额</em>)</strong> (<code>79.2</code> Orig = <code>1,980</code> AT = <code>1</code> <code>10×</code> <em>Arsenal Issue</em>). Both operators and weapons max at <strong><code>P5</code> (<code>5/5</code> Potential / <em>潜能</em>) = <code>6</code> total copies</strong> (<code>1</code> base + <code>5</code> dupes); <em>Bond Quota (保障配额)</em> starts on the <strong>2nd copy (<code>P1</code>)</strong>, while excess <em>Endpoint / AIC Quota</em> starts after <code>P5</code> (<code>7th+</code> copy). <em>(For US USD top-up &#x26; shop pack rankings, see <a href="/gacha-lens/pr-preview/pr-4/endfield/usd-value/">US USD Shop &#x26; Pack Value Analysis</a>.)</em></p>
+<p>Per <strong>1 character pull</strong> (steady-state <code>trunc_reset</code>, excluding 30/60 banner milestones and capped <em>AIC Quota</em>):</p>
+<ul>
+<li><strong>Character pull refund</strong> (<em>Bond Quota / 保障配额</em>, <code>25</code> = <code>1</code> pull):
+<ul>
+<li><strong>Realistic non-dupe UP (Year-1 saver: <code>~96%</code> <code>5★</code> dupes, <code>~50%</code> off-rate <code>6★</code> dupes, UP <code>6★</code> new):</strong> <strong><code>~0.061</code></strong> per raw pull (<strong><code>~0.064–0.068</code></strong> per paid Chartered pull once free 30-pull <em>Urgent Recruitment</em> drops are credited).</li>
+<li><strong>Veteran non-dupe UP (all <code>5★</code> + all off-rate <code>6★</code> owned, UP <code>6★</code> new):</strong> <strong><code>0.072</code></strong> per raw pull.</li>
+<li><strong>Floor (<code>5★</code> dupes only, <code>0</code> <code>6★</code> dupes):</strong> <strong><code>0.054</code></strong> per raw pull.</li>
+<li><strong>Whale / dupe-pulling ceiling (UP <code>6★</code> also a dupe):</strong> <strong><code>0.091</code></strong> per raw pull (<strong><code>0.100</code></strong> if reinvested).</li>
+</ul>
+</li>
+<li><strong>Weapon Issue equivalent</strong> (<em>Arsenal Tickets / 武库配额</em>, <code>1,980</code> AT = <code>1</code> <code>10×</code> Issue; unaffected by dupe status): <strong><code>0.0408</code> Issues</strong> per raw pull (<code>80.88</code> AT/pull, <code>1</code> Issue per <code>24.5</code> pulls; <strong><code>0.046</code> Issues</strong> per paid Chartered pull incl. 30-pull <em>Urgent Recruitment</em> + <code>120</code> spark).</li>
+<li><strong>From weapon Issues:</strong> <strong><code>0</code></strong> marginal character pulls (<code>0</code> <em>Bond Quota</em>; <code>40.0</code> <em>AIC Quota</em> per <code>10×</code> Issue is absorbed by the <code>350</code>/banner cap).</li>
+</ul>
+<p>Over real pulling batches (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> pulls; 200,000-trial exact 2D Markov simulation, <strong>realistic Year-1 non-dupe-UP baseline</strong>, stationary start):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="center">Batch Size <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span></th>
+<th align="center">Char Pull Refund / Pull — <strong>50% CI (IQR)</strong></th>
+<th align="center">Char Pull Refund / Pull — <strong>90% CI</strong></th>
+<th align="center"><code>10×</code> Weapon Issue Eq. / Pull — <strong>50% CI (IQR)</strong></th>
+<th align="center"><code>10×</code> Weapon Issue Eq. / Pull — <strong>90% CI</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center"><strong>10 pulls</strong></td>
+<td align="center"><code>0.040 – 0.080</code></td>
+<td align="center"><code>0.000 – 0.160</code></td>
+<td align="center"><code>0.019 – 0.028</code></td>
+<td align="center"><code>0.019 – 0.119</code></td>
+</tr>
+<tr>
+<td align="center"><strong>60 pulls</strong></td>
+<td align="center"><code>0.047 – 0.073</code></td>
+<td align="center"><code>0.040 – 0.093</code></td>
+<td align="center"><code>0.037 – 0.042</code></td>
+<td align="center"><code>0.022 – 0.059</code></td>
+</tr>
+<tr>
+<td align="center"><strong>120 pulls</strong> <em>(1 spark)</em></td>
+<td align="center"><code>0.050 – 0.070</code></td>
+<td align="center"><code>0.043 – 0.083</code></td>
+<td align="center"><code>0.037 – 0.046</code></td>
+<td align="center"><code>0.031 – 0.054</code></td>
+</tr>
+<tr>
+<td align="center"><strong>300 pulls</strong></td>
+<td align="center"><code>0.055 – 0.067</code></td>
+<td align="center"><code>0.048 – 0.075</code></td>
+<td align="center"><code>0.038 – 0.043</code></td>
+<td align="center"><code>0.035 – 0.048</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>(Single-pull discrete outcomes: <code>84.7%</code> <code>4★</code> → <code>0</code> char, <code>0.010</code> Issue; <code>13.4%</code> <code>5★</code> → <code>0.40</code> char if dupe, <code>0.101</code> Issue; <code>1.86%</code> <code>6★</code> → <code>2.00</code> char if dupe, <code>1.01</code> Issues. For a Veteran who already owns all off-rate <code>6★</code>s (<code>0.072</code> mean), the <code>N = 120</code> Char Refund 90% CI shifts to <code>0.047 – 0.100</code>; for a whale pulling UP dupes (<code>0.091</code> mean), <code>0.070 – 0.117</code>.)</em></p>
+<details>
+<summary><strong>Click to expand Day-1 F2P Conservative 120-Saver Simulation (Why Real Refunds Stay ~0.060–0.068 in Year 1)</strong></summary>
+<p>40,000 simulated Day-1 F2P accounts (<code>2</code> starter <code>5★</code>s + <code>40</code> <em>New Horizons</em> + <code>98</code> launch Basic + <code>8</code>/banner Basic + 300-pull std selector; <code>150</code> launch Chartered + <code>40</code>/banner; <strong>pull only when savings <code>≥ 120</code></strong>, stop at 1 UP copy, exact 3-Banner Relay <code>5</code> std + <code>2</code> previous limiteds):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">Milestone (Year 1 = 16 Banners)</th>
+<th align="center"><code>5★</code> Dupe Rate</th>
+<th align="center">Std <code>6★</code> Owned (All <code>5</code>?)</th>
+<th align="center">Off-Rate <code>6★</code> Dupe Rate</th>
+<th align="center">Char Refund / Raw Pull <em>(90% CI)</em></th>
+<th align="center">Char Refund / Paid Pull <em>(incl. 30-UR, 90% CI)</em></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Banner 1 (~1 mo)</strong></td>
+<td align="center"><code>95.0%</code></td>
+<td align="center"><code>2.48 / 5</code> (<code>0.7%</code>)</td>
+<td align="center"><code>45.9%</code></td>
+<td align="center"><code>0.054</code> (<code>0.029–0.080</code>)</td>
+<td align="center"><code>0.060</code> (<code>0.030–0.089</code>)</td>
+</tr>
+<tr>
+<td align="left"><strong>6 mo — Active 120-Saver</strong></td>
+<td align="center"><code>96.6%</code></td>
+<td align="center"><code>3.69 / 5</code> (<code>16.1%</code>)</td>
+<td align="center"><code>58.3%</code></td>
+<td align="center"><code>0.060</code> (<code>0.050–0.071</code>)</td>
+<td align="center"><code>0.067</code> (<code>0.056–0.079</code>)</td>
+</tr>
+<tr>
+<td align="left"><strong>6 mo — Selective (1 in 3)</strong></td>
+<td align="center"><code>95.5%</code></td>
+<td align="center"><code>3.36 / 5</code> (<code>8.4%</code>)</td>
+<td align="center"><code>44.3%</code></td>
+<td align="center"><code>0.056</code> (<code>0.044–0.070</code>)</td>
+<td align="center"><code>0.063</code> (<code>0.049–0.078</code>)</td>
+</tr>
+<tr>
+<td align="left"><strong>12 mo — Active 120-Saver</strong></td>
+<td align="center"><code>96.7%</code></td>
+<td align="center"><code>4.36 / 5</code> (<code>47.0%</code>)</td>
+<td align="center"><code>65.2%</code></td>
+<td align="center"><code>0.061</code> (<code>0.054–0.069</code>)</td>
+<td align="center"><code>0.068</code> (<code>0.060–0.077</code>)</td>
+</tr>
+<tr>
+<td align="left"><strong>12 mo — Selective (1 in 3)</strong></td>
+<td align="center"><code>94.9%</code></td>
+<td align="center"><code>4.05 / 5</code> (<code>30.1%</code>)</td>
+<td align="center"><code>49.4%</code></td>
+<td align="center"><code>0.057</code> (<code>0.048–0.067</code>)</td>
+<td align="center"><code>0.064</code> (<code>0.054–0.074</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong><code>5★</code>s saturate in Month 1 (<code>95%–97%</code> dupes)</strong>, so the <code>5★</code> floor (<code>0.054</code>) kicks in almost immediately.</li>
+<li><strong>Standard <code>6★</code>s stay incomplete all year</strong> (<code>53%–70%</code> of F2P savers still lack at least one standard <code>6★</code> at 12 months), and skipping banners leaves the <code>2</code> recent limiteds in the 3-Banner Relay unowned — keeping overall <code>6★</code> dupes at just <code>18%–26%</code> of all <code>6★</code> hits.</li>
+</ul>
+</details>
+<details>
+<summary><strong>Click to expand Exact Bond Quota (保障配额) Rebate Math &#x26; Why AIC Quota (集成配额) Is Always Saturated</strong></summary>
+<h4 id="1-bond-quota-保障配额-uncapped-rebate-25--1-chartered-pull">1. Bond Quota (<em>保障配额</em>) Uncapped Rebate (<code>25</code> = 1 Chartered Pull)</h4>
+<p>Using our exact <code>trunc_reset</code> stationary rates (<code>6★ = 1.8553%</code>, <code>5★ = 13.4113%</code>, <code>4★ = 84.7334%</code>):</p>
+<ul>
+<li><strong>Steady-state per operator pull (all <code>6★</code> &#x26; <code>5★</code> are dupes):</strong> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.018553</mn><mo>×</mo><mn>50</mn><mo>+</mo><mn>0.134113</mn><mo>×</mo><mn>10</mn><mo>=</mo><mn mathvariant="bold">2.269</mn></mrow><annotation encoding="application/x-tex">0.018553 \times 50 + 0.134113 \times 10 = \mathbf{2.269}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.018553</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">50</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.134113</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">10</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord"><span class="mord mathbf">2.269</span></span></span></span></span> Bond Quota / pull <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>  </mtext><mo>⟹</mo><mtext>  </mtext><mfrac><mn>2.269</mn><mn>25</mn></mfrac><mo>=</mo><mrow><mn mathvariant="bold">9.08</mn><mi mathvariant="bold">%</mi></mrow></mrow><annotation encoding="application/x-tex">\implies \frac{2.269}{25} = \mathbf{9.08\%}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.549em;vertical-align:-0.024em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⟹</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">25</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2.269</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord"><span class="mord mathbf">9.08%</span></span></span></span></span> pull cashback (geometric multiplier <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><mn>0.09075</mn></mrow></mfrac><mo>=</mo><mrow><mn mathvariant="bold">1.100</mn><mo>×</mo></mrow></mrow><annotation encoding="application/x-tex">\frac{1}{1 - 0.09075} = \mathbf{1.100\times}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.2484em;vertical-align:-0.4033em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span><span class="mbin mtight">−</span><span class="mord mtight">0.09075</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4033em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord mathbf">1.100</span><span class="mord">×</span></span></span></span></span> total pulls).</li>
+<li><strong>Conservative floor (<code>5★</code> dupes only, <code>6★</code> is new):</strong> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.134113</mn><mo>×</mo><mn>10</mn><mo>=</mo><mn mathvariant="bold">1.341</mn></mrow><annotation encoding="application/x-tex">0.134113 \times 10 = \mathbf{1.341}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.134113</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">10</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord"><span class="mord mathbf">1.341</span></span></span></span></span> Bond Quota / pull <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>  </mtext><mo>⟹</mo><mtext>  </mtext><mfrac><mn>1.341</mn><mn>25</mn></mfrac><mo>=</mo><mrow><mn mathvariant="bold">5.36</mn><mi mathvariant="bold">%</mi></mrow></mrow><annotation encoding="application/x-tex">\implies \frac{1.341}{25} = \mathbf{5.36\%}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.549em;vertical-align:-0.024em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⟹</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">25</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1.341</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord"><span class="mord mathbf">5.36%</span></span></span></span></span> pull cashback.</li>
+<li><strong>Impact on Featured <code>6★</code> Chartered Banner cost</strong> (exact 2D DP, start pity <code>0</code>, incl. <code>30</code>-pull <em>加急招募</em>; <code>E[6★ off-rate] = 0.673</code>, <code>E[5★] = 11.62</code>):
+<ul>
+<li><strong>Mature account (off-rate <code>6★</code> + all <code>5★</code> are dupes, featured <code>6★</code> is new):</strong> <code>0.673 × 50 + 11.62 × 10 = 149.9</code> Bond Quota = <strong><code>5.99</code> pulls back</strong> → lowers net cost from <code>71.71</code> to <strong><code>65.71</code> pulls</strong> (or gross <code>79.29 → 73.30</code> without Dossier).</li>
+<li><strong>Newer account (<code>5★</code> dupes only, off-rate <code>6★</code> is new):</strong> <code>116.2</code> Bond Quota = <strong><code>4.65</code> pulls back</strong> → lowers net cost from <code>71.71</code> to <strong><code>67.06</code> pulls</strong>.</li>
+</ul>
+</li>
+</ul>
+<p><em>(Note: A special <code>×1</code> Bond Quota per pull bonus existed only on the v1.2 celebration rerun「辉光庆典」and does not apply to normal Chartered banners.)</em></p>
+<h4 id="2-why-aic-quota-集成配额-is-excluded-from-per-pull-rebates">2. Why AIC Quota (<em>集成配额</em>) Is Excluded From Per-Pull Rebates</h4>
+<ul>
+<li>A single featured Chartered banner generates <strong><code>404.5</code> AIC Quota</strong> once <code>4★</code>s are max-potential (or <strong><code>636.9</code></strong> with max-potential <code>5★</code>s), plus <strong><code>40.0</code> AIC Quota per 10x <em>Arsenal Issue</em></strong> (<code>+145</code> from free AT alone) — routinely clearing the <code>350</code>/banner (<code>5</code>-permit) cap even for F2P players.</li>
+<li>Therefore, in all probability and USD-value models, those <code>5</code> banner-locked permits are treated as <strong>fixed free per-banner income</strong> (independent of how many pulls you buy), and marginal AIC Quota contributes <code>0</code> extra pulls.</li>
+</ul>
+</details>
+<hr>
+<h2 id="6-backing-evidence--multilingual-cross-check">6. Backing Evidence &#x26; Multilingual Cross-Check</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">Benchmark</th>
+<th align="center">Our Exact Calculation</th>
+<th align="left">Independent Cross-Checks (EN / 中文 / 日本語 / 한국어)</th>
+<th align="center">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Single <code>6★</code> mean / overall rate</td>
+<td align="center"><code>53.90</code> / <code>1.855%</code></td>
+<td align="left">EN Reddit 10M-sim (<code>1.855%</code> / <code>53.89</code>), EndfieldTools (<code>~54</code>, <code>4/10</code> before 66)</td>
+<td align="center"><strong>Exact match</strong></td>
+</tr>
+<tr>
+<td align="left">Hard pity <code>80</code> frequency</td>
+<td align="center"><code>1 in 3,341</code></td>
+<td align="left">EN Steam math guide (<code>1 in 3,341</code>)</td>
+<td align="center"><strong>Exact match</strong></td>
+</tr>
+<tr>
+<td align="left">Featured <code>6★</code> (no 30/60 bonuses)</td>
+<td align="center"><code>81.38</code> pulls</td>
+<td align="left">EN Reddit 20M-sim (<code>81.36</code>), Reddit 1B-sim (<code>81.7</code>)</td>
+<td align="center"><strong>Exact match</strong></td>
+</tr>
+<tr>
+<td align="left">Featured <code>6★</code> (with 30-pull UR)</td>
+<td align="center"><code>79.29</code> (<code>32.76%</code> spark)</td>
+<td align="left">EN Reddit (<code>79</code>), JP Wikiru (<code>80</code>, <code>33%</code> spark), KR Arca.live (<code>79–80.1</code>)</td>
+<td align="center"><strong>Exact match</strong></td>
+</tr>
+<tr>
+<td align="left">Featured <code>6★</code> (net w/ 60-pull Dossier)</td>
+<td align="center"><code>71.71</code> pulls</td>
+<td align="left">EN Reddit 1B-sim (<code>71.61–72.35</code>), ZH NGA (<code>tid=46012675</code>)</td>
+<td align="center"><strong>Exact match</strong></td>
+</tr>
+<tr>
+<td align="left">Featured <code>6★</code> Weapon (<em>Arsenal Issue</em>)</td>
+<td align="center"><code>5.55</code> Issues (<code>43.0%</code> hit 8)</td>
+<td align="left">EN Reddit (<code>55.47</code> pulls), OneBST release video (<code>~42%</code> hit 80)</td>
+<td align="center"><strong>Exact match</strong></td>
+</tr>
+<tr>
+<td align="left">Quota Exchange rules (v1.0–v1.7)</td>
+<td align="center"><em>保障</em> <code>50/10/0</code>; <em>集成</em> op + wpn <code>50/10/0</code></td>
+<td align="left">Official Dev Comm (<code>news/4499</code>), EndfieldTools Shops, GameKee CN Wiki (<code>691546</code>)</td>
+<td align="center"><strong>Verified</strong></td>
+</tr>
+</tbody>
+</table></div>
+<details>
+<summary><strong>Click to expand Multilingual Sources (EN / 中文 / 日本語 / 한국어)</strong></summary>
+<ul>
+<li><strong>Official &#x26; English (EN):</strong>
+<ul>
+<li><a href="https://endfield.gryphline.com/en-us/news/4499">Official Gryphline Dev Comm — Release Preview Quota Exchange &#x26; Arsenal Issue Adjustments (<code>news/4499</code>)</a></li>
+<li><a href="https://endfieldtools.dev/guides/gacha-rates-pity/">EndfieldTools — Gacha, Pull Rates &#x26; Pity Systems (v1.7)</a> &#x26; <a href="https://endfieldtools.dev/shops/">Shops / Quota Exchange Database</a></li>
+<li><a href="https://kaption.one/news/arknights-endfield-headhunting-pity-guide/">Kaption — Arknights: Endfield Pity Explained</a></li>
+<li><a href="https://www.reddit.com/r/Endfield/comments/1rparci/endfield_10_gacha_system_with_math_and_simulations/">r/Endfield — 1B-pull Simulation &#x26; Economy (<code>1rparci</code>)</a></li>
+<li><a href="https://www.reddit.com/r/Endfield/comments/1s7t975/an_analysis_of_first_featured_weapon_acquisition/">r/Endfield — First Featured Weapon Acquisition Analysis (<code>1s7t975</code>)</a></li>
+<li><a href="https://www.reddit.com/r/Endfield/comments/1phygiz/statistical_analysis_of_endfield_and_other_gacha/">r/Endfield — Statistical Comparison Across Gachas (<code>1phygiz</code>)</a></li>
+<li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3820006597">Steam Guide — Pulling with Warfarin: Mathematical Analysis</a></li>
+</ul>
+</li>
+<li><strong>Chinese (中文):</strong>
+<ul>
+<li><a href="https://www.gamekee.com/zmd/691546.html">GameKee 终末地 Wiki — 卡池资源与配额兑换所规则 (<code>zmd/691546</code>)</a></li>
+<li><a href="https://bbs.nga.cn/read.php?tid=46012675">NGA — 终末地期望抽数与概率分布 (<code>tid=46012675</code>)</a></li>
+<li><a href="https://bbs.nga.cn/read.php?tid=46032396">NGA — 10W次模拟一年内5种抽卡策略对比 (<code>tid=46032396</code>)</a></li>
+<li><a href="https://www.bilibili.com/opus/1148888590502068279">Bilibili — 终末地抽卡算法模拟与期望计算</a></li>
+</ul>
+</li>
+<li><strong>Japanese (日本語):</strong>
+<ul>
+<li><a href="https://arknights-endfield.wikiru.jp/?%E4%BA%BA%E6%9D%90%E7%99%BA%E6%8E%98">Wikiru — アークナイツ：エンドフィールド 人材発掘解説</a></li>
+<li><a href="https://game8.jp/arknights-endfield/757211">Game8 — エンドフィールド ガチャ仕様・天井・確率</a></li>
+</ul>
+</li>
+<li><strong>Korean (한국어):</strong>
+<ul>
+<li><a href="https://namu.wiki/w/%EB%AA%85%EC%9D%BC%EB%B0%A9%EC%A3%BC:%20%EC%97%94%EB%93%9C%ED%95%84%EB%93%9C/%ED%97%A4%EB%93%9C%ED%97%8C%ED%8C%85">Namuwiki — 명일방주: 엔드필드/헤드헌팅</a></li>
+<li><a href="https://arca.live/b/akendfield/163535512">Arca.live — 엔드필드 가챠 기댓값 분석 (<code>160778058</code>, <code>163535512</code>)</a></li>
+</ul>
+</li>
+</ul>
+</details>
+<details>
+<summary><strong>Click to expand Open Empirical Audits (To Test on Real Contiguous Pull Logs)</strong></summary>
+<p>Because Endfield still lacks a large-scale, bias-filtered empirical pull-log audit (lower tracker adoption after the Mar 2026 <code>endfieldrecords.com</code> incident), three fine-grained behaviors are flagged for verification once sufficient contiguous (<code>seqId</code>) logs are analyzed:</p>
+<ol>
+<li><strong>Disclosed <code>+5%</code> Ramp Audit:</strong> Kaplan-Meier hazard check across <code>k = 66..80</code> (filtering accounts with <code>N ≥ 500</code> pulls to remove early-reroll upload bias).</li>
+<li><strong><code>5★</code> Rate Inside <code>6★</code> Soft Pity:</strong> Distinguish <code>trunc_reset</code> (<code>13.41%</code> <code>5★</code>) vs. <code>prop_reset</code> (<code>13.34%</code>) vs. <code>trunc_defer</code> (<code>14.13%</code>) on pulls <code>k = 66..79</code> and on <code>p5 = 9</code> collisions.</li>
+<li><strong>Weapon 4-Issue Pity Slot Behavior:</strong> Distinguish Model A (<code>40th-slot hard pity</code>, <code>43.00%</code> hit Issue 8) vs. Model B (<code>1-slot forced 6★ in 4th 10-pull</code>, <code>40.93%</code> hit Issue 8) using exact in-block <code>6★</code> positions on 4th dry Issues.</li>
+</ol>
+</details></article>  </main> <footer class="site-footer"> <div class="footer-inner"> <span>Gacha Lens — Open-source gacha math, simulation &amp; USD pack valuation.</span> <span>Built with Astro &amp; KaTeX · Static GitHub Pages</span> </div> </footer> <script>
+      (function () {
+        var btn = document.getElementById('theme-toggle');
+        if (!btn) return;
+        function syncLabel() {
+          var current = document.documentElement.getAttribute('data-theme') || 'dark';
+          btn.textContent = current === 'dark' ? 'Light mode' : 'Dark mode';
+        }
+        syncLabel();
+        btn.addEventListener('click', function () {
+          var current = document.documentElement.getAttribute('data-theme') || 'dark';
+          var next = current === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try {
+            localStorage.setItem('gacha-lens-theme', next);
+          } catch (_) {}
+          syncLabel();
+        });
+      })();
+    </script> </body> </html>
