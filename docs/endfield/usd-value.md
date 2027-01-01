@@ -14,17 +14,17 @@
 
 ## TL;DR Buy Order
 
-*Default: **`1:1` Sig Weapon = Wanted UP Character (`α = 12.9 – 14.3`)**. One-time packs are dimmed.*
+*Default: **`1:1` Sig Weapon = Wanted UP Character (`α = 12.9 – 14.3`)**.*
 
 1. **Monthly Pass (*月卡*) — \$4.99** `[Per-month]` *(`2.96` char + `0.136` Issues/\$1)*
 2. **Protocol Customized (*协议定制*, Paid BP) — \$9.99** `[Per-version]` *(`36` Orig + `2,400` AT + BP `6★`w)*
 3. **Version Collection Pack (*向渊妙趣 / Wondrous View*) — \$0.99** `[Per-version]` *(`1` Chartered permit)*
-4. <sub><i>Grand Vision Arsenal (宏愿兵装组合包) — \$0.99 [One-time] (`6` Orig + `6★` Sword)</i></sub>
-5. <sub><i>\$1.99 First-Time Top-Up (`3×`, `12` Orig) [One-time, anniv. reset]</i></sub>
-6. <sub><i>All Rounder Bundle (全面人才组合包) — \$19.99 [One-time] (`10` Chartered + `2,000` AT)</i></sub>
-7. <sub><i>Remaining First-Time Top-Ups (`2×`): \$69.99 → \$20.99 → \$33.99 → \$12.99 → \$8.99 [One-time, anniv. reset]</i></sub>
+4. **Grand Vision Arsenal (*宏愿兵装组合包*) — \$0.99** `[One-time]` *(`6` Orig + `6★` Sword)*
+5. **\$1.99 First-Time Top-Up (`3×`, `12` Orig)** `[One-time, anniv. reset]`
+6. **All Rounder Bundle (*全面人才组合包*) — \$19.99** `[One-time]` *(`10` Chartered + `2,000` AT)*
+7. **Remaining First-Time Top-Ups (`2×`):** **\$69.99** → **\$20.99** → **\$33.99** → **\$12.99** → **\$8.99** `[One-time, anniv. reset]`
 8. **Banner / PU HH (*临渊寻访* etc.) — \$14.99** `[Per-banner]` *(`10` banner-locked limited, `$1.50`/pull)*
-9. <sub><i>Companionship Celebration (相伴庆典组合包) — \$44.99 [Event one-time] (`30` flexible Chartered, `$1.50`/pull)</i></sub>
+9. **Companionship Celebration (*相伴庆典组合包*) — \$44.99** `[Event one-time]` *(`30` flexible Chartered, `$1.50`/pull)*
 10. **Protocol Flow Bundle (*协议源流组合包*) — \$29.99** `[Per-version]` *(`10` Chartered + `2,000` AT)*
 11. **Value Arsenal Ticket Pack (*特惠武库配额包*) — \$13.99** `[Per-banner, 1×]` *(`2,000` AT)*
 12. **Repeat Top-Ups (Top 3):** **\$69.99 (`+48`)** → **\$33.99 (`+20`)** → **\$20.99 (`+11`)** `[Unlimited]`
@@ -40,23 +40,23 @@
 
 ## 1. Complete US USD Shop Value Table (All Packs)
 
-**How to read `ECP` (Equivalent Character Pulls / \$1):** `1` ECP = `1` char pull (`0` weapon Issues), scored by $\text{ECP} = (\text{Char Pulls}) + \alpha \cdot (10\times\text{ Issues})$. Sorted by **`1:1` Sig = UP (`α = 12.9 / 14.3`)**; one-time packs are dimmed. *(Formula, `α` choices, and ceiling math in [Section 5](#5-methodology-assumptions--verified-sources); refund baseline in [gacha-math.md §5.1](./gacha-math.md#51-per-pull-refund-expectation--confidence-intervals).)*
+**How to read `ECP` (Equivalent Character Pulls / \$1):** `1` ECP = `1` char pull (`0` weapon Issues), scored by $\text{ECP} = (\text{Char Pulls}) + \alpha \cdot (10\times\text{ Issues})$. Sorted by **`1:1` Sig = UP (`α = 12.9 / 14.3`)**. *(Formula, `α` choices, and ceiling math in [Section 5](#5-methodology-assumptions--verified-sources); refund baseline in [gacha-math.md §5.1](./gacha-math.md#51-per-pull-refund-expectation--confidence-intervals).)*
 
 | Rank | Pack / Tier (EN / 中文) | Price | Cadence / Limit | Gacha Contents | Char Pulls / \$1 (`$/dir`) | Total `10×` Issues / \$1\* | `1:1` Sig=UP (`α=12.9 / 14.3`) | Char-First (`α=6.5`) | Break-Even `α` vs. \$13.99 AT\*\* |
 | :---: | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
 | **1** | **Monthly Pass (*月卡*)** | **\$4.99** | Per-month (30d) | `12` Orig + `6,000` Oroberyl | **`2.961`** (`$0.36`) | **`0.1362`** (`0.1488`) | **`4.72 / 4.91`** | **`3.846`** | **Dominates** |
 | **2** | **Protocol Customized (*协议定制*)** | **\$9.99** | Per-version (1×) | `20+16` Orig + `2,400` AT + BP `6★`w | `0.579` (`$1.85`) | **`0.1480`** (`0.1668`) | **`2.49 / 2.69`** | **`1.540`** | **Dominates** |
 | **3** | **Collection Pack (*向渊妙趣 / Wondrous View*)** | **\$0.99** | Per-version (1×) | `1` **Chartered** permit + stickers | **`1.081`** (`$0.99`) | `0.0497` (`0.0497`) | **`1.73 / 1.79`** | **`1.405`** | `48.2` |
-| <sub><i>4</i></sub> | <sub><i>Grand Vision Arsenal (宏愿兵装)</i></sub> | <sub><i>\$0.99</i></sub> | <sub><i>One-time (acct)</i></sub> | <sub><i>`6` Orig + `6★` Sword Grand Vision</i></sub> | <sub><i>`0.973` (`$1.10`)</i></sub> | <sub><i>`0.0448` (`0.0765`)</i></sub> | <sub><i>`1.55 / 1.61`</i></sub> | <sub><i>`1.264`</i></sub> | <sub><i>Dominates (`35.5`)</i></sub> |
-| <sub><i>5</i></sub> | <sub><i>\$1.99 First Top-Up (`3×`)</i></sub> | <sub><i>\$1.99</i></sub> | <sub><i>One-time (anniv.)</i></sub> | <sub><i>`4 + 8 = 12` Orig</i></sub> | <sub><i>`0.968` (`$1.11`)</i></sub> | <sub><i>`0.0445` (`0.0761`)</i></sub> | <sub><i>`1.54 / 1.61`</i></sub> | <sub><i>`1.258`</i></sub> | <sub><i>Dominates (`35.0`)</i></sub> |
-| <sub><i>6</i></sub> | <sub><i>All Rounder Bundle (全面人才组合包)</i></sub> | <sub><i>\$19.99</i></sub> | <sub><i>One-time (acct)</i></sub> | <sub><i>`10` Chartered (limited) + `2,000` AT</i></sub> | <sub><i>`0.536` (`$2.00`)</i></sub> | <sub><i>`0.0752` (`0.0752`)</i></sub> | <sub><i>`1.51 / 1.61`</i></sub> | <sub><i>`1.024`</i></sub> | <sub><i>Dominates</i></sub> |
-| <sub><i>7</i></sub> | <sub><i>\$69.99 First Top-Up (`2×`)</i></sub> | <sub><i>\$69.99</i></sub> | <sub><i>One-time (anniv.)</i></sub> | <sub><i>`194 + 194 = 388` Orig</i></sub> | <sub><i>`0.890` (`$1.20`)</i></sub> | <sub><i>`0.0410` (`0.0700`)</i></sub> | <sub><i>`1.42 / 1.48`</i></sub> | <sub><i>`1.157`</i></sub> | <sub><i>`28.5`</i></sub> |
-| <sub><i>8</i></sub> | <sub><i>\$20.99 First Top-Up (`2×`)</i></sub> | <sub><i>\$20.99</i></sub> | <sub><i>One-time (anniv.)</i></sub> | <sub><i>`57 + 57 = 114` Orig</i></sub> | <sub><i>`0.872` (`$1.23`)</i></sub> | <sub><i>`0.0401` (`0.0686`)</i></sub> | <sub><i>`1.39 / 1.45`</i></sub> | <sub><i>`1.133`</i></sub> | <sub><i>`27.2`</i></sub> |
-| <sub><i>9</i></sub> | <sub><i>\$33.99 First Top-Up (`2×`)</i></sub> | <sub><i>\$33.99</i></sub> | <sub><i>One-time (anniv.)</i></sub> | <sub><i>`92 + 92 = 184` Orig</i></sub> | <sub><i>`0.869` (`$1.23`)</i></sub> | <sub><i>`0.0400` (`0.0684`)</i></sub> | <sub><i>`1.39 / 1.44`</i></sub> | <sub><i>`1.129`</i></sub> | <sub><i>`27.0`</i></sub> |
-| <sub><i>10</i></sub> | <sub><i>\$12.99 First Top-Up (`2×`)</i></sub> | <sub><i>\$12.99</i></sub> | <sub><i>One-time (anniv.)</i></sub> | <sub><i>`34 + 34 = 68` Orig</i></sub> | <sub><i>`0.841` (`$1.27`)</i></sub> | <sub><i>`0.0387` (`0.0661`)</i></sub> | <sub><i>`1.34 / 1.39`</i></sub> | <sub><i>`1.092`</i></sub> | <sub><i>`25.1`</i></sub> |
-| <sub><i>11</i></sub> | <sub><i>\$8.99 First Top-Up (`2×`, Worst 1st)</i></sub> | <sub><i>\$8.99</i></sub> | <sub><i>One-time (anniv.)</i></sub> | <sub><i>`21 + 21 = 42` Orig</i></sub> | <sub><i>`0.750` (`$1.43`)</i></sub> | <sub><i>`0.0345` (`0.0590`)</i></sub> | <sub><i>`1.20 / 1.24`</i></sub> | <sub><i>`0.975`</i></sub> | <sub><i>`19.9`</i></sub> |
+| **4** | **Grand Vision Arsenal (*宏愿兵装*)** | **\$0.99** | One-time (acct) | `6` Orig + `6★` Sword *Grand Vision* | `0.973` (`$1.10`) | `0.0448` (`0.0765`) | **`1.55 / 1.61`** | **`1.264`** | **Dominates** (`35.5`) |
+| **5** | **\$1.99 First Top-Up (`3×`)** | **\$1.99** | One-time (anniv.) | `4 + 8 = 12` Orig | `0.968` (`$1.11`) | `0.0445` (`0.0761`) | **`1.54 / 1.61`** | **`1.258`** | **Dominates** (`35.0`) |
+| **6** | **All Rounder Bundle (*全面人才组合包*)** | **\$19.99** | One-time (acct) | `10` **Chartered** *(limited!)* + `2,000` AT | `0.536` (`$2.00`) | **`0.0752`** (`0.0752`) | **`1.51 / 1.61`** | `1.024` | **Dominates** |
+| **7** | **\$69.99 First Top-Up (`2×`)** | **\$69.99** | One-time (anniv.) | `194 + 194 = 388` Orig | `0.890` (`$1.20`) | `0.0410` (`0.0700`) | `1.42 / 1.48` | `1.157` | `28.5` |
+| **8** | **\$20.99 First Top-Up (`2×`)** | **\$20.99** | One-time (anniv.) | `57 + 57 = 114` Orig | `0.872` (`$1.23`) | `0.0401` (`0.0686`) | `1.39 / 1.45` | `1.133` | `27.2` |
+| **9** | **\$33.99 First Top-Up (`2×`)** | **\$33.99** | One-time (anniv.) | `92 + 92 = 184` Orig | `0.869` (`$1.23`) | `0.0400` (`0.0684`) | `1.39 / 1.44` | `1.129` | `27.0` |
+| **10** | **\$12.99 First Top-Up (`2×`)** | **\$12.99** | One-time (anniv.) | `34 + 34 = 68` Orig | `0.841` (`$1.27`) | `0.0387` (`0.0661`) | `1.34 / 1.39` | `1.092` | `25.1` |
+| **11** | **\$8.99 First Top-Up (`2×`, Worst 1st)** | **\$8.99** | One-time (anniv.) | `21 + 21 = 42` Orig | `0.750` (`$1.43`) | `0.0345` (`0.0590`) | `1.20 / 1.24` | `0.975` | **`19.9`** |
 | **12** | **Banner / PU HH (*临渊寻访 / Qingbo* etc.)** | **\$14.99** | Per-banner (1×) | `10` banner-locked limited + `80k` T-Creds | `0.714` (`$1.50`) | `0.0329` (`0.0329`) | `1.14 / 1.18` | `0.928` | **`18.2`** |
-| <sub><i>13</i></sub> | <sub><i>Companionship Celebration (相伴庆典组合包)</i></sub> | <sub><i>\$44.99</i></sub> | <sub><i>Event one-time</i></sub> | <sub><i>`30` Chartered (flexible limited)</i></sub> | <sub><i>`0.714` (`$1.50`)</i></sub> | <sub><i>`0.0328` (`0.0328`)</i></sub> | <sub><i>`1.14 / 1.18`</i></sub> | <sub><i>`0.927`</i></sub> | <sub><i>`18.1`</i></sub> |
+| **13** | **Companionship Celebration (*相伴庆典组合包*)** | **\$44.99** | Event one-time | `30` **Chartered** *(flexible limited!)* | `0.714` (`$1.50`) | `0.0328` (`0.0328`) | `1.14 / 1.18` | `0.927` | **`18.1`** |
 | **14** | **Protocol Flow Bundle (*协议源流组合包*)** | **\$29.99** | Per-version (1×) | `10` **Chartered** + `2,000` AT + `10` Marks | `0.357` (`$3.00`) | `0.0501` (`0.0501`) | **`1.01 / 1.07`** | `0.683` | **`16.2`** |
 | **15** | **Value AT Pack (*特惠武库配额包*)** | **\$13.99** | Per-banner (1×) | `2,000` AT | `0` (`—`) | **`0.0722`** (`0.0722`) | **`0.93 / 1.03`** | `0.469` | *Baseline* |
 | **16** | **\$69.99 Repeat Top-Up (`+48`)** | **\$69.99** | Unlimited | `194 + 48 = 242` Orig | `0.555` (`$1.93`) | `0.0255` (`0.0437`) | `0.89 / 0.92` | `0.721` | **`11.9`** |
@@ -169,11 +169,11 @@ If you place **`0` value on character pulls** (ranking purely by max `10×` Issu
 
 1. **Protocol Customized (*协议定制*) — \$9.99** `[Per-version]` *(`0.167` Issues/\$1 direct `1:25`, or `0.148` keeping char pulls)*
 2. **Monthly Pass (*月卡*) — \$4.99** `[Per-month]` *(`0.149` Issues/\$1 converting `12` Orig `1:25` + Oroberyl char-pull byproduct over 30 days)*
-3. <sub><i>Grand Vision Arsenal (宏愿兵装) — \$0.99 [One-time] (`0.0765` Issues/\$1 direct `1:25`)</i></sub>
-4. <sub><i>\$1.99 First-Time Top-Up (`3×`) [One-time, anniv. reset] (`0.0761` Issues/\$1 direct `1:25`)</i></sub>
-5. <sub><i>All Rounder Bundle (全面人才) — \$19.99 [One-time] (`0.0752` Issues/\$1 from `2,000` AT + 10-pull byproduct)</i></sub>
+3. **Grand Vision Arsenal (*宏愿兵装*) — \$0.99** `[One-time]` *(`0.0765` Issues/\$1 direct `1:25`)*
+4. **\$1.99 First-Time Top-Up (`3×`)** `[One-time, anniv. reset]` *(`0.0761` Issues/\$1 direct `1:25`)*
+5. **All Rounder Bundle (*全面人才*) — \$19.99** `[One-time]` *(`0.0752` Issues/\$1 from `2,000` AT + 10-pull byproduct)*
 6. **Value Arsenal Ticket Pack (*特惠武库配额包*) — \$13.99** `[Per-banner, 1×]` *(`0.0722` Issues/\$1 — beats all five `2×` top-ups)*
-7. <sub><i>\$69.99 → \$20.99 → \$33.99 → \$12.99 First-Time Top-Ups (`2×`) [One-time, anniv. reset] (`0.0661 – 0.0700` Issues/\$1)</i></sub>
+7. **\$69.99 → \$20.99 → \$33.99 → \$12.99 First-Time Top-Ups (`2×`)** `[One-time, anniv. reset]` *(`0.0661 – 0.0700` Issues/\$1)*
 8. **Discount Arsenal Bundle (*优惠武库*) — \$16.99** `[Per-banner, 3× after $13.99]` *(`0.0595` Issues/\$1 — barely edges \$8.99 `2×` at `0.0590`)*
 9. **Loaded Arsenal (*满载武库*) — \$49.99** `[Per-banner, 3× after 3× $16.99]` *(`0.0533`)* → **Standard Arsenal (*标准武库*) — \$19.99** `[Per-banner, 3× after 3× $16.99]` *(`0.0505`)* → **Protocol Flow — \$29.99** `[Per-version]` *(`0.0501`)*
 10. **Repeat Origeometry Top-Ups (`1:25`)** `[Unlimited]` *(`0.0365 – 0.0437` Issues/\$1)*
