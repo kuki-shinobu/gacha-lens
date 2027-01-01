@@ -230,7 +230,7 @@ In the **Quota Exchange (*配额兑换所*)**, **only Bond Quota (*保障配额*
 
 ### 5.1 Per-Pull Refund Expectation & Confidence Intervals
 
-**Currency & potential baseline:** `1` **Origeometry (*衍质源石*)** = `75` **Oroberyl (*嵌晶玉*)** (`0.15` char pull at `500`/pull) = `25` **Arsenal Tickets (*武库配额*)** (`79.2` Orig = `1,980` AT = `1` `10×` *Arsenal Issue*). Both operators and weapons max at **`P5` (`5/5` Potential / *潜能*) = `6` total copies** (`1` base + `5` dupes); *Bond Quota (保障配额)* starts on the **2nd copy (`P1`)**, while excess *Endpoint / AIC Quota* starts after `P5` (`7th+` copy).
+**Currency & potential baseline:** `1` **Origeometry (*衍质源石*)** = `75` **Oroberyl (*嵌晶玉*)** (`0.15` char pull at `500`/pull) = `25` **Arsenal Tickets (*武库配额*)** (`79.2` Orig = `1,980` AT = `1` `10×` *Arsenal Issue*). Both operators and weapons max at **`P5` (`5/5` Potential / *潜能*) = `6` total copies** (`1` base + `5` dupes); *Bond Quota (保障配额)* starts on the **2nd copy (`P1`)**, while excess *Endpoint / AIC Quota* starts after `P5` (`7th+` copy). *(For US USD top-up & shop pack rankings, see [US USD Shop & Pack Value Analysis](./usd-value.md).)*
 
 Per **1 character pull** (steady-state `trunc_reset`, excluding 30/60 banner milestones and capped *AIC Quota*):
 - **Character pull refund** (*Bond Quota / 保障配额*, `25` = `1` pull):

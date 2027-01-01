@@ -4,5 +4,7 @@ Multi-game gacha probability engine, simulator, pull-history analyzer, and USD v
 
 ## Documentation
 
-- **Arknights: Endfield (*明日方舟：终末地*):** [Gacha Probability Math & Backing Evidence](./docs/endfield/gacha-math.md)
+- **Arknights: Endfield (*明日方舟：终末地*):**
+  - [Gacha Probability Math & Backing Evidence](./docs/endfield/gacha-math.md)
+  - [US USD Shop & Pack Value Analysis](./docs/endfield/usd-value.md)
 - **Wuthering Waves (*鸣潮*):** [Gacha Probability Math & Backing Evidence](./docs/wuwa/gacha-math.md)
