@@ -43,12 +43,12 @@ const base = import.meta.env.BASE_URL.endsWith('/')
       <div class="calc-card">
         <h2>Target &amp; Budget</h2>
         <div class="preset-row" id="ef-presets">
-          <button type="button" class="preset-btn" data-op="1" data-wp="0" data-cb="120" data-wb="0">Op Only (0+0)</button>
-          <button type="button" class="preset-btn active" data-op="1" data-wp="1" data-cb="120" data-wb="2">Op + Sig (0+1)</button>
-          <button type="button" class="preset-btn" data-op="0" data-wp="1" data-cb="0" data-wb="8">Weapon Only</button>
-          <button type="button" class="preset-btn" data-op="2" data-wp="1" data-cb="200" data-wb="2">P1 + Sig (1+1)</button>
-          <button type="button" class="preset-btn" data-op="6" data-wp="1" data-cb="480" data-wb="0">P5 + Sig (5+1)</button>
-          <button type="button" class="preset-btn" data-op="6" data-wp="6" data-cb="480" data-wb="10">P5 + P5 (5+5)</button>
+          <button type="button" class="preset-btn" data-op="1" data-wp="0">Op P0</button>
+          <button type="button" class="preset-btn active" data-op="1" data-wp="1">Op P0 + Sig P0</button>
+          <button type="button" class="preset-btn" data-op="0" data-wp="1">Sig P0 Only</button>
+          <button type="button" class="preset-btn" data-op="2" data-wp="1">Op P1 + Sig P0</button>
+          <button type="button" class="preset-btn" data-op="6" data-wp="1">Op P5 + Sig P0</button>
+          <button type="button" class="preset-btn" data-op="6" data-wp="6">Op P5 + Sig P5</button>
         </div>
 
         <div class="field-row">
@@ -452,12 +452,6 @@ const base = import.meta.env.BASE_URL.endsWith('/')
         presetBtns.forEach((b) => b.classList.toggle('active', b === btn));
         $<HTMLSelectElement>('ef-op-copies').value = btn.dataset.op ?? '1';
         $<HTMLSelectElement>('ef-wp-copies').value = btn.dataset.wp ?? '1';
-        const cbPulls = Number(btn.dataset.cb ?? '120');
-        const wbIssues = Number(btn.dataset.wb ?? '2');
-        $<HTMLInputElement>('ef-char-budget').value =
-          budgetUnit === 'currency' ? String(Math.round(cbPulls * 500)) : String(cbPulls);
-        $<HTMLInputElement>('ef-wp-budget').value =
-          budgetUnit === 'currency' ? String(Math.round(wbIssues * 1980)) : String(wbIssues);
         runSim();
       });
     });
@@ -554,7 +548,7 @@ const base = import.meta.env.BASE_URL.endsWith('/')
       if (hasOp && !hasWpn) {
         // OPERATOR ONLY
         const budget = charBudget;
-        $('ef-sim-heading').textContent = `Chartered Headhunting — P${targetOp - 1} (${targetOp} ${targetOp > 1 ? 'Copies' : 'Copy'})`;
+        $('ef-sim-heading').textContent = `Chartered Headhunting — Op P${targetOp - 1} (${targetOp} ${targetOp > 1 ? 'Copies' : 'Copy'})`;
 
         if (targetOp === 1) {
           const exact = solveEndfieldFeaturedOperator({
@@ -669,7 +663,7 @@ const base = import.meta.env.BASE_URL.endsWith('/')
       } else if (!hasOp && hasWpn) {
         // WEAPON ONLY
         const budget = wholeIssues;
-        $('ef-sim-heading').textContent = `Arsenal Issue (武库申领) — P${targetWpn - 1} (${targetWpn} Weapon${targetWpn > 1 ? 's' : ''})`;
+        $('ef-sim-heading').textContent = `Arsenal Issue (武库申领) — Sig P${targetWpn - 1} (${targetWpn} ${targetWpn > 1 ? 'Copies' : 'Copy'})`;
 
         if (targetWpn === 1) {
           const exact = solveEndfieldFeaturedWeapon('slot40_pity');
@@ -764,7 +758,7 @@ const base = import.meta.env.BASE_URL.endsWith('/')
         const fundedIssues = sim.atFromOperatorPulls.mean / 1980;
         const selfFundedProb = sim.probExtraIssuesWithin(0);
 
-        $('ef-sim-heading').textContent = `Target: P${targetOp - 1} Op + P${targetWpn - 1} Sig Weapon`;
+        $('ef-sim-heading').textContent = `Target: Op P${targetOp - 1} + Sig P${targetWpn - 1}`;
         $('ef-sim-badge').textContent = `Strict-Stop MC (${sim.trials.toLocaleString()} trials)`;
         $('ef-kpi-prob-label').textContent = 'Get BOTH in Budget';
         $('ef-kpi-prob').textContent = `${(outcome.jointSuccessProb * 100).toFixed(1)}%`;
