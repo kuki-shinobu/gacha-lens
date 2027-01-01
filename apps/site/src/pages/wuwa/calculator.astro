@@ -267,8 +267,10 @@ const base = import.meta.env.BASE_URL.endsWith('/')
     } from '@gacha-lens/wuwa';
     import type { ValuedPack } from '@gacha-lens/core';
     import { mountCdfChart } from '../../lib/charts';
+    import { attachFloatingTips } from '../../lib/floatingTip';
 
     const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
+    const wwBucketTips = attachFloatingTips($('ww-buckets-table'));
 
     // Tabs
     const tabs = [
@@ -558,6 +560,10 @@ const base = import.meta.env.BASE_URL.endsWith('/')
       let cumUsd = 0;
       let cumPulls = 0;
       const bucketRows: string[] = [];
+      const tipHtmlList: string[] = [];
+
+      const makeTipBtn = (idx: number, label: string) =>
+        `<button type="button" class="info-tip bucket-tip-btn" data-tip-idx="${idx}" aria-expanded="false" aria-label="Details for ${label}">?</button>`;
 
       const SHORT_BUCKET_NAMES: Record<string, string> = {
         lunite_subscription: 'Monthly Pass',
@@ -577,14 +583,43 @@ const base = import.meta.env.BASE_URL.endsWith('/')
         const isFirstGroup = b.packs.every((p) => p.meta.pack.category === 'topup_first');
         const rowTitle =
           b.packs.length === 1 && !isFirstGroup ? shortBucketLabel(b.packs[0]!) : b.title;
-        const subHtml =
-          b.packs.length > 1 && !isFirstGroup
-            ? `<div class="bucket-sub">${b.packs.map(shortBucketLabel).join(' · ')}</div>`
+
+        const tipIdx = tipHtmlList.length;
+        if (b.packs.length === 1) {
+          const p = b.packs[0]!;
+          const loc = localizeRotatingName(p.id, p.nameEn, p.nameZh, eraIdx);
+          const cad = CADENCE_LABELS[p.cadence] ?? p.cadence;
+          tipHtmlList.push(
+            `<div class="tip-title">${loc.en} (${loc.zh})</div>` +
+              `<div>Cadence: ${cad}</div>`,
+          );
+        } else {
+          const minR = Math.min(...b.packs.map((p) => p.usdPerPull));
+          const maxR = Math.max(...b.packs.map((p) => p.usdPerPull));
+          const rangeText =
+            Math.abs(maxR - minR) < 0.015
+              ? `$${s.rate.toFixed(2)}/pull`
+              : `$${minR.toFixed(2)}–$${maxR.toFixed(2)}/pull`;
+          const items = b.packs
+            .map((p) => {
+              const loc = localizeRotatingName(p.id, p.nameEn, p.nameZh, eraIdx);
+              return `<li><strong>${loc.en}</strong> (${loc.zh}) — $${p.priceUsd.toFixed(2)} · $${p.usdPerPull.toFixed(2)}/pull</li>`;
+            })
+            .join('');
+          const skipNote = b.skipped
+            ? `<div style="margin-top:0.25rem;color:var(--amber)">Already used — skipped in cumulative totals.</div>`
             : '';
+          tipHtmlList.push(
+            `<div class="tip-title">${rowTitle} · ${rangeText}</div>` +
+              `<ul class="tip-list">${items}</ul>${skipNote}`,
+          );
+        }
+
+        const cellHtml = `<span class="bucket-cell"><strong>${rowTitle}</strong>${makeTipBtn(tipIdx, rowTitle)}</span>`;
 
         if (b.skipped) {
           bucketRows.push(`<tr class="bucket-skipped">
-            <td><strong>${rowTitle}</strong><div class="bucket-sub">Skipped (used)</div></td>
+            <td>${cellHtml}</td>
             <td class="num">$${s.usd.toFixed(2)}</td>
             <td class="num">${s.pulls.toFixed(1)}</td>
             <td class="num">$${s.rate.toFixed(2)}</td>
@@ -596,7 +631,7 @@ const base = import.meta.env.BASE_URL.endsWith('/')
           cumPulls += s.pulls;
           const cumRate = cumPulls > 0 ? cumUsd / cumPulls : Infinity;
           bucketRows.push(`<tr class="in-plan">
-            <td><strong>${rowTitle}</strong>${subHtml}</td>
+            <td>${cellHtml}</td>
             <td class="num">+$${s.usd.toFixed(2)}</td>
             <td class="num">+${s.pulls.toFixed(1)}</td>
             <td class="num"><strong>$${s.rate.toFixed(2)}</strong></td>
@@ -611,8 +646,13 @@ const base = import.meta.env.BASE_URL.endsWith('/')
       const rep99Pulls = 8080 / 160;
       const after1RepUsd = cumUsd + rep99Usd;
       const after1RepPulls = cumPulls + rep99Pulls;
+      const repTipIdx = tipHtmlList.length;
+      tipHtmlList.push(
+        `<div class="tip-title">$99.99 Repeat Lunite Top-Up (8,080 月相)</div>` +
+          `<div>Buy only after clearing the tiers above. Repeatable unlimited times (+$99.99 → +50.5 pulls at $1.98/pull each).</div>`,
+      );
       bucketRows.push(`<tr>
-        <td><strong>Repeat $99.99 (∞)</strong></td>
+        <td><span class="bucket-cell"><strong>Repeat $99.99 (∞)</strong>${makeTipBtn(repTipIdx, 'Repeat $99.99 Top-Up')}</span></td>
         <td class="num">+$99.99</td>
         <td class="num">+50.5</td>
         <td class="num">$1.98</td>
@@ -631,6 +671,7 @@ const base = import.meta.env.BASE_URL.endsWith('/')
         </tr></thead>
         <tbody>${bucketRows.join('')}</tbody>
       </table>`;
+      wwBucketTips.setContents(tipHtmlList);
 
       const activeIds = new Set(
         (usedFirst ? eligibleNo2x : eligibleWith2x).map((p) => p.id),

@@ -389,8 +389,10 @@ const base = import.meta.env.BASE_URL.endsWith('/')
     } from '@gacha-lens/endfield';
     import type { ValuedPack } from '@gacha-lens/core';
     import { mountBarChart, mountCdfChart } from '../../lib/charts';
+    import { attachFloatingTips } from '../../lib/floatingTip';
 
     const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
+    const efBucketTips = attachFloatingTips($('ef-buckets-table'));
 
     // Click-to-toggle popover tooltips (never triggers adjacent <select>)
     const tipPairs = [
@@ -959,23 +961,51 @@ const base = import.meta.env.BASE_URL.endsWith('/')
       let cumUsd = 0;
       let cumPulls = 0;
       const bucketRows: string[] = [];
+      const tipHtmlList: string[] = [];
+      const shortUnit = qtyUnit === 'Issues' ? '$/Iss' : '$/pull';
+
+      const makeTipBtn = (idx: number, label: string) =>
+        `<button type="button" class="info-tip bucket-tip-btn" data-tip-idx="${idx}" aria-expanded="false" aria-label="Details for ${label}">?</button>`;
 
       for (const b of dynamicBuckets) {
         const s = sumPacks(b.packs);
-        const isFirstGroup = b.packs.every((p) => p.meta.pack.category === 'topup_first');
-        const subHtml =
-          b.packs.length > 1 && !isFirstGroup
-            ? `<div class="bucket-sub">${b.packs
-                .map((p) => {
-                  const q = packQty(p);
-                  return q > 1 ? `${q}× ${shortName(p)}` : shortName(p);
-                })
-                .join(' · ')}</div>`
+        const tipIdx = tipHtmlList.length;
+        if (b.packs.length === 1) {
+          const p = b.packs[0]!;
+          const q = packQty(p);
+          const cad = CADENCE_LABELS[p.cadence] ?? p.cadence;
+          tipHtmlList.push(
+            `<div class="tip-title">${q > 1 ? `${q}× ` : ''}${p.nameEn} (${p.nameZh})</div>` +
+              `<div>Cadence: ${cad}</div>`,
+          );
+        } else {
+          const minR = Math.min(...b.packs.map((p) => p.usdPerPull));
+          const maxR = Math.max(...b.packs.map((p) => p.usdPerPull));
+          const rangeText =
+            Math.abs(maxR - minR) < 0.015
+              ? `$${s.rate.toFixed(2)} ${shortUnit}`
+              : `$${minR.toFixed(2)}–$${maxR.toFixed(2)} ${shortUnit}`;
+          const items = b.packs
+            .map((p) => {
+              const q = packQty(p);
+              const qStr = q > 1 ? `${q}× ` : '';
+              return `<li>${qStr}<strong>${p.nameEn}</strong> (${p.nameZh}) — $${(p.priceUsd * q).toFixed(2)} · $${p.usdPerPull.toFixed(2)}</li>`;
+            })
+            .join('');
+          const skipNote = b.skipped
+            ? `<div style="margin-top:0.25rem;color:var(--amber)">Already used — skipped in cumulative totals.</div>`
             : '';
+          tipHtmlList.push(
+            `<div class="tip-title">${b.title} · ${rangeText}</div>` +
+              `<ul class="tip-list">${items}</ul>${skipNote}`,
+          );
+        }
+
+        const cellHtml = `<span class="bucket-cell"><strong>${b.title}</strong>${makeTipBtn(tipIdx, b.title)}</span>`;
 
         if (b.skipped) {
           bucketRows.push(`<tr class="bucket-skipped">
-            <td><strong>${b.title}</strong><div class="bucket-sub">Skipped (used)</div></td>
+            <td>${cellHtml}</td>
             <td class="num">$${s.usd.toFixed(2)}</td>
             <td class="num">${s.pulls.toFixed(1)}</td>
             <td class="num">$${s.rate.toFixed(2)}</td>
@@ -987,7 +1017,7 @@ const base = import.meta.env.BASE_URL.endsWith('/')
           cumPulls += s.pulls;
           const cumRate = cumPulls > 0 ? cumUsd / cumPulls : Infinity;
           bucketRows.push(`<tr class="in-plan">
-            <td><strong>${b.title}</strong>${subHtml}</td>
+            <td>${cellHtml}</td>
             <td class="num">+$${s.usd.toFixed(2)}</td>
             <td class="num">+${s.pulls.toFixed(1)}</td>
             <td class="num"><strong>$${s.rate.toFixed(2)}</strong></td>
@@ -1000,8 +1030,13 @@ const base = import.meta.env.BASE_URL.endsWith('/')
       if (repeat69 && repeat69.effectivePulls > 0) {
         const afterRepUsd = cumUsd + repeat69.priceUsd;
         const afterRepPulls = cumPulls + repeat69.effectivePulls;
+        const repTipIdx = tipHtmlList.length;
+        tipHtmlList.push(
+          `<div class="tip-title">${repeat69.nameEn} (${repeat69.nameZh})</div>` +
+            `<div>Buy only after clearing the tiers above. Repeatable unlimited times (+$69.99 → +${repeat69.effectivePulls.toFixed(1)} ${qtyUnit} at $${repeat69.usdPerPull.toFixed(2)} ${shortUnit} each).</div>`,
+        );
         bucketRows.push(`<tr>
-          <td><strong>Repeat $69.99 (∞)</strong></td>
+          <td><span class="bucket-cell"><strong>Repeat $69.99 (∞)</strong>${makeTipBtn(repTipIdx, 'Repeat $69.99 Top-Up')}</span></td>
           <td class="num">+$69.99</td>
           <td class="num">+${repeat69.effectivePulls.toFixed(1)}</td>
           <td class="num">$${repeat69.usdPerPull.toFixed(2)}</td>
@@ -1010,7 +1045,6 @@ const base = import.meta.env.BASE_URL.endsWith('/')
         </tr>`);
       }
 
-      const shortUnit = qtyUnit === 'Issues' ? '$/Iss' : '$/pull';
       $('ef-buckets-table').innerHTML = `<table class="calc-table bucket-table">
         <thead><tr>
           <th>Buy Order</th>
@@ -1022,6 +1056,7 @@ const base = import.meta.env.BASE_URL.endsWith('/')
         </tr></thead>
         <tbody>${bucketRows.join('')}</tbody>
       </table>`;
+      efBucketTips.setContents(tipHtmlList);
 
       const activeIds = new Set(
         (usedFirst ? nonFirstPacks : eligibleAll).map((p) => p.id),
