@@ -6,7 +6,7 @@
 [TL;DR Buy Order](#tldr-buy-order) ·
 [1. Complete US Shop Value Table (All Packs)](#1-complete-us-usd-shop-value-table-all-packs) ·
 [2. All 6 Lunite Top-Up Tiers (First-Time & Repeat)](#2-all-6-us-lunite-月相-top-up-tiers) ·
-[3. Outfits (Lunite-Only) & Featured Target USD Costs](#3-outfits-服饰-lunite-only--featured-target-usd-costs) ·
+[3. Accessories (Debut USD vs. Later Astrite) & Target Costs](#3-accessories-配饰-debut-usd-vs-subsequent-astrite--target-costs) ·
 [4. Key Takeaways & Traps](#4-key-takeaways--traps) ·
 [5. Methodology & Sources](#5-methodology-coral-sensitivity--verified-sources)
 
@@ -32,7 +32,7 @@
 14. **Repeat Lunite Top-Ups (Bottom 3):** **\$14.99 (`+110`)** → **\$4.99 (`+30`)** → **\$0.99 (`+0`)** `[Unlimited]` *(`$2.20 – $2.64/pull`)*
 
 > [!NOTE]
-> **Spending-event caveat:** During cumulative top-up events (e.g., v3.1 *Moonlit Path*), **Pioneer Podcast (*先约电台*) grants `0` event points/rings** — only direct Lunite top-ups, Subscriptions, and Shop bundles count. And if you plan to buy **Outfits (*服饰*)**, **never convert Monthly/Weekly Pass *Lunites (月相)* into *Astrite (星声)*** (see [Section 3](#3-outfits-服饰-lunite-only--featured-target-usd-costs)).
+> **Spending-event caveat:** During cumulative top-up events (e.g., v3.1 / v3.7 *Moonlit Path*), **Pioneer Podcast (*先约电台*) grants `0` event points/rings** — only direct Lunite top-ups, Subscriptions, and Shop bundles count. For **Resonator Accessories (*配饰*)** that switch from debut USD (\$3.99) to in-game currency (`400` *Astrites*) next patch, see [Section 3](#3-accessories-配饰-debut-usd-vs-subsequent-astrite--target-costs).
 
 ---
 
@@ -96,22 +96,32 @@ Conversion baseline: `1` **Lunite (*月相*)** = `1` **Astrite (*星声*)**, and
 
 ---
 
-## 3. Outfits (*服饰*, Lunite-Only) & Featured Target USD Costs
+## 3. Accessories (*配饰*): Debut USD vs. Subsequent *Astrite* & Target Costs
 
-### 3.1 Outfits (*服饰*) — Paid Exclusively in Lunites (*月相*)
+### 3.1 Resonator Accessories (*配饰*) — Debut USD (\$3.99) vs. Next-Patch *Astrite* (`400`)
 
-Unlike Astrite, **Outfits (*服饰*) can only be bought with *Lunites (月相)*** (no direct USD checkout and no *Astrite* option). Every Lunite you spend on an outfit could otherwise be `1:1` Astrite pulls — so your true USD cost depends entirely on **how you source those Lunites**:
+Starting in v3.4, Resonator **Accessories (*配饰*)** (e.g., *Lynae — Unbound Brilliance*, *Mornye — Corner of the Star Sea*, *Anna — Crown of Silver Thorns*, *Lucielle — Sleepy Cat*) follow a two-stage pricing rule:
 
-| Outfit Tier (Official Store Pricing) | Lunite Cost *(Pull Equiv.)* | Via Monthly Pass Lunites *(`300`/mo)* | Via First-Time `2×` (\$29.99) | Via First-Time `2×` (\$99.99) | Via Repeat \$99.99 (`+1,600`) |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **`4★` / Signature** *(e.g., Sanhua — Exorcistic Adjuration)* | **`1,680`** *(`10.50` pulls)* | **`6` mo** *(`$2.79` pull opp. cost)* | **\$12.72** | \$12.96 | \$20.79 |
-| **`5★` Deluxe — Launch Discount** *(e.g., Changli, Carlotta, Zani)* | **`1,980`** *(`12.38` pulls)* | **`7` mo** *(`$3.29` pull opp. cost)* | **\$14.99** | \$15.28 | \$24.50 |
-| **`5★` Deluxe — Full Price** *(post-launch patch)* | **`2,480`** *(`15.50` pulls)* | **`9` mo** *(`$4.13` pull opp. cost)* | **\$18.78** | \$19.13 | \$30.69 |
-| **`5★` Collector's — Launch Discount** *(e.g., Jinhsi — Peach Blossom)* | **`2,680`** *(`16.75` pulls)* | **`9` mo** *(`$4.46` pull opp. cost)* | **\$20.30** | \$20.68 | \$33.16 |
-| **`5★` Collector's — Full Price** *(VFX + weapon skin + seal)* | **`3,280`** *(`20.50` pulls)* | **`11` mo** *(`$5.46` pull opp. cost)* | **\$24.84** | \$25.31 | \$40.59 |
+- **Debut version (first patch):** Direct cash **\$3.99 USD** (one-time purchase; counts toward spending events like *Moonlit Path* if active).
+- **Subsequent versions (permanent):** Converts to **`400` *Astrites (星声)*** (`2.50` pulls — payable with free *Astrites* or `1:1` converted *Lunites*).
 
-- **Golden rule for Monthly/Weekly Pass buyers:** **Never convert your `300` Lunites/mo (Monthly Pass) or `680` Lunites (Weekly Pass) into Astrite** unless you are certain you will never buy a skin. Buying a `1,980`-Lunite launch outfit with saved Monthly Pass Lunites costs **\$0 extra cash** and forfeits only `12.38` pulls (`$3.29` at Monthly rate), versus **\$14.99** (`2×`) or **\$24.50** (repeat \$99.99) out of pocket.
-- **Launch discount + vouchers:** New `5★` outfits launch at `-500` to `-600` Lunites off for their debut patch (`1,980` vs. `2,480`; `2,680` vs. `3,280`), and seasonal events occasionally grant a `-300` Lunite Outfit Voucher (`1,980 → 1,680`).
+Paying **\$3.99 USD** on debut instead of waiting one patch and spending `400` *Astrites* (`2.50` pulls) saves those `2.50` pulls at an effective cost of **`$1.60/pull`** (`$3.99 ÷ 2.50 = $1.596/pull`), using the exact same `$/pull` unit as Table 1:
+
+| Cosmetic Item (v3.4 – v4.0 Official Pricing) | Debut Patch (Direct USD) | Subsequent Patches (In-Game) | Implied `$/pull` Saved | Cost via Repeat \$99.99 Top-Up |
+| :--- | :---: | :---: | :---: | :---: |
+| **Resonator Accessory (*角色配饰*)** *(e.g., Unbound Brilliance, Corner of the Star Sea, Crown of Silver Thorns, Sleepy Cat)* | **\$3.99** | **`400` *Astrite (星声)*** *(`2.50` pulls)* | **`$1.60`** *(`$1.596`)* | \$4.95 *(debut USD saves `19.4%`)* |
+
+#### Buy Debut USD (\$3.99) or Wait for `400` *Astrites* (`2.50` Pulls)? — By Spending Tier
+
+Compare **`$1.60/pull`** directly against your **next marginal pack in Table 1** *(cheaper next pack → wait and pay `400` Astrites; pricier next pack → pay \$3.99 in the debut patch)*:
+
+| Spending Tier | Next Marginal Pack (`$/pull`) | Recommendation | Why |
+| :--- | :---: | :---: | :--- |
+| **F2P (`$0` budget)** | Free farmable *Astrites* | **Wait 1 patch → `400` *Astrites*** | Only way to obtain without spending cash (`2.50` pulls of free *Astrites*, \$0 USD). |
+| **Light / Mid Spender** *(Monthly / Weekly / BP / First-Time `2×` / Radiant Coll. I / Monthly Aid)* | **`$0.27 – $1.52/pull`** *(Ranks 1–15 in Table 1)* | **Wait 1 patch → `400` *Astrites*** *(or `1:1` Lunites)* | Every pack through **\$19.99 Monthly Aid (`$1.52/pull`)** buys `2.50` pulls for **`$0.67 – $3.81`** — strictly cheaper than paying \$3.99 cash (`$1.60/pull`). Only pay \$3.99 on debut if you want 1-patch early access or *Moonlit Path* rings. |
+| **Dolphin / Whale** *(buying Radiant Collection II or Repeat Top-Ups)* | **`$1.65 – $2.64/pull`** *(Ranks 16–23 in Table 1)* | **Buy for \$3.99 USD in Debut Patch** | Saving `2.50` pulls at **`$1.60/pull`** beats **Radiant Collection II (`$1.65/pull`, saves `3.5%`)** and beats **Repeat \$99.99 (`$1.98/pull`, `$4.95` equiv., saves `19.4%`)**. |
+
+> *Single-currency cosmetics omitted:* Full **Outfits (*服饰*, `1,680 – 3,280` *Lunites*)** are Lunite-only (no direct USD checkout), and vehicle/wing sets (e.g., *Dawn upon Thorns* \$9.99, *Edge of Crimson Desire* \$14.99 / \$24.99) are USD-only, so neither involves a currency trade-off. *(Tip: if you ever plan to buy Lunite-only Outfits, avoid converting Monthly/Weekly Pass *Lunites* into *Astrites*.)*
 
 ### 3.2 Expected USD Cost per Featured Target (Paid Pulls Only)
 
@@ -133,14 +143,15 @@ Combining the exact expected pull counts from [Gacha Probability Math](./gacha-m
 ## 4. Key Takeaways & Traps
 
 1. **Monthly Pass (\$4.99, `$0.27/pull`) is in a league of its own:** Over **`7.4×`** cheaper per pull than repeat \$99.99 (`$1.98/pull`) and **`4.0×`** cheaper than Pioneer Podcast Insider (\$9.99, `$1.08/pull`).
-2. **Weekly Subscription (\$9.99, `$0.70/pull`) is the #2 pack whenever it runs:** Introduced in v3.1+, it beats every bundle, Battle Pass, and first-time `2×` top-up while also supplying `680` raw *Lunites* usable toward outfits.
+2. **Weekly Subscription (\$9.99, `$0.70/pull`) is the #2 pack whenever it runs:** Introduced in v3.1+, it beats every bundle, Battle Pass, and first-time `2×` top-up while supplying `680` raw *Lunites* + `1,600` *Astrites*.
 3. **Every recurring limited shop bundle beats every repeat top-up:**
    - **Radiant Collection I (\$9.99)** & **Forging Collection (\$9.99)** at **`$1.33/pull`** tie the worst `2×` top-up (\$4.99) and beat repeat \$99.99 by **`32.7%`**.
    - **Monthly Aid (\$19.99, `$1.52/pull`)** beats repeat \$99.99 by **`23.1%`** (note: half its tides are `Forging Tide`, so only buy if you pull weapons).
    - **Radiant Collection II (\$29.99, `$1.65/pull`)** still beats repeat \$99.99 by **`16.4%`**.
-4. **Clear out ALL six `2×` top-ups before touching \$19.99 Monthly Aid or \$29.99 Radiant Collection II:** Even the worst `2×` tier (**\$4.99**, `$1.33/pull`) matches Radiant Collection I (`$1.33/pull`) while giving **100% flexible Lunites** (usable on Resonators, Weapons, or Outfits).
+4. **Clear out ALL six `2×` top-ups before touching \$19.99 Monthly Aid or \$29.99 Radiant Collection II:** Even the worst `2×` tier (**\$4.99**, `$1.33/pull`) matches Radiant Collection I (`$1.33/pull`) while giving **100% flexible Lunites**.
 5. **Buy order on first-time `2×` is NOT largest-first:** In US USD, buy **\$29.99 (`$1.21`) → \$49.99 (`$1.22`) → \$14.99 (`$1.22`) → \$99.99 (`$1.23`) → \$0.99 (`$1.32`) → \$4.99 (`$1.33`)**. Once `2×` is gone, switch strictly to **\$99.99 (`$1.98`)** first and never buy repeat **\$0.99 (`$2.64`, `+0` bonus)**.
-6. **Avoid the two \$19.99 traps:** **Connoisseur Channel (\$19.99, `$2.16/pull`)** adds `0` limited pulls over \$9.99 Insider (`$1.08/pull`), and **Battlesong / Prep Collection (\$19.99, `$5.33/pull`)** is a stamina/Echo materials pack disguised in the shop.
+6. **Resonator Accessories (\$3.99 debut → `400` *Astrites* next patch) break even at `$1.60/pull`:** Wait one patch and pay `400` *Astrites* unless you already buy **Radiant Collection II (`$1.65/pull`)** or **Repeat Top-Ups (`$1.98+/pull`)**.
+7. **Avoid the two \$19.99 traps:** **Connoisseur Channel (\$19.99, `$2.16/pull`)** adds `0` limited pulls over \$9.99 Insider (`$1.08/pull`), and **Battlesong / Prep Collection (\$19.99, `$5.33/pull`)** is a stamina/Echo materials pack disguised in the shop.
 
 ---
 
@@ -179,12 +190,13 @@ If a player **never** buys Wavebands and instead converts 100% of *Afterglow Cor
   - [Wuthering Waves — US PlayStation Store (All 6 Lunite Tiers \$0.99–\$99.99)](https://store.playstation.com/en-us/product/EB1238-PPSA24686_00-0625573803756286)
   - [Lunite Subscription — \$4.99 (US PS Store)](https://store.playstation.com/en-us/product/EB1238-PPSA24686_00-0039297268247085)
   - [Awakening Bundle — \$9.99 (PS5 Starter Pack, `5×` Lustrous Tide)](https://store.playstation.com/en-us/product/EB1238-PPSA24686_00-0775529800893504)
-- **US App Store & Official Storefront Listing:**
+- **US App Store & Official Patch Notes (Accessories & Store Items):**
   - [Wuthering Waves — US App Store (`id6475033368`)](https://apps.apple.com/us/app/wuthering-waves/id6475033368)
-- **Recurring Packs, Weekly Pass, Spending Events & Outfit Pricing Audits:**
+  - [Gematsu — Official v3.4 Press Release (Outfit Accessories \$3.99 debut → `400` Astrites permanent)](https://www.gematsu.com/2026/05/wuthering-waves-version-3-4-update-the-dream-not-dreamed-launches-june-8)
+  - [Steam Official News — Version 4.0 Patch Notes (`Crown of Silver Thorns`, `Sleepy Cat`)](https://store.steampowered.com/news/app/3513350/view/690901838557349891)
+- **Recurring Packs, Weekly Pass & Spending Event Audits:**
   - [r/WutheringWaves — Astrite Count for Lunite & Adventure Bundles (`1q2cxp5`)](https://www.reddit.com/r/WutheringWaves/comments/1q2cxp5/astrite_count_for_lunite_and_adventure_bundles/)
   - [r/WutheringWaves — v3.1 Spending Event & Weekly Pass Value Math (`1qm4ig1`)](https://www.reddit.com/r/WutheringWaves/comments/1qm4ig1/the_math_of_the_31_spending_event_maximizing_its/)
   - [r/WutheringWaves — Recurring Bundles Worth Audit (`1kssdxm`)](https://www.reddit.com/r/WutheringWaves/comments/1kssdxm/these_bundles_are_any_of_them_worth_getting/)
-  - [Wuthering Waves Outfits & Launch Discount Pricing Catalog (`1,680 / 1,980–2,480 / 2,680–3,280` Lunites)](https://treabar.com/en/blog/10622)
 
 </details>
