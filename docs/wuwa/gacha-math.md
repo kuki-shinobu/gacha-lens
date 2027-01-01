@@ -54,7 +54,7 @@ $$
 - **Exact empirical model gives:** $E[N_5] = 54.1027 \implies \frac{1}{54.1027} = \mathbf{1.8483\%}$ (rounded conservatively to `1.8%`), and $E[N_4] = 8.1927 \implies \mathbf{12.2060\%}$ (rounded conservatively to `12.0%`).
 
 > [!NOTE]
-> **Why `1.8%` proves soft pity exists:** Without soft pity (flat `0.8%` for pulls `1–79`, `100%` at `80`), the exact mean would be `59.09` pulls (`1.692%`), which is strictly below the published `1.8%` overall rate. Soft pity is mathematically required to reach `≥ 1.8%`.
+> **Why `1.8%` proves soft pity exists:** Without soft pity (flat `0.8%` for pulls `1–79`, `100%` at `80`), the exact mean would be `59.26` pulls (`1.688%`), which is strictly below the published `1.8%` overall rate. Soft pity is mathematically required to reach `≥ 1.8%`.
 
 ---
 
@@ -161,7 +161,7 @@ Exact 1,000,000-trial post-1.0 2D Markov simulation (start pity `0`, `50/50`, un
 | **Whale** *(all `4★` & all std `5★` S6)* | **`1.46`** | `254` *(201–311)* | **`500.8 ± 47.2`** | `500` | `441 – 562` | **`425 – 580`** | `411 – 595` |
 | **Mid** *(only 3 featured `4★` S6)* | `1.24` | `300` *(250–349)* | `591.1 ± 41.1` | `591` | `538 – 643` | `523 – 658` | `510 – 671` |
 | **New** *(no S6 `4★` or std `5★`)* | `0.83` | `444` *(363–523)* | `879.0 ± 67.0` | `879` | `793 – 964` | `768 – 989` | `746 – 1,010` |
-| **Weapon Convene** *(all `4★` S6)* | `0.71` | `513` *(454–569)* | `1,016.0 ± 49.2` | `1,017` | `952 – 1,078` | `934 – 1,095` | `917 – 1,110` |
+| **Weapon Convene** *(all `4★` S6)* | `0.72` | `513` *(454–569)* | `1,016.0 ± 49.2` | `1,017` | `952 – 1,078` | `934 – 1,095` | `917 – 1,110` |
 
 ### 4.2 Testing the "`4+1` (`S4R1`) → Buy 2 Chains → `6+1` (`S6R1`)" Hypothesis
 
