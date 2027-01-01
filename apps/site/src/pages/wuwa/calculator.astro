@@ -107,26 +107,26 @@ const base = import.meta.env.BASE_URL.endsWith('/')
           </div>
         </div>
 
-        <div class="field-row">
-          <div class="field">
-            <label for="ww-tier">Account Tier</label>
-            <select id="ww-tier">
-              <option value="veteran" selected>Veteran (all 4★ S6)</option>
-              <option value="whale">Whale (+ std 5★ S6)</option>
-              <option value="mid">Mid (3 feat. 4★ S6)</option>
-              <option value="new">New (no S6)</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="ww-budget">Your Pull Budget</label>
-            <input id="ww-budget" type="number" min="1" max="1500" value="160" />
-          </div>
+        <div class="field">
+          <label for="ww-tier">Account Tier</label>
+          <select id="ww-tier">
+            <option value="veteran" selected>Veteran (all 4★ S6)</option>
+            <option value="whale">Whale (+ std 5★ S6)</option>
+            <option value="mid">Mid (3 feat. 4★ S6)</option>
+            <option value="new">New (no S6)</option>
+          </select>
         </div>
 
         <div class="field">
-          <label for="ww-astrite">Optional: Convert Astrite (星声) → Pulls</label>
-          <input id="ww-astrite" type="number" min="0" step="160" placeholder="e.g. 25600 (= 160 pulls)" />
-          <span class="field-hint">160 Astrite = 1 pull · typing here updates Pull Budget above.</span>
+          <div class="unit-toggle-row" style="margin-bottom:0.15rem;">
+            <label id="ww-budget-label" for="ww-budget" style="margin:0;">Pull Budget</label>
+            <div class="unit-toggle" id="ww-unit-toggle" role="group" aria-label="Budget input unit">
+              <button type="button" class="unit-toggle-btn active" data-unit="pulls" aria-pressed="true">Pulls</button>
+              <button type="button" class="unit-toggle-btn" data-unit="astrite" aria-pressed="false">Astrite (星声)</button>
+            </div>
+          </div>
+          <input id="ww-budget" type="number" min="0" step="1" value="160" />
+          <span id="ww-budget-hint" class="field-hint">= 25,600 Astrite (160/pull)</span>
         </div>
 
         <button id="ww-sim-rerun" class="primary-btn" type="button">Re-run Simulation (New Seed)</button>
@@ -296,23 +296,50 @@ const base = import.meta.env.BASE_URL.endsWith('/')
     let seed = 20260201;
 
     const presetBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('#ww-presets .preset-btn'));
+    let wwBudgetUnit: 'pulls' | 'astrite' = 'pulls';
+    const wwUnitBtns = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('#ww-unit-toggle .unit-toggle-btn'),
+    );
+
+    function setWwBudgetUnit(next: 'pulls' | 'astrite') {
+      if (next === wwBudgetUnit) return;
+      const el = $<HTMLInputElement>('ww-budget');
+      const cur = Math.max(0, Number(el.value) || 0);
+      wwBudgetUnit = next;
+      wwUnitBtns.forEach((btn) => {
+        const active = btn.dataset.unit === next;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+      if (next === 'astrite') {
+        $('ww-budget-label').textContent = 'Astrite Budget (星声)';
+        el.step = '160';
+        el.value = String(Math.round(cur * 160));
+      } else {
+        $('ww-budget-label').textContent = 'Pull Budget';
+        el.step = '1';
+        el.value = String(Math.floor(cur / 160));
+      }
+      runSim();
+    }
+
+    wwUnitBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setWwBudgetUnit(btn.dataset.unit === 'astrite' ? 'astrite' : 'pulls');
+      });
+    });
+
     presetBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         presetBtns.forEach((b) => b.classList.toggle('active', b === btn));
         $<HTMLSelectElement>('ww-char-copies').value = btn.dataset.c ?? '1';
         $<HTMLSelectElement>('ww-wpn-copies').value = btn.dataset.w ?? '1';
         $<HTMLSelectElement>('ww-max-wb').value = btn.dataset.wb ?? '0';
-        $<HTMLInputElement>('ww-budget').value = btn.dataset.b ?? '160';
+        const presetPulls = Number(btn.dataset.b ?? '160');
+        $<HTMLInputElement>('ww-budget').value =
+          wwBudgetUnit === 'astrite' ? String(presetPulls * 160) : String(presetPulls);
         runSim();
       });
-    });
-
-    $<HTMLInputElement>('ww-astrite').addEventListener('input', (e) => {
-      const val = Number((e.target as HTMLInputElement).value);
-      if (val > 0) {
-        $<HTMLInputElement>('ww-budget').value = String(Math.floor(val / 160));
-        runSim();
-      }
     });
 
     function runSim() {
@@ -324,7 +351,13 @@ const base = import.meta.env.BASE_URL.endsWith('/')
       const startCoral = Math.max(0, Number($<HTMLInputElement>('ww-start-coral').value) || 0);
       const maxWavebandsToBuy = Number($<HTMLSelectElement>('ww-max-wb').value) || 0;
       const accountTier = $<HTMLSelectElement>('ww-tier').value as WuwaAccountTier;
-      const budget = Math.max(1, Number($<HTMLInputElement>('ww-budget').value) || 160);
+      const rawBudget = Math.max(0, Number($<HTMLInputElement>('ww-budget').value) || 0);
+      const budget = wwBudgetUnit === 'astrite' ? Math.floor(rawBudget / 160) : Math.floor(rawBudget);
+      const remAstrite = Math.round(rawBudget % 160);
+      $('ww-budget-hint').textContent =
+        wwBudgetUnit === 'astrite'
+          ? `= ${budget.toLocaleString()} pulls${remAstrite > 0 ? ` (+${remAstrite} Astrite left)` : ''} · 160/pull`
+          : `= ${(budget * 160).toLocaleString()} Astrite (160/pull)`;
 
       const labelParts: string[] = [];
       if (targetChar > 0) labelParts.push(`S${targetChar - 1}`);
