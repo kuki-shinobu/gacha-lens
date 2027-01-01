@@ -123,30 +123,23 @@ const base = import.meta.env.BASE_URL.endsWith('/')
             <input id="ef-wp-at" type="number" min="0" step="1980" placeholder="e.g. 15840 (= 8 Issues)" />
             <span class="field-hint">1,980 AT = 1× 10-weapon Issue (forced 10-pull unit).</span>
           </div>
-          <div class="field">
-            <div class="field-label-row">
-              <label for="ef-wp-model">40-Weapon 6★ Pity Model</label>
-              <span class="tip-wrap" id="ef-wp-tip-wrap">
-                <button
-                  id="ef-wp-tip-btn"
-                  class="info-tip"
-                  type="button"
-                  aria-expanded="false"
-                  aria-controls="ef-wp-tip-pop"
-                  aria-label="Explain Model A vs Model B weapon pity"
-                >?</button>
-                <span id="ef-wp-tip-pop" class="tip-popover" role="tooltip">
-                  Arsenal Issue guarantees ≥1 6★ weapon within 4 Issues (40 weapons), but does not disclose the internal slot order on the 4th dry Issue:<br />
-                  <strong>Model A (default):</strong> Slots 1–9 roll normally (4%); slot 10 forces a 6★ only if all 39 prior weapons missed (<strong>5.55</strong> Issues avg, 43.0% hit Issue 8 spark).<br />
-                  <strong>Model B:</strong> 1 slot in the 4th dry Issue is unconditionally a 6★ + 9 normal slots (<strong>5.47</strong> Issues avg, 40.9% hit Issue 8 spark).<br />
-                  <a href={`${base}endfield/math/#41-40-weapon-pity-model-a-vs-model-b`} class="tip-link">Origin, tracker evidence &amp; full comparison → Math Spec §4.1</a>
-                </span>
+          <div class="field-label-row" style="margin-bottom:0.85rem;">
+            <span class="field-hint">Pity rule: <strong>Issue-level 40th-slot hard pity</strong> (4.22M-pull verified)</span>
+            <span class="tip-wrap" id="ef-wp-tip-wrap">
+              <button
+                id="ef-wp-tip-btn"
+                class="info-tip"
+                type="button"
+                aria-expanded="false"
+                aria-controls="ef-wp-tip-pop"
+                aria-label="Explain confirmed Issue-level 40th-slot weapon pity"
+              >?</button>
+              <span id="ef-wp-tip-pop" class="tip-popover" role="tooltip">
+                <strong>Confirmed rule (Issue-level Model A):</strong> The counter tracks 3 consecutive dry 10× Issues. On a 4th dry Issue, slots 1–9 roll at 4% and slot 10 forces a 6★ (25% featured) <strong>only if</strong> slots 1–9 missed (<strong>5.55</strong> Issues avg, <strong>43.0%</strong> hit Issue 8 spark).<br />
+                Because resets happen on Issue boundaries, pull-to-pull gaps after an early-slot 6★ can reach <strong>41–49</strong> weapons. Alternative Model B is rejected by &gt;25σ across 4.22M pulls.<br />
+                <a href={`${base}endfield/math/#41-40-weapon-pity-model-a-confirmed-issue-level-40th-slot-pity`} class="tip-link">4.22M-pull evidence &amp; Pity 41–49 proof → Math Spec §4.1</a>
               </span>
-            </div>
-            <select id="ef-wp-model">
-              <option value="slot40_pity" selected>Model A — 40th-slot hard pity (5.55 avg)</option>
-              <option value="forced_slot_in_4th">Model B — Forced slot in 4th Issue (5.47 avg)</option>
-            </select>
+            </span>
           </div>
         </div>
 
@@ -385,7 +378,6 @@ const base = import.meta.env.BASE_URL.endsWith('/')
       type EndfieldDossierMode,
       type EndfieldDupeProfile,
       type EndfieldPackMetrics,
-      type EndfieldWeaponPityModel,
     } from '@gacha-lens/endfield';
     import type { ValuedPack } from '@gacha-lens/core';
     import { mountBarChart, mountCdfChart } from '../../lib/charts';
@@ -615,12 +607,11 @@ const base = import.meta.env.BASE_URL.endsWith('/')
       } else if (bannerMode === 'weapon') {
         const targetCopies = Number($<HTMLSelectElement>('ef-wp-copies').value) || 1;
         const budget = Math.max(1, Number($<HTMLInputElement>('ef-wp-budget').value) || 8);
-        const model = $<HTMLSelectElement>('ef-wp-model').value as EndfieldWeaponPityModel;
 
         $('ef-sim-heading').textContent = `Arsenal Issue (武库申领) — ${targetCopies} Featured Weapon${targetCopies > 1 ? 's' : ''}`;
 
         if (targetCopies === 1) {
-          const exact = solveEndfieldFeaturedWeapon(model);
+          const exact = solveEndfieldFeaturedWeapon('slot40_pity');
           const probInBudget = budget >= exact.issueCdf.length ? 1 : (exact.issueCdf[budget] ?? 0);
           $('ef-sim-badge').textContent = 'Exact 8-Issue DP';
           $('ef-kpi-prob').textContent = `${(probInBudget * 100).toFixed(1)}%`;
@@ -776,7 +767,7 @@ const base = import.meta.env.BASE_URL.endsWith('/')
       }
     }
 
-    ['ef-op-pity', 'ef-op-banner-pulls', 'ef-op-copies', 'ef-op-budget', 'ef-op-dupe', 'ef-op-ur', 'ef-op-dossier', 'ef-wp-copies', 'ef-wp-budget', 'ef-wp-model', 'ef-cb-op-copies', 'ef-cb-wp-copies', 'ef-cb-pity', 'ef-cb-banner-pulls', 'ef-cb-char-budget', 'ef-cb-start-issues']
+    ['ef-op-pity', 'ef-op-banner-pulls', 'ef-op-copies', 'ef-op-budget', 'ef-op-dupe', 'ef-op-ur', 'ef-op-dossier', 'ef-wp-copies', 'ef-wp-budget', 'ef-cb-op-copies', 'ef-cb-wp-copies', 'ef-cb-pity', 'ef-cb-banner-pulls', 'ef-cb-char-budget', 'ef-cb-start-issues']
       .forEach((id) => $(id).addEventListener('change', runSim));
     ['ef-op-pity', 'ef-op-banner-pulls', 'ef-op-budget', 'ef-wp-budget', 'ef-cb-pity', 'ef-cb-banner-pulls', 'ef-cb-char-budget', 'ef-cb-start-issues']
       .forEach((id) => $(id).addEventListener('input', runSim));
