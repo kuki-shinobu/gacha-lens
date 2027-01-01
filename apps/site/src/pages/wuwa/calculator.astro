@@ -1,0 +1,732 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<BaseLayout
+  title="WuWa Calculator (鸣潮模拟器)"
+  description="Interactive Wuthering Waves (鸣潮) Featured Resonator & Weapon Convene simulator with Afterglow Coral Waveband math, plus America Global US USD pack value & budget optimizer."
+  active="wuwa-calc"
+>
+  <div class="doc-toolbar">
+    <span>Interactive Engine · Powered by <code>@gacha-lens/wuwa</code> (100% client-side)</span>
+    <span>
+      <a href={`${base}wuwa/math/`}>Math Spec</a> ·
+      <a href={`${base}wuwa/usd-value/`}>USD Guide</a>
+    </span>
+  </div>
+
+  <header class="calc-header">
+    <h1>Wuthering Waves (鸣潮) — Simulator &amp; USD Optimizer</h1>
+    <p>
+      Forecast <strong>Featured Resonator (角色活动唤取)</strong> &amp; <strong>Weapon (武器活动唤取)</strong>
+      pulls with post-1.0 soft pity and <strong>Afterglow Coral (余波珊瑚)</strong> Waveband optimization, or
+      plan your America Global US USD shop spend with live v1.x–v4.0 pack name translation.
+    </p>
+  </header>
+
+  <div class="calc-tabs" role="tablist" aria-label="WuWa calculator sections">
+    <button id="tab-sim" class="calc-tab" role="tab" aria-selected="true" aria-controls="panel-sim" type="button">
+      Pull &amp; Coral Simulator (唤取 / 余波珊瑚)
+    </button>
+    <button id="tab-shop" class="calc-tab" role="tab" aria-selected="false" aria-controls="panel-shop" type="button">
+      USD Shop &amp; Budget Optimizer (氪金性价比)
+    </button>
+  </div>
+
+  <!-- TAB 1: PULL & CORAL SIMULATOR -->
+  <section id="panel-sim" class="calc-panel" role="tabpanel" aria-labelledby="tab-sim">
+    <div class="calc-grid">
+      <div class="calc-card">
+        <h2>Target &amp; Account State</h2>
+        <div class="preset-row" id="ww-presets">
+          <button type="button" class="preset-btn" data-c="1" data-w="0" data-wb="0" data-b="120">S0 (0+0)</button>
+          <button type="button" class="preset-btn active" data-c="1" data-w="1" data-wb="0" data-b="160">S0R1 (0+1)</button>
+          <button type="button" class="preset-btn" data-c="3" data-w="1" data-wb="2" data-b="220">S2R1 (2+1)</button>
+          <button type="button" class="preset-btn" data-c="4" data-w="1" data-wb="2" data-b="290">S3R1 (3+1)</button>
+          <button type="button" class="preset-btn" data-c="7" data-w="1" data-wb="2" data-b="550">S6R1 (6+1)</button>
+          <button type="button" class="preset-btn" data-c="7" data-w="5" data-wb="2" data-b="750">S6R5 (6+5)</button>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="ww-char-copies">Resonator Target</label>
+            <select id="ww-char-copies">
+              <option value="0">None</option>
+              <option value="1" selected>S0 (1 copy)</option>
+              <option value="2">S1 (2 copies)</option>
+              <option value="3">S2 (3 copies)</option>
+              <option value="4">S3 (4 copies)</option>
+              <option value="7">S6 (7 copies, Max)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ww-wpn-copies">Sig Weapon Target</label>
+            <select id="ww-wpn-copies">
+              <option value="0">None</option>
+              <option value="1" selected>R1 (1 copy)</option>
+              <option value="2">R2 (2 copies)</option>
+              <option value="3">R3 (3 copies)</option>
+              <option value="4">R4 (4 copies)</option>
+              <option value="5">R5 (5 copies, Max)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="ww-char-pity">Resonator Pity (0–78)</label>
+            <input id="ww-char-pity" type="number" min="0" max="78" value="0" />
+          </div>
+          <div class="field">
+            <label for="ww-wpn-pity">Weapon Pity (0–78)</label>
+            <input id="ww-wpn-pity" type="number" min="0" max="78" value="0" />
+          </div>
+        </div>
+
+        <label class="check-field">
+          <input id="ww-char-guar" type="checkbox" />
+          <span>Next Featured Resonator 5★ is <strong>Guaranteed</strong> (lost last 50/50)</span>
+        </label>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="ww-start-coral">Starting Coral (余波珊瑚)</label>
+            <input id="ww-start-coral" type="number" min="0" max="2000" step="10" value="0" />
+          </div>
+          <div class="field">
+            <label for="ww-max-wb">Buy Wavebands (360 ea)</label>
+            <select id="ww-max-wb">
+              <option value="0" selected>0 (Pull all copies)</option>
+              <option value="1">Up to 1 Waveband</option>
+              <option value="2">Up to 2 Wavebands (Optimal)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="ww-tier">Account Tier</label>
+            <select id="ww-tier">
+              <option value="veteran" selected>Veteran (all 4★ S6)</option>
+              <option value="whale">Whale (+ std 5★ S6)</option>
+              <option value="mid">Mid (3 feat. 4★ S6)</option>
+              <option value="new">New (no S6)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ww-budget">Your Pull Budget</label>
+            <input id="ww-budget" type="number" min="1" max="1500" value="160" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="ww-astrite">Optional: Convert Astrite (星声) → Pulls</label>
+          <input id="ww-astrite" type="number" min="0" step="160" placeholder="e.g. 25600 (= 160 pulls)" />
+          <span class="field-hint">160 Astrite = 1 pull · typing here updates Pull Budget above.</span>
+        </div>
+
+        <button id="ww-sim-rerun" class="primary-btn" type="button">Re-run Simulation (New Seed)</button>
+      </div>
+
+      <div>
+        <div class="calc-card">
+          <h2>
+            <span id="ww-sim-heading">Convene Forecast</span>
+            <span id="ww-sim-badge" class="badge good">10,000 trials</span>
+          </h2>
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="kpi-label">Success in Budget</div>
+              <div id="ww-kpi-prob" class="kpi-value accent">—</div>
+              <div id="ww-kpi-prob-sub" class="kpi-sub">—</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Mean Pulls</div>
+              <div id="ww-kpi-mean" class="kpi-value">—</div>
+              <div id="ww-kpi-mean-sub" class="kpi-sub">—</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Median / 90% CI</div>
+              <div id="ww-kpi-ci" class="kpi-value">—</div>
+              <div id="ww-kpi-ci-sub" class="kpi-sub">—</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Afterglow Coral</div>
+              <div id="ww-kpi-coral" class="kpi-value amber">—</div>
+              <div id="ww-kpi-coral-sub" class="kpi-sub">—</div>
+            </div>
+          </div>
+          <div id="ww-sim-chart"></div>
+          <div id="ww-sim-notes" class="advisory-box"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: US USD SHOP OPTIMIZER -->
+  <section id="panel-shop" class="calc-panel" role="tabpanel" aria-labelledby="tab-shop" hidden>
+    <div class="calc-grid">
+      <div>
+        <div class="calc-card">
+          <h2>Shop Filters &amp; Status</h2>
+          <div class="field">
+            <label for="ww-era">Display Pack Names for Version Era</label>
+            <select id="ww-era"></select>
+            <span class="field-hint">Rotating shop bundles keep identical USD price &amp; pull contents across every arc.</span>
+          </div>
+
+          <label class="check-field">
+            <input id="ww-used-first" type="checkbox" />
+            <span><strong>Initial 2× Lunite top-ups already used</strong> (skip Tier 4)</span>
+          </label>
+          <label class="check-field">
+            <input id="ww-res-only" type="checkbox" />
+            <span><strong>Resonator-only</strong> (ignore Forging Tides / 铸潮波纹 = 0)</span>
+          </label>
+          <label class="check-field">
+            <input id="ww-excl-anniv" type="checkbox" />
+            <span>Exclude Anniversary &amp; Event-only packs</span>
+          </label>
+          <label class="check-field">
+            <input id="ww-excl-timegated" type="checkbox" />
+            <span>Exclude time-gated Monthly / Weekly / BP</span>
+          </label>
+          <label class="check-field">
+            <input id="ww-spending-event" type="checkbox" />
+            <span><strong>Spending-event mode</strong> (exclude Pioneer Podcast — 0 event points)</span>
+          </label>
+        </div>
+
+        <div class="calc-card">
+          <h2>Accessory Advisor (配饰: $3.99 vs 400 星声)</h2>
+          <div class="field">
+            <label for="ww-acc-tier">Your Next Marginal Pack</label>
+            <select id="ww-acc-tier">
+              <option value="1.08">Pioneer Podcast Insider ($1.08/pull)</option>
+              <option value="1.33">First-Time 2× / $9.99 Radiant ($1.21–$1.33/pull)</option>
+              <option value="1.52" selected>$19.99 Monthly Collection ($1.52/pull)</option>
+              <option value="1.65">$29.99 Radiant Collection ($1.65/pull)</option>
+              <option value="1.98">Repeat $99.99 Lunite Top-Up ($1.98/pull)</option>
+            </select>
+          </div>
+          <div id="ww-acc-result" class="advisory-box"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="calc-card">
+          <h2>
+            <span>Spending Buckets (Strict <code>$/pull</code> Priority)</span>
+            <span id="ww-2x-status" class="badge good">Initial 2× Available</span>
+          </h2>
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="kpi-label">With Initial 2× (Pre-Repeat)</div>
+              <div id="ww-kpi-with2x" class="kpi-value accent">—</div>
+              <div id="ww-kpi-with2x-sub" class="kpi-sub">—</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Without Initial 2× (Pre-Repeat)</div>
+              <div id="ww-kpi-no2x" class="kpi-value amber">—</div>
+              <div id="ww-kpi-no2x-sub" class="kpi-sub">—</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Unlimited Repeat Floor</div>
+              <div class="kpi-value">$1.98/pull</div>
+              <div class="kpi-sub">$99.99 = 50.50 pulls (+1,600 bonus)</div>
+            </div>
+          </div>
+          <div id="ww-buckets-table" class="calc-table-wrap"></div>
+          <div class="advisory-box" style="margin-top:0.75rem;">
+            <strong>How to use buckets:</strong> Buy top-down in strict <code>$/pull</code> order and stop at whichever cumulative tier fits your pull goal — never buy a worse-value pack just to land closer to a round dollar budget.
+          </div>
+        </div>
+
+        <div class="calc-card">
+          <h2>All US USD Packs (Live Ranked in <code>$/pull</code>)</h2>
+          <div id="ww-shop-table" class="calc-table-wrap"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import {
+      WUWA_PACK_NAME_ERAS,
+      evaluateWuwaAccessory,
+      simulateWuwaTarget,
+      solveWuwaFeaturedResonator,
+      solveWuwaFeaturedWeapon,
+      valueWuwaShop,
+      type WuwaAccountTier,
+      type WuwaPackMetrics,
+    } from '@gacha-lens/wuwa';
+    import type { ValuedPack } from '@gacha-lens/core';
+    import { mountCdfChart } from '../../lib/charts';
+    import { attachFloatingTips } from '../../lib/floatingTip';
+
+    const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
+    const wwBucketTips = attachFloatingTips($('ww-buckets-table'));
+
+    // Tabs
+    const tabs = [
+      { btn: $<HTMLButtonElement>('tab-sim'), panel: $('panel-sim'), key: 'sim' },
+      { btn: $<HTMLButtonElement>('tab-shop'), panel: $('panel-shop'), key: 'shop' },
+    ];
+    function activateTab(key: string) {
+      for (const t of tabs) {
+        const active = t.key === key;
+        t.btn.setAttribute('aria-selected', String(active));
+        t.panel.hidden = !active;
+      }
+    }
+    for (const t of tabs) {
+      t.btn.addEventListener('click', () => {
+        activateTab(t.key);
+        history.replaceState(null, '', `#${t.key}`);
+      });
+    }
+    if (location.hash === '#shop') activateTab('shop');
+
+    // --- TAB 1: SIMULATOR ---
+    let seed = 20260201;
+
+    const presetBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('#ww-presets .preset-btn'));
+    presetBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        presetBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        $<HTMLSelectElement>('ww-char-copies').value = btn.dataset.c ?? '1';
+        $<HTMLSelectElement>('ww-wpn-copies').value = btn.dataset.w ?? '1';
+        $<HTMLSelectElement>('ww-max-wb').value = btn.dataset.wb ?? '0';
+        $<HTMLInputElement>('ww-budget').value = btn.dataset.b ?? '160';
+        runSim();
+      });
+    });
+
+    $<HTMLInputElement>('ww-astrite').addEventListener('input', (e) => {
+      const val = Number((e.target as HTMLInputElement).value);
+      if (val > 0) {
+        $<HTMLInputElement>('ww-budget').value = String(Math.floor(val / 160));
+        runSim();
+      }
+    });
+
+    function runSim() {
+      const targetChar = Number($<HTMLSelectElement>('ww-char-copies').value) || 0;
+      const targetWeapon = Number($<HTMLSelectElement>('ww-wpn-copies').value) || 0;
+      const startCharPity5 = Math.min(78, Math.max(0, Number($<HTMLInputElement>('ww-char-pity').value) || 0));
+      const startCharGuaranteed = $<HTMLInputElement>('ww-char-guar').checked;
+      const startWeaponPity5 = Math.min(78, Math.max(0, Number($<HTMLInputElement>('ww-wpn-pity').value) || 0));
+      const startCoral = Math.max(0, Number($<HTMLInputElement>('ww-start-coral').value) || 0);
+      const maxWavebandsToBuy = Number($<HTMLSelectElement>('ww-max-wb').value) || 0;
+      const accountTier = $<HTMLSelectElement>('ww-tier').value as WuwaAccountTier;
+      const budget = Math.max(1, Number($<HTMLInputElement>('ww-budget').value) || 160);
+
+      const labelParts: string[] = [];
+      if (targetChar > 0) labelParts.push(`S${targetChar - 1}`);
+      if (targetWeapon > 0) labelParts.push(`R${targetWeapon}`);
+      const targetLabel = labelParts.join('') || 'None';
+      $('ww-sim-heading').textContent = `Target: ${targetLabel}${maxWavebandsToBuy > 0 && targetChar > 1 ? ` (up to ${maxWavebandsToBuy} Waveband${maxWavebandsToBuy > 1 ? 's' : ''})` : ''}`;
+
+      if (targetChar === 0 && targetWeapon === 0) {
+        $('ww-kpi-prob').textContent = '100%';
+        $('ww-kpi-mean').textContent = '0 pulls';
+        $('ww-kpi-ci').textContent = '0 pulls';
+        $('ww-kpi-coral').textContent = '0';
+        $('ww-sim-chart').innerHTML = '';
+        $('ww-sim-notes').textContent = 'Select at least 1 Resonator or Weapon copy to simulate.';
+        return;
+      }
+
+      const sim = simulateWuwaTarget({
+        targetResonatorCopies: targetChar,
+        targetWeaponCopies: targetWeapon,
+        maxWavebandsToBuy,
+        startCoral,
+        startCharPity5,
+        startCharGuaranteed,
+        startWeaponPity5,
+        accountTier,
+        trials: 10_000,
+        seed,
+      });
+
+      const probInBudget = sim.probWithinPulls(budget);
+      $('ww-sim-badge').textContent = `Monte Carlo (${sim.trials.toLocaleString()} trials)`;
+      $('ww-kpi-prob').textContent = `${(probInBudget * 100).toFixed(1)}%`;
+      $('ww-kpi-prob-sub').textContent = `within ${budget} pulls (${(budget * 160).toLocaleString()} Astrite)`;
+      $('ww-kpi-mean').textContent = `${sim.totalPulls.mean.toFixed(1)} pulls`;
+      $('ww-kpi-mean-sub').textContent = `Char ${sim.charPulls.mean.toFixed(1)} + Wpn ${sim.weaponPulls.mean.toFixed(1)}`;
+      $('ww-kpi-ci').textContent = `${Math.round(sim.totalPulls.p50)} pulls`;
+      $('ww-kpi-ci-sub').textContent = `90% CI: ${Math.round(sim.totalPulls.p05)} – ${Math.round(sim.totalPulls.p95)} pulls`;
+      $('ww-kpi-coral').textContent = `${sim.coralEarned.mean.toFixed(0)} coral`;
+      $('ww-kpi-coral-sub').textContent =
+        maxWavebandsToBuy > 0 && targetChar > 1
+          ? `Avg ${sim.wavebandsBought.mean.toFixed(2)} Wavebands · ${sim.finalCoral.mean.toFixed(0)} left`
+          : `P(≥360): ${(sim.probReach360Coral * 100).toFixed(1)}% · P(≥720): ${(sim.probReach720Coral * 100).toFixed(1)}%`;
+
+      const xMax = Math.max(budget, Math.ceil(sim.totalPulls.p975 / 10) * 10);
+      const step = Math.max(1, Math.round(xMax / 100));
+      const pts: { x: number; cdf: number }[] = [];
+      for (let x = 0; x <= xMax; x += step) {
+        pts.push({ x, cdf: sim.probWithinPulls(x) });
+      }
+      if (pts[pts.length - 1]?.x !== xMax) pts.push({ x: xMax, cdf: sim.probWithinPulls(xMax) });
+
+      mountCdfChart($('ww-sim-chart'), pts, {
+        title: `Cumulative Completion Probability for ${targetLabel} (Post-1.0 Soft Pity + Afterglow Coral)`,
+        xLabel: 'Total Convene Pulls (Radiant + Forging)',
+        yLabel: 'Cumulative Probability',
+        markerValue: budget,
+        markerLabel: `${budget} pulls: ${(probInBudget * 100).toFixed(1)}%`,
+        xMin: 0,
+        xMax,
+        hoverStep: 1,
+        evalCdfAt: (x) => sim.probWithinPulls(Math.round(x)),
+        formatHover: (x, cdf) => ({
+          line1: `${Math.round(x)} pulls (${(Math.round(x) * 160).toLocaleString()} Astrite)`,
+          line2: `Chance to reach ${targetLabel}: ${(cdf * 100).toFixed(1)}%`,
+        }),
+      });
+
+      const rawMean =
+        (targetChar > 0 ? solveWuwaFeaturedResonator(targetChar, startCharPity5, startCharGuaranteed).mean : 0) +
+        (targetWeapon > 0 ? solveWuwaFeaturedWeapon(targetWeapon, startWeaponPity5).mean : 0);
+      const savedPulls = Math.max(0, rawMean - sim.totalPulls.mean);
+      const savedUsd = savedPulls * (99.99 / (8080 / 160));
+      const avgLeftoverPulls = Math.max(0, budget - sim.totalPulls.mean);
+
+      const notes: string[] = [
+        `<strong>Exact raw mean (no Wavebands):</strong> ${rawMean.toFixed(1)} pulls.`,
+        `<strong>Leftover after ${targetLabel}:</strong> avg <strong>${sim.finalCoral.mean.toFixed(0)} Afterglow Coral</strong> left` +
+          (budget > sim.totalPulls.mean ? ` (+~<strong>${avgLeftoverPulls.toFixed(1)}</strong> pulls below budget).` : '.'),
+        `<strong>Coral milestones (incl. ${startCoral} start coral):</strong> P(≥ 360) = <strong>${(sim.probReach360Coral * 100).toFixed(1)}%</strong>, P(≥ 720) = <strong>${(sim.probReach720Coral * 100).toFixed(1)}%</strong>.`,
+      ];
+      if (savedPulls >= 5) {
+        notes.push(
+          `<strong>Waveband savings:</strong> Saves ~<strong>${savedPulls.toFixed(1)} pulls</strong> (≈ <strong>$${savedUsd.toFixed(0)}</strong> at Repeat $99.99 pricing).`,
+        );
+      }
+      $('ww-sim-notes').innerHTML = notes.join(' ');
+    }
+
+    ['ww-char-copies', 'ww-wpn-copies', 'ww-char-pity', 'ww-wpn-pity', 'ww-char-guar', 'ww-start-coral', 'ww-max-wb', 'ww-tier', 'ww-budget']
+      .forEach((id) => $(id).addEventListener('change', runSim));
+    ['ww-char-pity', 'ww-wpn-pity', 'ww-start-coral', 'ww-budget']
+      .forEach((id) => $(id).addEventListener('input', runSim));
+    $('ww-sim-rerun').addEventListener('click', () => {
+      seed = (seed + 7919) >>> 0;
+      runSim();
+    });
+
+    // --- TAB 2: CUMULATIVE $/PULL SPENDING BUCKETS ---
+    const eraSelect = $<HTMLSelectElement>('ww-era');
+    WUWA_PACK_NAME_ERAS.forEach((era, idx) => {
+      const opt = document.createElement('option');
+      opt.value = String(idx);
+      opt.textContent = `${era.versions} — ${era.region} (${era.radiant999En.split("'")[0]}'s)`;
+      if (idx === WUWA_PACK_NAME_ERAS.length - 1) opt.selected = true;
+      eraSelect.appendChild(opt);
+    });
+
+    const CADENCE_LABELS: Record<string, string> = {
+      one_time: 'One-time',
+      per_month: 'Per-month',
+      per_version: 'Per-version',
+      per_phase: 'Per-phase (2×/ver)',
+      event: 'Event 1×',
+      anniversary: 'Anniv. / 1st-Time',
+      unlimited: 'Unlimited',
+    };
+
+    function localizeRotatingName(id: string, fallbackEn: string, fallbackZh: string, eraIdx: number) {
+      const era = WUWA_PACK_NAME_ERAS[eraIdx];
+      if (!era) return { en: fallbackEn, zh: fallbackZh };
+      switch (id) {
+        case 'radiant_999':
+          return { en: era.radiant999En, zh: era.radiant999Zh };
+        case 'forging_999':
+          return { en: era.forging999En, zh: era.forging999Zh };
+        case 'monthly_1999':
+          return era.monthly1999En !== '—' ? { en: era.monthly1999En, zh: era.monthly1999Zh } : { en: fallbackEn, zh: fallbackZh };
+        case 'radiant_2999':
+          return { en: era.radiant2999En, zh: era.radiant2999Zh };
+        case 'mats_trap_1999':
+          return era.mats1999En !== '—' ? { en: era.mats1999En, zh: era.mats1999Zh } : { en: fallbackEn, zh: fallbackZh };
+        default:
+          return { en: fallbackEn, zh: fallbackZh };
+      }
+    }
+
+    function renderShop() {
+      const eraIdx = Number(eraSelect.value);
+      const resonatorOnly = $<HTMLInputElement>('ww-res-only').checked;
+      const usedFirst = $<HTMLInputElement>('ww-used-first').checked;
+      const exclAnniv = $<HTMLInputElement>('ww-excl-anniv').checked;
+      const exclTimegated = $<HTMLInputElement>('ww-excl-timegated').checked;
+      const spendingEvent = $<HTMLInputElement>('ww-spending-event').checked;
+
+      const valued = valueWuwaShop({ resonatorOnly });
+      const repeatFloor = 99.99 / (8080 / 160); // $1.98/pull
+
+      const isPackEligible = (p: ValuedPack<WuwaPackMetrics>, ignoreFirst2xCheck: boolean): boolean => {
+        if (p.effectivePulls <= 0) return false;
+        if (p.id === 'pioneer_podcast_connoisseur' || p.id === 'mats_trap_1999') return false;
+        if (p.meta.pack.category === 'topup_repeat') return false;
+        // Drop packs worse than Repeat $99.99 (e.g., weapon-locked bundles in Resonator-only mode)
+        if (p.usdPerPull > repeatFloor + 1e-6) return false;
+        if (!ignoreFirst2xCheck && usedFirst && p.meta.pack.category === 'topup_first') return false;
+        if (exclAnniv && (p.meta.pack.category === 'anniversary' || p.cadence === 'event')) return false;
+        if (
+          exclTimegated &&
+          (p.id === 'lunite_subscription' ||
+            p.id === 'weekly_subscription' ||
+            p.id === 'pioneer_podcast_insider')
+        ) {
+          return false;
+        }
+        if (spendingEvent && !p.meta.pack.countsForSpendingEvents) return false;
+        return true;
+      };
+
+      // Build natural $/pull spending buckets
+      const eligibleWith2x = valued.filter((p) => isPackEligible(p, true));
+      const eligibleNo2x = eligibleWith2x.filter((p) => p.meta.pack.category !== 'topup_first');
+
+      const sumPacks = (arr: ValuedPack<WuwaPackMetrics>[]) => {
+        const usd = arr.reduce((s, p) => s + p.priceUsd, 0);
+        const pulls = arr.reduce((s, p) => s + p.effectivePulls, 0);
+        return { usd, pulls, rate: pulls > 0 ? usd / pulls : Infinity };
+      };
+
+      const with2xSum = sumPacks(eligibleWith2x);
+      const no2xSum = sumPacks(eligibleNo2x);
+
+      $('ww-2x-status').textContent = usedFirst ? 'Initial 2× Already Used' : 'Initial 2× Available';
+      $('ww-2x-status').className = `badge ${usedFirst ? 'warn' : 'good'}`;
+
+      $('ww-kpi-with2x').textContent = `$${with2xSum.usd.toFixed(0)} → ${with2xSum.pulls.toFixed(0)} pulls`;
+      $('ww-kpi-with2x-sub').textContent =
+        with2xSum.pulls > 0 ? `Blended $${with2xSum.rate.toFixed(2)}/pull across ${eligibleWith2x.length} packs` : 'No packs selected';
+      $('ww-kpi-no2x').textContent = `$${no2xSum.usd.toFixed(0)} → ${no2xSum.pulls.toFixed(0)} pulls`;
+      $('ww-kpi-no2x-sub').textContent =
+        no2xSum.pulls > 0 ? `Blended $${no2xSum.rate.toFixed(2)}/pull across ${eligibleNo2x.length} packs` : 'No packs selected';
+
+      const bucketSpecs: Array<{
+        title: string;
+        packs: ValuedPack<WuwaPackMetrics>[];
+        skipped?: boolean;
+      }> = [
+        {
+          title: 'Monthly Pass',
+          packs: eligibleWith2x.filter((p) => p.id === 'lunite_subscription'),
+        },
+        {
+          title: 'Weekly Pass',
+          packs: eligibleWith2x.filter((p) => p.id === 'weekly_subscription'),
+        },
+        {
+          title: 'Anniv. + Insider BP',
+          packs: eligibleWith2x.filter(
+            (p) =>
+              p.id === 'anniversary_micro_199' ||
+              p.id === 'anniversary_collection_1999' ||
+              p.id === 'pioneer_podcast_insider',
+          ),
+        },
+        {
+          title: 'Initial 2× Top-Ups (6)',
+          packs: eligibleWith2x.filter((p) => p.meta.pack.category === 'topup_first'),
+          skipped: usedFirst,
+        },
+        {
+          title: 'Per-Phase Bundles',
+          packs: eligibleWith2x.filter((p) => p.id === 'radiant_999' || p.id === 'forging_999'),
+        },
+        {
+          title: 'Monthly + Special Mega',
+          packs: eligibleWith2x.filter((p) => p.id === 'monthly_1999' || p.id === 'special_mega_3999'),
+        },
+        {
+          title: 'Large Radiant Bundle',
+          packs: eligibleWith2x.filter((p) => p.id === 'radiant_2999'),
+        },
+      ];
+
+      let cumUsd = 0;
+      let cumPulls = 0;
+      const bucketRows: string[] = [];
+      const tipHtmlList: string[] = [];
+
+      const makeTipBtn = (idx: number, label: string) =>
+        `<button type="button" class="info-tip bucket-tip-btn" data-tip-idx="${idx}" aria-expanded="false" aria-label="Details for ${label}">?</button>`;
+
+      const SHORT_BUCKET_NAMES: Record<string, string> = {
+        lunite_subscription: 'Monthly Pass',
+        weekly_subscription: 'Weekly Pass',
+        anniversary_micro_199: 'Anniv. Micro',
+        anniversary_collection_1999: 'Anniv. Collection',
+        pioneer_podcast_insider: 'Insider BP',
+        special_mega_3999: 'Special Mega',
+      };
+      const shortBucketLabel = (p: ValuedPack<WuwaPackMetrics>) =>
+        SHORT_BUCKET_NAMES[p.id] ??
+        localizeRotatingName(p.id, p.nameEn, p.nameZh, eraIdx).en.replace(/\s*\([^)]*\)/g, '');
+
+      for (const b of bucketSpecs) {
+        if (b.packs.length === 0) continue;
+        const s = sumPacks(b.packs);
+        const isFirstGroup = b.packs.every((p) => p.meta.pack.category === 'topup_first');
+        const rowTitle =
+          b.packs.length === 1 && !isFirstGroup ? shortBucketLabel(b.packs[0]!) : b.title;
+
+        const tipIdx = tipHtmlList.length;
+        if (b.packs.length === 1) {
+          const p = b.packs[0]!;
+          const loc = localizeRotatingName(p.id, p.nameEn, p.nameZh, eraIdx);
+          const cad = CADENCE_LABELS[p.cadence] ?? p.cadence;
+          tipHtmlList.push(
+            `<div class="tip-title">${loc.en} (${loc.zh})</div>` +
+              `<div>Cadence: ${cad}</div>`,
+          );
+        } else {
+          const minR = Math.min(...b.packs.map((p) => p.usdPerPull));
+          const maxR = Math.max(...b.packs.map((p) => p.usdPerPull));
+          const rangeText =
+            Math.abs(maxR - minR) < 0.015
+              ? `$${s.rate.toFixed(2)}/pull`
+              : `$${minR.toFixed(2)}–$${maxR.toFixed(2)}/pull`;
+          const items = b.packs
+            .map((p) => {
+              const loc = localizeRotatingName(p.id, p.nameEn, p.nameZh, eraIdx);
+              return `<li><strong>${loc.en}</strong> (${loc.zh}) — $${p.priceUsd.toFixed(2)} · $${p.usdPerPull.toFixed(2)}/pull</li>`;
+            })
+            .join('');
+          const skipNote = b.skipped
+            ? `<div style="margin-top:0.25rem;color:var(--amber)">Already used — skipped in cumulative totals.</div>`
+            : '';
+          tipHtmlList.push(
+            `<div class="tip-title">${rowTitle} · ${rangeText}</div>` +
+              `<ul class="tip-list">${items}</ul>${skipNote}`,
+          );
+        }
+
+        const cellHtml = `<span class="bucket-cell"><strong>${rowTitle}</strong>${makeTipBtn(tipIdx, rowTitle)}</span>`;
+
+        if (b.skipped) {
+          bucketRows.push(`<tr class="bucket-skipped">
+            <td>${cellHtml}</td>
+            <td class="num">$${s.usd.toFixed(2)}</td>
+            <td class="num">${s.pulls.toFixed(1)}</td>
+            <td class="num">$${s.rate.toFixed(2)}</td>
+            <td class="num">—</td>
+            <td class="num">—</td>
+          </tr>`);
+        } else {
+          cumUsd += s.usd;
+          cumPulls += s.pulls;
+          const cumRate = cumPulls > 0 ? cumUsd / cumPulls : Infinity;
+          bucketRows.push(`<tr class="in-plan">
+            <td>${cellHtml}</td>
+            <td class="num">+$${s.usd.toFixed(2)}</td>
+            <td class="num">+${s.pulls.toFixed(1)}</td>
+            <td class="num"><strong>$${s.rate.toFixed(2)}</strong></td>
+            <td class="num"><strong>$${cumUsd.toFixed(2)}</strong><div class="bucket-sub">${cumPulls.toFixed(1)} pulls</div></td>
+            <td class="num"><strong>$${cumRate.toFixed(2)}</strong></td>
+          </tr>`);
+        }
+      }
+
+      // Unlimited Repeat $99.99 step
+      const rep99Usd = 99.99;
+      const rep99Pulls = 8080 / 160;
+      const after1RepUsd = cumUsd + rep99Usd;
+      const after1RepPulls = cumPulls + rep99Pulls;
+      const repTipIdx = tipHtmlList.length;
+      tipHtmlList.push(
+        `<div class="tip-title">$99.99 Repeat Lunite Top-Up (8,080 月相)</div>` +
+          `<div>Buy only after clearing the tiers above. Repeatable unlimited times (+$99.99 → +50.5 pulls at $1.98/pull each).</div>`,
+      );
+      bucketRows.push(`<tr>
+        <td><span class="bucket-cell"><strong>Repeat $99.99 (∞)</strong>${makeTipBtn(repTipIdx, 'Repeat $99.99 Top-Up')}</span></td>
+        <td class="num">+$99.99</td>
+        <td class="num">+50.5</td>
+        <td class="num">$1.98</td>
+        <td class="num">$${after1RepUsd.toFixed(2)}<div class="bucket-sub">${after1RepPulls.toFixed(1)} pulls</div></td>
+        <td class="num">$${(after1RepUsd / after1RepPulls).toFixed(2)}</td>
+      </tr>`);
+
+      $('ww-buckets-table').innerHTML = `<table class="calc-table bucket-table">
+        <thead><tr>
+          <th>Buy Order</th>
+          <th class="num">Cost</th>
+          <th class="num">Pulls</th>
+          <th class="num">$/pull</th>
+          <th class="num">Cumul.</th>
+          <th class="num">Avg</th>
+        </tr></thead>
+        <tbody>${bucketRows.join('')}</tbody>
+      </table>`;
+      wwBucketTips.setContents(tipHtmlList);
+
+      const activeIds = new Set(
+        (usedFirst ? eligibleNo2x : eligibleWith2x).map((p) => p.id),
+      );
+
+      const tableRows = valued
+        .map((p, idx) => {
+          const isZero = p.effectivePulls <= 0;
+          const isTrap = isZero || p.id === 'pioneer_podcast_connoisseur' || p.id === 'mats_trap_1999';
+          const isSkippedFirst = usedFirst && p.meta.pack.category === 'topup_first';
+          const loc = localizeRotatingName(p.id, p.nameEn, p.nameZh, eraIdx);
+          const rowClass = isTrap
+            ? 'trap-row'
+            : isSkippedFirst
+              ? 'bucket-skipped'
+              : activeIds.has(p.id)
+                ? 'in-plan'
+                : '';
+          const delta = p.meta.vsRepeat9999DeltaPct;
+          const deltaStr = isZero ? '0 lim.' : `${delta >= 0 ? '+' : ''}${delta.toFixed(1)}%`;
+          return `<tr class="${rowClass}">
+            <td class="num">${isZero ? '—' : idx + 1}</td>
+            <td><strong>${loc.en}</strong> <span style="color:var(--muted)">(${loc.zh})</span></td>
+            <td class="num">$${p.priceUsd.toFixed(2)}</td>
+            <td>${CADENCE_LABELS[p.cadence] ?? p.cadence}</td>
+            <td class="num">${p.effectivePulls.toFixed(2)}</td>
+            <td class="num"><strong>${isZero ? '—' : `$${p.usdPerPull.toFixed(2)}`}</strong></td>
+            <td class="num">${deltaStr}</td>
+          </tr>`;
+        })
+        .join('');
+
+      $('ww-shop-table').innerHTML = `<table class="calc-table">
+        <thead><tr>
+          <th class="num">#</th><th>Pack (EN / 中文)</th><th class="num">USD</th><th>Cadence</th>
+          <th class="num">Pulls</th><th class="num">$/pull</th><th class="num">vs. $99.99</th>
+        </tr></thead>
+        <tbody>${tableRows}</tbody>
+      </table>`;
+
+      // Accessory Advisor
+      const marginal = Number($<HTMLSelectElement>('ww-acc-tier').value);
+      const acc = evaluateWuwaAccessory(marginal);
+      const accBox = $('ww-acc-result');
+      accBox.className = `advisory-box ${acc.recommendation === 'debut_usd' ? '' : 'amber'}`;
+      accBox.innerHTML =
+        `<strong>Recommendation: ${acc.recommendation === 'debut_usd' ? 'Buy for $3.99 USD on Debut' : 'Wait 1 Patch → Pay 400 Astrites (星声)'}</strong><br />` +
+        `Debut cash saves <strong>${acc.pullsSaved.toFixed(2)} pulls</strong> at <strong>$${acc.impliedUsdPerPull.toFixed(2)}/pull</strong> ` +
+        `(vs. your marginal pack at $${marginal.toFixed(2)}/pull).`;
+    }
+
+    ['ww-era', 'ww-res-only', 'ww-used-first', 'ww-excl-anniv', 'ww-excl-timegated', 'ww-spending-event', 'ww-acc-tier']
+      .forEach((id) => $(id).addEventListener('change', renderShop));
+
+    runSim();
+    renderShop();
+  </script>
+</BaseLayout>

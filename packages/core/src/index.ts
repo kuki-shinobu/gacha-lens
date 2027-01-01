@@ -1,6 +1,5 @@
 /**
- * Game-agnostic probability, Markov-chain, and economy engine entry point.
- * Full exact solvers and seeded Monte Carlo utilities land in PR #3.
+ * Game-agnostic probability, Markov-chain, seeded Monte Carlo, and shop economy engine.
  */
 export interface GameMetadata {
   readonly id: string;
@@ -11,3 +10,7 @@ export interface GameMetadata {
 }
 
 export const CORE_SCHEMA_VERSION = 1 as const;
+
+export * from './pity.js';
+export * from './rng.js';
+export * from './shop.js';

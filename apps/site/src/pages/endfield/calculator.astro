@@ -1,0 +1,1131 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<BaseLayout
+  title="Endfield Calculator (终末地模拟器)"
+  description="Interactive Arknights: Endfield (明日方舟：终末地) Chartered Headhunting & Arsenal Issue pull simulator plus Americas/Europe US USD pack value & budget optimizer."
+  active="endfield-calc"
+>
+  <div class="doc-toolbar">
+    <span>Interactive Engine · Powered by <code>@gacha-lens/endfield</code> (100% client-side)</span>
+    <span>
+      <a href={`${base}endfield/math/`}>Math Spec</a> ·
+      <a href={`${base}endfield/usd-value/`}>USD Guide</a>
+    </span>
+  </div>
+
+  <header class="calc-header">
+    <h1>Arknights: Endfield (明日方舟：终末地) — Simulator &amp; USD Optimizer</h1>
+    <p>
+      Run exact DP &amp; seeded Monte Carlo pull forecasts for <strong>Chartered Headhunting (特许寻访)</strong>
+      and <strong>Arsenal Issue (武库申领)</strong>, or rank all 25 Americas/Europe US USD packs live by your
+      Weapon ÷ Character preference ratio (<code>w</code>).
+    </p>
+  </header>
+
+  <div class="calc-tabs" role="tablist" aria-label="Endfield calculator sections">
+    <button id="tab-sim" class="calc-tab" role="tab" aria-selected="true" aria-controls="panel-sim" type="button">
+      Pull Simulator (寻访 / 武库模拟)
+    </button>
+    <button id="tab-shop" class="calc-tab" role="tab" aria-selected="false" aria-controls="panel-shop" type="button">
+      USD Shop &amp; Budget Optimizer (氪金性价比)
+    </button>
+  </div>
+
+  <!-- TAB 1: PULL SIMULATOR -->
+  <section id="panel-sim" class="calc-panel" role="tabpanel" aria-labelledby="tab-sim">
+    <div class="calc-grid">
+      <div class="calc-card">
+        <h2>Banner &amp; State</h2>
+        <div class="preset-row" id="ef-banner-switch">
+          <button type="button" class="preset-btn active" data-banner="operator">Chartered Op (特许寻访)</button>
+          <button type="button" class="preset-btn" data-banner="weapon">Arsenal Weapon (武库申领)</button>
+          <button type="button" class="preset-btn" data-banner="combined">Op + Sig Weapon (角色+专武)</button>
+        </div>
+
+        <div id="ef-op-inputs">
+          <div class="field-row">
+            <div class="field">
+              <label for="ef-op-pity">6★ Pity (0–79)</label>
+              <input id="ef-op-pity" type="number" min="0" max="79" value="0" />
+            </div>
+            <div class="field">
+              <label for="ef-op-banner-pulls">Banner Pulls (0–119)</label>
+              <input id="ef-op-banner-pulls" type="number" min="0" max="119" value="0" />
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="ef-op-copies">Target Copies</label>
+              <select id="ef-op-copies">
+                <option value="1" selected>1 copy (P0)</option>
+                <option value="2">2 copies (P1)</option>
+                <option value="3">3 copies (P2)</option>
+                <option value="4">4 copies (P3)</option>
+                <option value="5">5 copies (P4)</option>
+                <option value="6">6 copies (P5 Max)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ef-op-budget">Your Pull Budget</label>
+              <input id="ef-op-budget" type="number" min="1" max="1200" value="120" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="ef-op-oroberyl">Optional: Convert Oroberyl (嵌晶玉) → Pulls</label>
+            <input id="ef-op-oroberyl" type="number" min="0" step="500" placeholder="e.g. 60000 (= 120 pulls)" />
+            <span class="field-hint">500 Oroberyl = 1 pull · typing here updates Pull Budget above.</span>
+          </div>
+          <div class="field">
+            <label for="ef-op-dupe">Dupe Profile (保障配额 / Bond Quota)</label>
+            <select id="ef-op-dupe">
+              <option value="year1_non_dupe_up" selected>Year-1 Saver (non-dupe UP, ~6.1%)</option>
+              <option value="veteran_non_dupe_up">Veteran (all off-rates owned, ~7.2%)</option>
+              <option value="floor_5star_only">Floor (5★ dupes only, ~5.4%)</option>
+              <option value="whale_all_dupe">Whale (UP also dupe, ~9.1%)</option>
+            </select>
+          </div>
+          <label class="check-field">
+            <input id="ef-op-ur" type="checkbox" checked />
+            <span>Include 30-pull <strong>Urgent Recruitment (加急招募)</strong></span>
+          </label>
+          <label class="check-field">
+            <input id="ef-op-dossier" type="checkbox" checked />
+            <span>Credit 60-pull <strong>Dossier (寻访情报书)</strong> (consecutive banners)</span>
+          </label>
+        </div>
+
+        <div id="ef-wp-inputs" hidden>
+          <div class="field-row">
+            <div class="field">
+              <label for="ef-wp-copies">Target Copies</label>
+              <select id="ef-wp-copies">
+                <option value="1" selected>1 copy (P0)</option>
+                <option value="2">2 copies (P1)</option>
+                <option value="3">3 copies (P2)</option>
+                <option value="4">4 copies (P3)</option>
+                <option value="5">5 copies (P4)</option>
+                <option value="6">6 copies (P5 Max)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ef-wp-budget">Budget (10× Issues)</label>
+              <input id="ef-wp-budget" type="number" min="1" max="80" value="8" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="ef-wp-at">Optional: Arsenal Tickets (武库配额) → Issues</label>
+            <input id="ef-wp-at" type="number" min="0" step="1980" placeholder="e.g. 15840 (= 8 Issues)" />
+            <span class="field-hint">1,980 AT = 1× 10-weapon Issue (forced 10-pull unit).</span>
+          </div>
+          <div class="field">
+            <div class="field-label-row">
+              <label for="ef-wp-model">40-Weapon 6★ Pity Model</label>
+              <span class="tip-wrap" id="ef-wp-tip-wrap">
+                <button
+                  id="ef-wp-tip-btn"
+                  class="info-tip"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="ef-wp-tip-pop"
+                  aria-label="Explain Model A vs Model B weapon pity"
+                >?</button>
+                <span id="ef-wp-tip-pop" class="tip-popover" role="tooltip">
+                  Arsenal Issue guarantees ≥1 6★ weapon within 4 Issues (40 weapons), but does not disclose the internal slot order on the 4th dry Issue:<br />
+                  <strong>Model A (default):</strong> Slots 1–9 roll normally (4%); slot 10 forces a 6★ only if all 39 prior weapons missed (<strong>5.55</strong> Issues avg, 43.0% hit Issue 8 spark).<br />
+                  <strong>Model B:</strong> 1 slot in the 4th dry Issue is unconditionally a 6★ + 9 normal slots (<strong>5.47</strong> Issues avg, 40.9% hit Issue 8 spark).<br />
+                  <a href={`${base}endfield/math/#41-40-weapon-pity-model-a-vs-model-b`} class="tip-link">Origin, tracker evidence &amp; full comparison → Math Spec §4.1</a>
+                </span>
+              </span>
+            </div>
+            <select id="ef-wp-model">
+              <option value="slot40_pity" selected>Model A — 40th-slot hard pity (5.55 avg)</option>
+              <option value="forced_slot_in_4th">Model B — Forced slot in 4th Issue (5.47 avg)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="ef-combo-inputs" hidden>
+          <div class="field-row">
+            <div class="field">
+              <label for="ef-cb-op-copies">Operator Target</label>
+              <select id="ef-cb-op-copies">
+                <option value="1" selected>P0 (1 copy)</option>
+                <option value="2">P1 (2 copies)</option>
+                <option value="3">P2 (3 copies)</option>
+                <option value="6">P5 (6 copies, Max)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ef-cb-wp-copies">Sig Weapon Target</label>
+              <select id="ef-cb-wp-copies">
+                <option value="1" selected>P0 (1 copy)</option>
+                <option value="2">P1 (2 copies)</option>
+                <option value="6">P5 (6 copies, Max)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="ef-cb-pity">Op 6★ Pity (0–79)</label>
+              <input id="ef-cb-pity" type="number" min="0" max="79" value="0" />
+            </div>
+            <div class="field">
+              <label for="ef-cb-banner-pulls">Banner Pulls (0–119)</label>
+              <input id="ef-cb-banner-pulls" type="number" min="0" max="119" value="0" />
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="ef-cb-char-budget">Char Pull Budget</label>
+              <input id="ef-cb-char-budget" type="number" min="1" max="1200" value="120" />
+            </div>
+            <div class="field">
+              <label for="ef-cb-start-issues">Saved Weapon Issues</label>
+              <input id="ef-cb-start-issues" type="number" min="0" max="80" step="0.5" value="2" />
+            </div>
+          </div>
+          <div class="field-label-row" style="margin-bottom:0.85rem;">
+            <span class="field-hint">Strategy: <strong>Strict Stop</strong> (unused char pulls are saved, not burned for AT)</span>
+            <span class="tip-wrap" id="ef-cb-tip-wrap">
+              <button
+                id="ef-cb-tip-btn"
+                class="info-tip"
+                type="button"
+                aria-expanded="false"
+                aria-controls="ef-cb-tip-pop"
+                aria-label="Explain Op + Sig Weapon strict-stop strategy"
+              >?</button>
+              <span id="ef-cb-tip-pop" class="tip-popover" role="tooltip">
+                <strong>Strict-stop rule:</strong> Stops pulling the Operator banner immediately upon hitting your target copy.
+                Only Arsenal Tickets earned from those operator pulls are added to your Saved Weapon Issues — leftover char pulls are <strong>saved</strong>, not spent purely to farm extra AT.
+                If <code>Saved AT + Char-Pull AT &lt; Weapon AT needed</code>, that trial counts as a fail.
+              </span>
+            </span>
+          </div>
+        </div>
+
+        <button id="ef-sim-rerun" class="primary-btn" type="button">Re-run Simulation (New Seed)</button>
+      </div>
+
+      <div>
+        <div class="calc-card">
+          <h2>
+            <span id="ef-sim-heading">Chartered Headhunting Forecast</span>
+            <span id="ef-sim-badge" class="badge good">Exact DP</span>
+          </h2>
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="kpi-label" id="ef-kpi-prob-label">Success in Budget</div>
+              <div id="ef-kpi-prob" class="kpi-value accent">—</div>
+              <div id="ef-kpi-prob-sub" class="kpi-sub">—</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label" id="ef-kpi-mean-label">Mean Cost</div>
+              <div id="ef-kpi-mean" class="kpi-value">—</div>
+              <div id="ef-kpi-mean-sub" class="kpi-sub">—</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label" id="ef-kpi-ci-label">Median / 90% CI</div>
+              <div id="ef-kpi-ci" class="kpi-value">—</div>
+              <div id="ef-kpi-ci-sub" class="kpi-sub">P5 – P95 range</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label" id="ef-kpi-side-label">Side Outputs</div>
+              <div id="ef-kpi-side" class="kpi-value amber">—</div>
+              <div id="ef-kpi-side-sub" class="kpi-sub">—</div>
+            </div>
+          </div>
+          <div id="ef-sim-chart"></div>
+          <div id="ef-sim-notes" class="advisory-box"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: US USD SHOP OPTIMIZER -->
+  <section id="panel-shop" class="calc-panel" role="tabpanel" aria-labelledby="tab-shop" hidden>
+    <div class="calc-grid">
+      <div>
+        <div class="calc-card">
+          <h2>Valuation &amp; Status</h2>
+          <div class="field">
+            <label for="ef-w-slider">
+              <span>Weapon ÷ Char Ratio (<code>w</code>)</span>
+              <strong id="ef-w-display">1.00×</strong>
+            </label>
+            <input id="ef-w-slider" type="range" min="0" max="2.5" step="0.05" value="1.0" />
+            <span id="ef-w-hint" class="field-hint">1.0 = sig weapon valued equally to 1 wanted UP operator.</span>
+          </div>
+          <div class="preset-row" id="ef-w-presets">
+            <button type="button" class="preset-btn" data-w="0">0 (Char-Only)</button>
+            <button type="button" class="preset-btn" data-w="0.5">0.5 (Char-First)</button>
+            <button type="button" class="preset-btn active" data-w="1">1.0 (1:1 Default)</button>
+            <button type="button" class="preset-btn" data-w="1.5">1.5</button>
+            <button type="button" class="preset-btn" data-w="inf">∞ (AT-Only)</button>
+          </div>
+
+          <div class="field">
+            <div class="field-label-row">
+              <label for="ef-dossier-mode">60-Pull Dossier Habit (寻访情报书)</label>
+              <span class="tip-wrap" id="ef-dossier-tip-wrap">
+                <button
+                  id="ef-dossier-tip-btn"
+                  class="info-tip"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="ef-dossier-tip-pop"
+                  aria-label="Explain 60-Pull Dossier impact"
+                >?</button>
+                <span id="ef-dossier-tip-pop" class="tip-popover" role="tooltip">
+                  Pulling 60+ times on a Chartered banner grants <strong>10 free pulls</strong> usable only on the <em>next</em> banner.
+                  Pulling consecutively lowers your avg UP operator cost from <strong>79.29 → 71.71 pulls</strong> (1 weapon Issue = <code>12.93×w</code> char pulls).
+                  Skipping banners lets the Dossier expire (1 weapon Issue = <code>14.29×w</code> char pulls).
+                </span>
+              </span>
+            </div>
+            <select id="ef-dossier-mode">
+              <option value="consecutive" selected>Pull consecutive banners (use 10× Dossier → 71.7 avg/UP)</option>
+              <option value="saver_120">Skip banners / 120-saver (Dossier expires → 79.3 avg/UP)</option>
+            </select>
+            <span class="field-hint">
+              Determines whether the free next-banner 10-pull lowers your UP operator cost (<a href={`${base}endfield/usd-value/#5-methodology-assumptions--verified-sources`}>formula details</a>).
+            </span>
+          </div>
+
+          <label class="check-field">
+            <input id="ef-used-first" type="checkbox" />
+            <span><strong>Initial 3×/2× Origeometry top-ups already used</strong> (skip Initial Top-Ups tier)</span>
+          </label>
+          <label class="check-field">
+            <input id="ef-excl-timegated" type="checkbox" />
+            <span>Exclude time-gated Monthly Pass &amp; Protocol BP</span>
+          </label>
+          <label class="check-field">
+            <input id="ef-excl-onetime" type="checkbox" />
+            <span>Exclude one-time account/event bundles</span>
+          </label>
+        </div>
+
+        <div class="calc-card">
+          <h2>Outfit / Accessory Advisor (时装 / 饰品)</h2>
+          <div class="field">
+            <label for="ef-cosmetic-item">Cosmetic Item (v2.0 Official)</label>
+            <select id="ef-cosmetic-item">
+              <option value="98,23.99" selected>Launch Discount Outfit (98 Orig vs $23.99)</option>
+              <option value="128,29.99">Full-Price Outfit (128 Orig vs $29.99)</option>
+              <option value="18,3.99">Operator Accessory (18 Orig vs $3.99)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ef-cosmetic-tier">Your Next Marginal Pack</label>
+            <select id="ef-cosmetic-tier">
+              <option value="0.70">First-Time 2× Top-Up (~$0.70–$0.84/pull)</option>
+              <option value="0.88" selected>$14.99 / $44.99 HH Bundles ($0.88/pull)</option>
+              <option value="1.00">Protocol Flow Bundle ($1.00/pull)</option>
+              <option value="1.13">Repeat $69.99 Top-Up ($1.13/pull)</option>
+            </select>
+          </div>
+          <div id="ef-cosmetic-result" class="advisory-box"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="calc-card">
+          <h2>
+            <span>Spending Buckets (Strict <code id="ef-buckets-unit">$/pull</code> Priority)</span>
+            <span id="ef-2x-status" class="badge good">Initial 3×/2× Available</span>
+          </h2>
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="kpi-label">With Initial 3×/2× (Pre-Repeat)</div>
+              <div id="ef-kpi-with2x" class="kpi-value accent">—</div>
+              <div id="ef-kpi-with2x-sub" class="kpi-sub">—</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Without Initial 3×/2× (Pre-Repeat)</div>
+              <div id="ef-kpi-no2x" class="kpi-value amber">—</div>
+              <div id="ef-kpi-no2x-sub" class="kpi-sub">—</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Direct 1:25 AT Cap</div>
+              <div id="ef-cart-wcap" class="kpi-value">—</div>
+              <div class="kpi-sub">Never convert Orig→AT below this w</div>
+            </div>
+          </div>
+          <div id="ef-buckets-table" class="calc-table-wrap"></div>
+          <div class="advisory-box" style="margin-top:0.75rem;">
+            <strong>How to use buckets:</strong> Buy top-down in strict value order and stop at whichever cumulative tier fits your goal. Buckets automatically re-order and drop packs worse than Repeat $69.99 as you move the <code>w</code> slider.
+          </div>
+        </div>
+
+        <div class="calc-card">
+          <h2>All 25 US USD Packs (Live Ranked)</h2>
+          <div id="ef-shop-table" class="calc-table-wrap"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import {
+      computeDirectAtConversionCap,
+      evaluateEndfieldCosmetic,
+      simulateEndfieldCombined,
+      simulateEndfieldOperator,
+      simulateEndfieldWeapon,
+      solveEndfieldFeaturedOperator,
+      solveEndfieldFeaturedWeapon,
+      valueEndfieldShop,
+      type EndfieldDossierMode,
+      type EndfieldDupeProfile,
+      type EndfieldPackMetrics,
+      type EndfieldWeaponPityModel,
+    } from '@gacha-lens/endfield';
+    import type { ValuedPack } from '@gacha-lens/core';
+    import { mountBarChart, mountCdfChart } from '../../lib/charts';
+    import { attachFloatingTips } from '../../lib/floatingTip';
+
+    const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
+    const efBucketTips = attachFloatingTips($('ef-buckets-table'));
+
+    // Click-to-toggle popover tooltips (never triggers adjacent <select>)
+    const tipPairs = [
+      { wrap: $('ef-wp-tip-wrap'), btn: $<HTMLButtonElement>('ef-wp-tip-btn') },
+      { wrap: $('ef-cb-tip-wrap'), btn: $<HTMLButtonElement>('ef-cb-tip-btn') },
+      { wrap: $('ef-dossier-tip-wrap'), btn: $<HTMLButtonElement>('ef-dossier-tip-btn') },
+    ];
+    for (const { wrap, btn } of tipPairs) {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const next = !wrap.classList.contains('open');
+        for (const other of tipPairs) {
+          other.wrap.classList.remove('open');
+          other.btn.setAttribute('aria-expanded', 'false');
+        }
+        wrap.classList.toggle('open', next);
+        btn.setAttribute('aria-expanded', String(next));
+      });
+    }
+    document.addEventListener('click', (e) => {
+      for (const { wrap, btn } of tipPairs) {
+        if (!wrap.contains(e.target as Node)) {
+          wrap.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        for (const { wrap, btn } of tipPairs) {
+          wrap.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      }
+    });
+
+    // Tab switching + hash sync
+    const tabs = [
+      { btn: $<HTMLButtonElement>('tab-sim'), panel: $('panel-sim'), key: 'sim' },
+      { btn: $<HTMLButtonElement>('tab-shop'), panel: $('panel-shop'), key: 'shop' },
+    ];
+    function activateTab(key: string) {
+      for (const t of tabs) {
+        const active = t.key === key;
+        t.btn.setAttribute('aria-selected', String(active));
+        t.panel.hidden = !active;
+      }
+    }
+    for (const t of tabs) {
+      t.btn.addEventListener('click', () => {
+        activateTab(t.key);
+        history.replaceState(null, '', `#${t.key}`);
+      });
+    }
+    if (location.hash === '#shop') activateTab('shop');
+
+    // --- TAB 1: SIMULATOR ---
+    let bannerMode: 'operator' | 'weapon' | 'combined' = 'operator';
+    let seed = 20260101;
+
+    const bannerButtons = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('#ef-banner-switch .preset-btn'),
+    );
+    bannerButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.banner;
+        bannerMode = mode === 'weapon' ? 'weapon' : mode === 'combined' ? 'combined' : 'operator';
+        bannerButtons.forEach((b) => b.classList.toggle('active', b === btn));
+        $('ef-op-inputs').hidden = bannerMode !== 'operator';
+        $('ef-wp-inputs').hidden = bannerMode !== 'weapon';
+        $('ef-combo-inputs').hidden = bannerMode !== 'combined';
+        runSim();
+      });
+    });
+
+    $<HTMLInputElement>('ef-op-oroberyl').addEventListener('input', (e) => {
+      const val = Number((e.target as HTMLInputElement).value);
+      if (val > 0) {
+        $<HTMLInputElement>('ef-op-budget').value = String(Math.floor(val / 500));
+        runSim();
+      }
+    });
+
+    $<HTMLInputElement>('ef-wp-at').addEventListener('input', (e) => {
+      const val = Number((e.target as HTMLInputElement).value);
+      if (val > 0) {
+        $<HTMLInputElement>('ef-wp-budget').value = String(Math.max(1, Math.floor(val / 1980)));
+        runSim();
+      }
+    });
+
+    function runSim() {
+      // Reset default KPI labels
+      $('ef-kpi-prob-label').textContent = 'Success in Budget';
+      $('ef-kpi-mean-label').textContent = 'Mean Cost';
+      $('ef-kpi-ci-label').textContent = 'Median / 90% CI';
+      $('ef-kpi-side-label').textContent = 'Side Outputs';
+
+      if (bannerMode === 'operator') {
+        const startPity6 = Math.min(79, Math.max(0, Number($<HTMLInputElement>('ef-op-pity').value) || 0));
+        const startBannerPulls = Math.min(119, Math.max(0, Number($<HTMLInputElement>('ef-op-banner-pulls').value) || 0));
+        const targetCopies = Number($<HTMLSelectElement>('ef-op-copies').value) || 1;
+        const budget = Math.max(1, Number($<HTMLInputElement>('ef-op-budget').value) || 120);
+        const includeUr = $<HTMLInputElement>('ef-op-ur').checked;
+        const includeDossier = $<HTMLInputElement>('ef-op-dossier').checked;
+        const dupeProfile = $<HTMLSelectElement>('ef-op-dupe').value as EndfieldDupeProfile;
+
+        $('ef-sim-heading').textContent = `Chartered Headhunting — ${targetCopies} Featured Copy${targetCopies > 1 ? 's' : ''}`;
+
+        if (targetCopies === 1) {
+          const exact = solveEndfieldFeaturedOperator({
+            startPity6,
+            startBannerPulls,
+            includeUrgentRecruitment: includeUr,
+            includeDossier,
+          });
+          const sim = simulateEndfieldOperator({
+            targetCopies: 1,
+            startPity6,
+            startBannerPulls,
+            includeUrgentRecruitment: includeUr,
+            dupeProfile,
+            trials: 10_000,
+            seed,
+          });
+
+          const probInBudget = budget >= exact.cdf.length ? 1 : (exact.cdf[budget] ?? 0);
+          $('ef-sim-badge').textContent = 'Exact 2D DP';
+          $('ef-kpi-prob').textContent = `${(probInBudget * 100).toFixed(1)}%`;
+          $('ef-kpi-prob-sub').textContent = `within ${budget} pulls (max ${exact.pmf.length - 1})`;
+          $('ef-kpi-mean').textContent = `${exact.meanGrossPulls.toFixed(2)} pulls`;
+          $('ef-kpi-mean-sub').textContent = includeDossier
+            ? `Net after Dossier: ${exact.meanNetPullsAfterDossier.toFixed(2)}`
+            : `Avg 6★ obtained: ${exact.expectedTotalSixStars.toFixed(2)}`;
+          $('ef-kpi-ci').textContent = `${exact.median} pulls`;
+          $('ef-kpi-ci-sub').textContent = `90% CI: ${exact.p05} – ${exact.p95} pulls`;
+          $('ef-kpi-side').textContent = `${exact.expectedWeaponIssues.toFixed(2)} Issues`;
+          $('ef-kpi-side-sub').textContent = `${Math.round(exact.expectedArsenalTickets).toLocaleString()} AT · +${sim.bondQuotaPulls.mean.toFixed(1)} BQ pulls`;
+
+          const pts = exact.cdf.map((cdf, x) => ({ x, cdf }));
+          mountCdfChart($('ef-sim-chart'), pts, {
+            title: 'Exact Cumulative Probability vs. Paid Pulls (Chartered Headhunting)',
+            xLabel: 'Additional Paid Pulls',
+            yLabel: 'Cumulative Probability',
+            markerValue: budget,
+            markerLabel: `${budget} pulls: ${(probInBudget * 100).toFixed(1)}%`,
+            xMin: 0,
+            xMax: exact.cdf.length - 1,
+            hoverStep: 1,
+            evalCdfAt: (x) => {
+              const k = Math.round(x);
+              return k >= exact.cdf.length ? 1 : (exact.cdf[Math.max(0, k)] ?? 0);
+            },
+            formatHover: (x, cdf) => {
+              const k = Math.round(x);
+              return {
+                line1: `${k} pulls (${(k * 500).toLocaleString()} Oroberyl)`,
+                line2: `Chance to hit UP: ${(cdf * 100).toFixed(2)}%`,
+              };
+            },
+          });
+
+          const leftover = Math.max(0, budget - exact.meanGrossPulls);
+          $('ef-sim-notes').innerHTML =
+            `<strong>Milestones:</strong> Hit ≤ 80 pulls: <strong>${(exact.probHitBy80 * 100).toFixed(1)}%</strong> · ` +
+            `Reach 120 Spark: <strong>${(exact.probHitSpark120 * 100).toFixed(1)}%</strong> · ` +
+            `Trigger 60-pull Dossier: <strong>${(exact.probTriggerDossier * 100).toFixed(1)}%</strong>.` +
+            (budget > exact.meanGrossPulls
+              ? `<br /><strong>Leftover on avg:</strong> ~<strong>${leftover.toFixed(1)}</strong> char pulls left · <strong>${Math.round(exact.expectedArsenalTickets).toLocaleString()} AT (${exact.expectedWeaponIssues.toFixed(2)} Issues)</strong> · <strong>+${sim.bondQuotaPulls.mean.toFixed(1)}</strong> Bond Quota pulls.`
+              : '');
+        } else {
+          const sim = simulateEndfieldOperator({
+            targetCopies,
+            startPity6,
+            startBannerPulls,
+            includeUrgentRecruitment: includeUr,
+            dupeProfile,
+            trials: 12_000,
+            seed,
+          });
+          const probInBudget = sim.probWithinPulls(budget);
+          $('ef-sim-badge').textContent = `Monte Carlo (${sim.trials.toLocaleString()} trials)`;
+          $('ef-kpi-prob').textContent = `${(probInBudget * 100).toFixed(1)}%`;
+          $('ef-kpi-prob-sub').textContent = `within ${budget} pulls (incl. 240-pull tokens)`;
+          $('ef-kpi-mean').textContent = `${sim.paidPulls.mean.toFixed(1)} pulls`;
+          $('ef-kpi-mean-sub').textContent = `Avg 6★ total: ${sim.totalSixStars.mean.toFixed(2)}`;
+          $('ef-kpi-ci').textContent = `${Math.round(sim.paidPulls.p50)} pulls`;
+          $('ef-kpi-ci-sub').textContent = `90% CI: ${Math.round(sim.paidPulls.p05)} – ${Math.round(sim.paidPulls.p95)}`;
+          $('ef-kpi-side').textContent = `${sim.weaponIssuesEarned.mean.toFixed(1)} Issues`;
+          $('ef-kpi-side-sub').textContent = `${Math.round(sim.arsenalTickets.mean).toLocaleString()} AT · +${sim.bondQuotaPulls.mean.toFixed(1)} BQ pulls`;
+
+          const xMax = Math.max(budget, Math.ceil(sim.paidPulls.p975 / 10) * 10);
+          const step = Math.max(1, Math.round(xMax / 100));
+          const pts: { x: number; cdf: number }[] = [];
+          for (let x = 0; x <= xMax; x += step) {
+            pts.push({ x, cdf: sim.probWithinPulls(x) });
+          }
+          if (pts[pts.length - 1]?.x !== xMax) pts.push({ x: xMax, cdf: sim.probWithinPulls(xMax) });
+
+          mountCdfChart($('ef-sim-chart'), pts, {
+            title: `Simulated Cumulative Probability for ${targetCopies} Featured Copies (incl. 120 Spark & 240 Tokens)`,
+            xLabel: 'Additional Paid Pulls',
+            yLabel: 'Cumulative Probability',
+            markerValue: budget,
+            markerLabel: `${budget} pulls: ${(probInBudget * 100).toFixed(1)}%`,
+            xMin: 0,
+            xMax,
+            hoverStep: 1,
+            evalCdfAt: (x) => sim.probWithinPulls(Math.round(x)),
+            formatHover: (x, cdf) => ({
+              line1: `${Math.round(x)} pulls (${(Math.round(x) * 500).toLocaleString()} Oroberyl)`,
+              line2: `Chance for ${targetCopies} copies: ${(cdf * 100).toFixed(1)}%`,
+            }),
+          });
+
+          $('ef-sim-notes').innerHTML =
+            `<strong>Note:</strong> Includes one-time 120-pull spark, bonus Potential Token every 240 pulls, ` +
+            `and Bond Quota (保障配额) cashback (${sim.bondQuota.mean.toFixed(0)} BQ avg = <strong>+${sim.bondQuotaPulls.mean.toFixed(1)}</strong> permits).`;
+        }
+      } else if (bannerMode === 'weapon') {
+        const targetCopies = Number($<HTMLSelectElement>('ef-wp-copies').value) || 1;
+        const budget = Math.max(1, Number($<HTMLInputElement>('ef-wp-budget').value) || 8);
+        const model = $<HTMLSelectElement>('ef-wp-model').value as EndfieldWeaponPityModel;
+
+        $('ef-sim-heading').textContent = `Arsenal Issue (武库申领) — ${targetCopies} Featured Weapon${targetCopies > 1 ? 's' : ''}`;
+
+        if (targetCopies === 1) {
+          const exact = solveEndfieldFeaturedWeapon(model);
+          const probInBudget = budget >= exact.issueCdf.length ? 1 : (exact.issueCdf[budget] ?? 0);
+          $('ef-sim-badge').textContent = 'Exact 8-Issue DP';
+          $('ef-kpi-prob').textContent = `${(probInBudget * 100).toFixed(1)}%`;
+          $('ef-kpi-prob-sub').textContent = `within ${budget} Issues (${(budget * 1980).toLocaleString()} AT)`;
+          $('ef-kpi-mean').textContent = `${exact.meanIssues.toFixed(2)} Issues`;
+          $('ef-kpi-mean-sub').textContent = `${Math.round(exact.meanArsenalTickets).toLocaleString()} AT avg`;
+          $('ef-kpi-ci').textContent = `Issue ${exact.median}`;
+          $('ef-kpi-ci-sub').textContent = `90% CI: Issue ${exact.p05} – ${exact.p95}`;
+          $('ef-kpi-side').textContent = `${(exact.probHitSpark8 * 100).toFixed(1)}%`;
+          $('ef-kpi-side-sub').textContent = `hit Issue 8 spark · 0 Bond Quota`;
+
+          const bars = [];
+          for (let i = 1; i <= 8; i++) {
+            bars.push({
+              label: `Iss ${i}`,
+              value: exact.issuePmf[i] ?? 0,
+              cumulative: exact.issueCdf[i] ?? 0,
+              highlight: i <= budget,
+              tooltipTitle: `Issue ${i} (${(i * 1980).toLocaleString()} AT)`,
+            });
+          }
+          mountBarChart(
+            $('ef-sim-chart'),
+            bars,
+            `Exact Hit Probability per 10× Issue (Highlighted ≤ Budget of ${budget} Issues)`,
+            'Arsenal Issue Number (1,980 AT each)',
+          );
+          const leftoverIssues = Math.max(0, budget - exact.meanIssues);
+          $('ef-sim-notes').innerHTML =
+            `<strong>Weapon rules:</strong> Flat 4% 6★ (25% featured = 1%/weapon), 4-Issue 6★ pity, 8-Issue featured spark (15,840 AT). ` +
+            `Long-run 6★ rate: <strong>${(exact.overallSixStarRate * 100).toFixed(3)}%</strong>. Weapon pulls generate <strong>0 Bond Quota</strong>.` +
+            (budget > exact.meanIssues
+              ? `<br /><strong>Leftover on avg:</strong> ~<strong>${leftoverIssues.toFixed(2)} Issues (${Math.round(leftoverIssues * 1980).toLocaleString()} AT)</strong> saved.`
+              : '');
+        } else {
+          const sim = simulateEndfieldWeapon({
+            targetCopies,
+            trials: 12_000,
+            seed,
+          });
+          const probInBudget = sim.probWithinIssues(budget);
+          $('ef-sim-badge').textContent = `Monte Carlo (${sim.trials.toLocaleString()} trials)`;
+          $('ef-kpi-prob').textContent = `${(probInBudget * 100).toFixed(1)}%`;
+          $('ef-kpi-prob-sub').textContent = `within ${budget} Issues (${(budget * 1980).toLocaleString()} AT)`;
+          $('ef-kpi-mean').textContent = `${sim.issues.mean.toFixed(1)} Issues`;
+          $('ef-kpi-mean-sub').textContent = `${Math.round(sim.arsenalTickets.mean).toLocaleString()} AT avg`;
+          $('ef-kpi-ci').textContent = `${Math.round(sim.issues.p50)} Issues`;
+          $('ef-kpi-ci-sub').textContent = `90% CI: ${Math.round(sim.issues.p05)} – ${Math.round(sim.issues.p95)}`;
+          $('ef-kpi-side').textContent = `${sim.totalSixStarWeapons.mean.toFixed(1)} 6★w`;
+          $('ef-kpi-side-sub').textContent = `total 6★ weapons obtained (incl. milestones)`;
+
+          const xMax = Math.max(budget, Math.ceil(sim.issues.p975));
+          const pts: { x: number; cdf: number }[] = [];
+          for (let x = 0; x <= xMax; x++) {
+            pts.push({ x, cdf: sim.probWithinIssues(x) });
+          }
+          mountCdfChart($('ef-sim-chart'), pts, {
+            title: `Cumulative Probability for ${targetCopies} Featured Weapons (incl. Issue 8 Spark & 18/34/50 Milestones)`,
+            xLabel: '10× Arsenal Issues',
+            yLabel: 'Cumulative Probability',
+            markerValue: budget,
+            markerLabel: `${budget} Issues: ${(probInBudget * 100).toFixed(1)}%`,
+            xMin: 0,
+            xMax,
+            hoverStep: 1,
+            evalCdfAt: (x) => sim.probWithinIssues(Math.round(x)),
+            formatHover: (x, cdf) => ({
+              line1: `${Math.round(x)} Issues (${(Math.round(x) * 1980).toLocaleString()} AT)`,
+              line2: `Chance for ${targetCopies} weapons: ${(cdf * 100).toFixed(1)}%`,
+            }),
+          });
+          $('ef-sim-notes').innerHTML =
+            `<strong>Milestones modeled:</strong> 8-Issue featured spark plus automatic featured weapon copies at Issues 18, 34, 50, …`;
+        }
+      } else {
+        // Coupled Operator + Signature Weapon (strict-stop strategy)
+        const targetOp = Number($<HTMLSelectElement>('ef-cb-op-copies').value) || 1;
+        const targetWpn = Number($<HTMLSelectElement>('ef-cb-wp-copies').value) || 1;
+        const startPity6 = Math.min(79, Math.max(0, Number($<HTMLInputElement>('ef-cb-pity').value) || 0));
+        const startBannerPulls = Math.min(119, Math.max(0, Number($<HTMLInputElement>('ef-cb-banner-pulls').value) || 0));
+        const charBudget = Math.max(1, Number($<HTMLInputElement>('ef-cb-char-budget').value) || 120);
+        const savedIssues = Math.max(0, Number($<HTMLInputElement>('ef-cb-start-issues').value) || 0);
+        const savedAt = savedIssues * 1980;
+
+        const sim = simulateEndfieldCombined({
+          targetOperatorCopies: targetOp,
+          targetWeaponCopies: targetWpn,
+          startOperatorPity6: startPity6,
+          startBannerPulls,
+          includeUrgentRecruitment: true,
+          trials: 12_000,
+          seed,
+        });
+
+        const outcome = sim.summarizeBudgetOutcome(charBudget, savedAt);
+        const fundedIssues = sim.atFromOperatorPulls.mean / 1980;
+        const selfFundedProb = sim.probExtraIssuesWithin(0);
+
+        $('ef-sim-heading').textContent = `Coupled Target: P${targetOp - 1} Op + P${targetWpn - 1} Sig Weapon`;
+        $('ef-sim-badge').textContent = `Strict-Stop MC (${sim.trials.toLocaleString()} trials)`;
+        $('ef-kpi-prob-label').textContent = 'Get BOTH in Budget';
+        $('ef-kpi-prob').textContent = `${(outcome.jointSuccessProb * 100).toFixed(1)}%`;
+        $('ef-kpi-prob-sub').textContent = `Op OK ${(outcome.charSuccessProb * 100).toFixed(1)}% · strict stop`;
+
+        $('ef-kpi-mean-label').textContent = 'Char Pulls Needed';
+        $('ef-kpi-mean').textContent = `${sim.paidCharPulls.mean.toFixed(1)} pulls`;
+        $('ef-kpi-mean-sub').textContent = `90% CI: ${Math.round(sim.paidCharPulls.p05)} – ${Math.round(sim.paidCharPulls.p95)} pulls`;
+
+        $('ef-kpi-ci-label').textContent = 'Weapon Issues (Funded)';
+        $('ef-kpi-ci').textContent = `${sim.weaponIssuesNeeded.mean.toFixed(2)} Issues`;
+        $('ef-kpi-ci-sub').textContent = `${fundedIssues.toFixed(2)} funded FREE by char pulls`;
+
+        $('ef-kpi-side-label').textContent = 'Extra AT Needed';
+        $('ef-kpi-side').textContent = `${sim.netExtraIssuesNeeded.mean.toFixed(2)} Issues`;
+        $('ef-kpi-side-sub').textContent = `Med ${sim.netExtraIssuesNeeded.p50.toFixed(1)} · P90 ${sim.netExtraIssuesNeeded.p90.toFixed(1)} Issues`;
+
+        const xMax = Math.max(savedIssues + 1, Math.ceil(sim.netExtraIssuesNeeded.p975));
+        const pts: { x: number; cdf: number }[] = [];
+        const steps = 60;
+        for (let i = 0; i <= steps; i++) {
+          const x = (xMax * i) / steps;
+          pts.push({ x, cdf: sim.probExtraIssuesWithin(x) });
+        }
+        mountCdfChart($('ef-sim-chart'), pts, {
+          title: 'Cumulative Probability vs. Saved Weapon Issues Needed (After Crediting Char-Pull AT)',
+          xLabel: 'Extra Saved 10× Weapon Issues Needed (1,980 AT each)',
+          yLabel: 'Probability Weapon Is Covered',
+          markerValue: savedIssues,
+          markerLabel: `${savedIssues} saved Issues: ${(sim.probExtraIssuesWithin(savedIssues) * 100).toFixed(1)}%`,
+          xMin: 0,
+          xMax,
+          hoverStep: 0.1,
+          evalCdfAt: (x) => sim.probExtraIssuesWithin(x),
+          formatHover: (x, cdf) => ({
+            line1: `${x.toFixed(1)} saved Issues (${Math.round(x * 1980).toLocaleString()} AT)`,
+            line2: `Weapon covered: ${(cdf * 100).toFixed(1)}%`,
+          }),
+        });
+
+        const leftoverLine =
+          outcome.jointSuccessProb > 0
+            ? `<strong>Leftover on successful runs:</strong> avg <strong>+${outcome.meanLeftoverCharPulls.toFixed(1)} char pulls</strong> + <strong>+${outcome.meanLeftoverIssues.toFixed(2)} Issues (${Math.round(outcome.meanLeftoverAt).toLocaleString()} AT)</strong> + <strong>+${sim.bondQuotaPulls.mean.toFixed(1)}</strong> Bond Quota pulls saved.`
+            : `<strong>No runs succeeded in this budget</strong> — raise Char Pulls or Saved Weapon Issues.`;
+        const failLine =
+          outcome.meanWeaponShortfallIssues > 0
+            ? ` On runs where Op succeeds but Weapon falls short, avg gap is <strong>${outcome.meanWeaponShortfallIssues.toFixed(2)} Issues</strong>.`
+            : '';
+
+        $('ef-sim-notes').innerHTML =
+          `<strong>Strict-stop funding:</strong> Operator pulls generate <strong>${Math.round(sim.atFromOperatorPulls.mean).toLocaleString()} AT (${fundedIssues.toFixed(2)} Issues)</strong> on average (` +
+          `100% self-funded <strong>${(selfFundedProb * 100).toFixed(1)}%</strong> of the time; P90 extra needed: <strong>${sim.netExtraIssuesNeeded.p90.toFixed(1)} Issues</strong>).` +
+          `<br />${leftoverLine}${failLine}`;
+      }
+    }
+
+    ['ef-op-pity', 'ef-op-banner-pulls', 'ef-op-copies', 'ef-op-budget', 'ef-op-dupe', 'ef-op-ur', 'ef-op-dossier', 'ef-wp-copies', 'ef-wp-budget', 'ef-wp-model', 'ef-cb-op-copies', 'ef-cb-wp-copies', 'ef-cb-pity', 'ef-cb-banner-pulls', 'ef-cb-char-budget', 'ef-cb-start-issues']
+      .forEach((id) => $(id).addEventListener('change', runSim));
+    ['ef-op-pity', 'ef-op-banner-pulls', 'ef-op-budget', 'ef-wp-budget', 'ef-cb-pity', 'ef-cb-banner-pulls', 'ef-cb-char-budget', 'ef-cb-start-issues']
+      .forEach((id) => $(id).addEventListener('input', runSim));
+    $('ef-sim-rerun').addEventListener('click', () => {
+      seed = (seed + 7919) >>> 0;
+      runSim();
+    });
+
+    // --- TAB 2: US USD SHOP OPTIMIZER ---
+    let currentW = 1.0;
+
+    const wSlider = $<HTMLInputElement>('ef-w-slider');
+    const wPresets = Array.from(document.querySelectorAll<HTMLButtonElement>('#ef-w-presets .preset-btn'));
+
+    function setW(w: number) {
+      currentW = w;
+      const isInf = !Number.isFinite(w);
+      $('ef-w-display').textContent = isInf ? '∞ (AT-Only)' : `${w.toFixed(2)}×`;
+      wSlider.value = isInf ? wSlider.max : String(Math.min(2.5, Math.max(0, w)));
+      wSlider.classList.toggle('slider-inf', isInf);
+      $('ef-w-hint').textContent = isInf
+        ? 'AT-Only mode (w → ∞): ranking strictly by $/10× Issue (1:25 Orig→AT). Drag slider to return to finite w.'
+        : w === 0
+          ? 'Char-Only mode (w = 0): ignoring Arsenal Tickets completely ($/char pull).'
+          : `${w.toFixed(2)}× = 1 sig weapon valued at ${w.toFixed(2)}× of 1 wanted UP operator.`;
+      wPresets.forEach((btn) => {
+        const bw = btn.dataset.w === 'inf' ? Infinity : Number(btn.dataset.w);
+        btn.classList.toggle('active', bw === w);
+      });
+      renderShop();
+    }
+
+    wSlider.addEventListener('input', () => setW(Number(wSlider.value)));
+    wPresets.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setW(btn.dataset.w === 'inf' ? Infinity : Number(btn.dataset.w));
+      });
+    });
+
+    const CADENCE_LABELS: Record<string, string> = {
+      one_time: 'One-time',
+      per_month: 'Per-month',
+      per_version: 'Per-version',
+      per_banner: 'Per-banner',
+      event: 'Event 1×',
+      anniversary: '1st-Time (Anniv.)',
+      weekly: 'Weekly',
+      unlimited: 'Unlimited',
+    };
+
+    function renderShop() {
+      const dossierMode = $<HTMLSelectElement>('ef-dossier-mode').value as EndfieldDossierMode;
+      const usedFirst = $<HTMLInputElement>('ef-used-first').checked;
+      const exclTimegated = $<HTMLInputElement>('ef-excl-timegated').checked;
+      const exclOnetime = $<HTMLInputElement>('ef-excl-onetime').checked;
+
+      const valued = valueEndfieldShop({ weaponToCharRatio: currentW, dossierMode });
+      const cap = computeDirectAtConversionCap({ dossierMode });
+
+      const repeat69 = valued.find((p) => p.id === 'topup_repeat_6999');
+      const repeatFloor = repeat69?.usdPerPull ?? Infinity;
+      const isInf = !Number.isFinite(currentW);
+      const unitLabel = isInf ? '$/10× Issue' : '$/pull';
+      const qtyUnit = isInf ? 'Issues' : 'pulls';
+
+      $('ef-buckets-unit').textContent = unitLabel;
+      $('ef-cart-wcap').textContent = `${cap.wCap.toFixed(2)}×`;
+      $('ef-2x-status').textContent = usedFirst ? 'Initial 3×/2× Already Used' : 'Initial 3×/2× Available';
+      $('ef-2x-status').className = `badge ${usedFirst ? 'warn' : 'good'}`;
+
+      const isPackEligible = (p: ValuedPack<EndfieldPackMetrics>): boolean => {
+        if (p.effectivePulls <= 0) return false;
+        if (p.meta.pack.category === 'topup_repeat') return false;
+        // Drop packs worse than Unlimited Repeat $69.99 at the current w
+        if (p.usdPerPull > repeatFloor + 1e-6) return false;
+        if (exclTimegated && (p.id === 'monthly_pass' || p.id === 'protocol_customized')) return false;
+        if (exclOnetime && (p.cadence === 'one_time' || p.cadence === 'event')) return false;
+        return true;
+      };
+
+      const eligibleAll = valued.filter(isPackEligible);
+      const firstPacks = eligibleAll.filter((p) => p.meta.pack.category === 'topup_first');
+      const nonFirstPacks = eligibleAll.filter((p) => p.meta.pack.category !== 'topup_first');
+
+      const packQty = (p: ValuedPack<EndfieldPackMetrics>) =>
+        Number.isFinite(p.maxPurchases) ? p.maxPurchases : 1;
+
+      const sumPacks = (arr: ValuedPack<EndfieldPackMetrics>[]) => {
+        const usd = arr.reduce((s, p) => s + p.priceUsd * packQty(p), 0);
+        const pulls = arr.reduce((s, p) => s + p.effectivePulls * packQty(p), 0);
+        return { usd, pulls, rate: pulls > 0 ? usd / pulls : Infinity };
+      };
+
+      const with2xSum = sumPacks(eligibleAll);
+      const no2xSum = sumPacks(nonFirstPacks);
+
+      $('ef-kpi-with2x').textContent = `$${with2xSum.usd.toFixed(0)} → ${with2xSum.pulls.toFixed(0)} ${qtyUnit}`;
+      $('ef-kpi-with2x-sub').textContent =
+        with2xSum.pulls > 0 ? `Blended $${with2xSum.rate.toFixed(2)} ${unitLabel} (${eligibleAll.length} packs)` : 'No packs selected';
+      $('ef-kpi-no2x').textContent = `$${no2xSum.usd.toFixed(0)} → ${no2xSum.pulls.toFixed(0)} ${qtyUnit}`;
+      $('ef-kpi-no2x-sub').textContent =
+        no2xSum.pulls > 0 ? `Blended $${no2xSum.rate.toFixed(2)} ${unitLabel} (${nonFirstPacks.length} packs)` : 'No packs selected';
+
+      // Group non-first packs into tight similar-$/pull tiers (within ~14% of each tier's cheapest pack)
+      type BucketSpec = {
+        readonly sortRate: number;
+        readonly title: string;
+        readonly packs: ValuedPack<EndfieldPackMetrics>[];
+        readonly skipped?: boolean;
+      };
+
+      const dynamicBuckets: BucketSpec[] = [];
+      let currentGroup: ValuedPack<EndfieldPackMetrics>[] = [];
+      let groupAnchorRate = 0;
+
+      const SHORT_PACK_NAMES: Record<string, string> = {
+        monthly_pass: 'Monthly Pass',
+        protocol_customized: 'Protocol Customized',
+        version_collection_2999: 'Version Collection',
+        grand_vision_arsenal: 'Grand Vision Arsenal',
+        all_rounder_bundle: 'All Rounder Bundle',
+        banner_hh_1499: 'Banner HH Bundle',
+        companionship_1499: 'Companionship Bundle',
+        protocol_flow_1999: 'Protocol Flow',
+        value_at_1399: 'Value AT Pack',
+        discount_at_1999: 'Discount AT',
+        loaded_at_4499: 'Loaded AT',
+        standard_at_2499: 'Standard AT',
+      };
+      const shortName = (p: ValuedPack<EndfieldPackMetrics>) =>
+        SHORT_PACK_NAMES[p.id] ?? p.nameEn.replace(/\s*\([^)]*\)/g, '');
+
+      const flushGroup = () => {
+        if (currentGroup.length === 0) return;
+        const s = sumPacks(currentGroup);
+        const first = currentGroup[0]!;
+        const qFirst = packQty(first);
+        const title =
+          currentGroup.length === 1
+            ? `${qFirst > 1 ? `${qFirst}× ` : ''}${shortName(first)}`
+            : first.meta.pack.category === 'bundle_at'
+              ? 'AT Pack Ladder'
+              : 'Limited Bundles';
+        dynamicBuckets.push({
+          sortRate: s.rate,
+          title,
+          packs: currentGroup,
+        });
+        currentGroup = [];
+      };
+
+      for (const p of nonFirstPacks) {
+        if (currentGroup.length === 0) {
+          currentGroup = [p];
+          groupAnchorRate = p.usdPerPull;
+        } else {
+          const sameCategory = currentGroup[0]!.meta.pack.category === p.meta.pack.category;
+          const closeRate = p.usdPerPull <= groupAnchorRate * 1.15 + 1e-6;
+          if (closeRate && (sameCategory || p.priceUsd <= 1.0 || currentGroup[0]!.priceUsd <= 1.0)) {
+            currentGroup.push(p);
+          } else {
+            flushGroup();
+            currentGroup = [p];
+            groupAnchorRate = p.usdPerPull;
+          }
+        }
+      }
+      flushGroup();
+
+      if (firstPacks.length > 0) {
+        const fs = sumPacks(firstPacks);
+        dynamicBuckets.push({
+          sortRate: fs.rate,
+          title: `Initial 3×/2× Top-Ups (${firstPacks.length})`,
+          packs: firstPacks,
+          skipped: usedFirst,
+        });
+      }
+
+      dynamicBuckets.sort((a, b) => a.sortRate - b.sortRate);
+
+      let cumUsd = 0;
+      let cumPulls = 0;
+      const bucketRows: string[] = [];
+      const tipHtmlList: string[] = [];
+      const shortUnit = qtyUnit === 'Issues' ? '$/Iss' : '$/pull';
+
+      const makeTipBtn = (idx: number, label: string) =>
+        `<button type="button" class="info-tip bucket-tip-btn" data-tip-idx="${idx}" aria-expanded="false" aria-label="Details for ${label}">?</button>`;
+
+      for (const b of dynamicBuckets) {
+        const s = sumPacks(b.packs);
+        const tipIdx = tipHtmlList.length;
+        if (b.packs.length === 1) {
+          const p = b.packs[0]!;
+          const q = packQty(p);
+          const cad = CADENCE_LABELS[p.cadence] ?? p.cadence;
+          tipHtmlList.push(
+            `<div class="tip-title">${q > 1 ? `${q}× ` : ''}${p.nameEn} (${p.nameZh})</div>` +
+              `<div>Cadence: ${cad}</div>`,
+          );
+        } else {
+          const minR = Math.min(...b.packs.map((p) => p.usdPerPull));
+          const maxR = Math.max(...b.packs.map((p) => p.usdPerPull));
+          const rangeText =
+            Math.abs(maxR - minR) < 0.015
+              ? `$${s.rate.toFixed(2)} ${shortUnit}`
+              : `$${minR.toFixed(2)}–$${maxR.toFixed(2)} ${shortUnit}`;
+          const items = b.packs
+            .map((p) => {
+              const q = packQty(p);
+              const qStr = q > 1 ? `${q}× ` : '';
+              return `<li>${qStr}<strong>${p.nameEn}</strong> (${p.nameZh}) — $${(p.priceUsd * q).toFixed(2)} · $${p.usdPerPull.toFixed(2)}</li>`;
+            })
+            .join('');
+          const skipNote = b.skipped
+            ? `<div style="margin-top:0.25rem;color:var(--amber)">Already used — skipped in cumulative totals.</div>`
+            : '';
+          tipHtmlList.push(
+            `<div class="tip-title">${b.title} · ${rangeText}</div>` +
+              `<ul class="tip-list">${items}</ul>${skipNote}`,
+          );
+        }
+
+        const cellHtml = `<span class="bucket-cell"><strong>${b.title}</strong>${makeTipBtn(tipIdx, b.title)}</span>`;
+
+        if (b.skipped) {
+          bucketRows.push(`<tr class="bucket-skipped">
+            <td>${cellHtml}</td>
+            <td class="num">$${s.usd.toFixed(2)}</td>
+            <td class="num">${s.pulls.toFixed(1)}</td>
+            <td class="num">$${s.rate.toFixed(2)}</td>
+            <td class="num">—</td>
+            <td class="num">—</td>
+          </tr>`);
+        } else {
+          cumUsd += s.usd;
+          cumPulls += s.pulls;
+          const cumRate = cumPulls > 0 ? cumUsd / cumPulls : Infinity;
+          bucketRows.push(`<tr class="in-plan">
+            <td>${cellHtml}</td>
+            <td class="num">+$${s.usd.toFixed(2)}</td>
+            <td class="num">+${s.pulls.toFixed(1)}</td>
+            <td class="num"><strong>$${s.rate.toFixed(2)}</strong></td>
+            <td class="num"><strong>$${cumUsd.toFixed(2)}</strong><div class="bucket-sub">${cumPulls.toFixed(1)} ${qtyUnit}</div></td>
+            <td class="num"><strong>$${cumRate.toFixed(2)}</strong></td>
+          </tr>`);
+        }
+      }
+
+      if (repeat69 && repeat69.effectivePulls > 0) {
+        const afterRepUsd = cumUsd + repeat69.priceUsd;
+        const afterRepPulls = cumPulls + repeat69.effectivePulls;
+        const repTipIdx = tipHtmlList.length;
+        tipHtmlList.push(
+          `<div class="tip-title">${repeat69.nameEn} (${repeat69.nameZh})</div>` +
+            `<div>Buy only after clearing the tiers above. Repeatable unlimited times (+$69.99 → +${repeat69.effectivePulls.toFixed(1)} ${qtyUnit} at $${repeat69.usdPerPull.toFixed(2)} ${shortUnit} each).</div>`,
+        );
+        bucketRows.push(`<tr>
+          <td><span class="bucket-cell"><strong>Repeat $69.99 (∞)</strong>${makeTipBtn(repTipIdx, 'Repeat $69.99 Top-Up')}</span></td>
+          <td class="num">+$69.99</td>
+          <td class="num">+${repeat69.effectivePulls.toFixed(1)}</td>
+          <td class="num">$${repeat69.usdPerPull.toFixed(2)}</td>
+          <td class="num">$${afterRepUsd.toFixed(2)}<div class="bucket-sub">${afterRepPulls.toFixed(1)} ${qtyUnit}</div></td>
+          <td class="num">$${(afterRepUsd / afterRepPulls).toFixed(2)}</td>
+        </tr>`);
+      }
+
+      $('ef-buckets-table').innerHTML = `<table class="calc-table bucket-table">
+        <thead><tr>
+          <th>Buy Order</th>
+          <th class="num">Cost</th>
+          <th class="num">${qtyUnit === 'Issues' ? 'Issues' : 'Pulls'}</th>
+          <th class="num">${shortUnit}</th>
+          <th class="num">Cumul.</th>
+          <th class="num">Avg</th>
+        </tr></thead>
+        <tbody>${bucketRows.join('')}</tbody>
+      </table>`;
+      efBucketTips.setContents(tipHtmlList);
+
+      const activeIds = new Set(
+        (usedFirst ? nonFirstPacks : eligibleAll).map((p) => p.id),
+      );
+
+      const tableRows = valued
+        .map((p, idx) => {
+          const isTrap = p.effectivePulls <= 0;
+          const isSkippedFirst = usedFirst && p.meta.pack.category === 'topup_first';
+          const rankLabel = isTrap ? '—' : String(idx + 1);
+          const rowClass = isTrap
+            ? 'trap-row'
+            : isSkippedFirst
+              ? 'bucket-skipped'
+              : activeIds.has(p.id)
+                ? 'in-plan'
+                : '';
+          const be = p.meta.breakEvenWVsValueAt;
+          const beStr = isTrap
+            ? 'Trap'
+            : p.id === 'value_at_1399'
+              ? 'Baseline'
+              : !Number.isFinite(be)
+                ? 'Dominates'
+                : be === 0
+                  ? 'AT-only'
+                  : `${be.toFixed(2)}×`;
+          return `<tr class="${rowClass}">
+            <td class="num">${rankLabel}</td>
+            <td><strong>${p.nameEn}</strong> <span style="color:var(--muted)">(${p.nameZh})</span></td>
+            <td class="num">$${p.priceUsd.toFixed(2)}</td>
+            <td>${CADENCE_LABELS[p.cadence] ?? p.cadence}</td>
+            <td class="num"><strong>${isTrap ? 'Std-only' : `$${p.usdPerPull.toFixed(2)}`}</strong></td>
+            <td class="num">${Number.isFinite(p.meta.usdPerIssueDirectAt) ? `$${p.meta.usdPerIssueDirectAt.toFixed(2)}` : '—'}</td>
+            <td class="num">${beStr}</td>
+          </tr>`;
+        })
+        .join('');
+
+      $('ef-shop-table').innerHTML = `<table class="calc-table">
+        <thead><tr>
+          <th class="num">#</th><th>Pack (EN / 中文)</th><th class="num">USD</th><th>Cadence</th>
+          <th class="num">${unitLabel}</th><th class="num">$/Issue (1:25)</th><th class="num">Break-Even w</th>
+        </tr></thead>
+        <tbody>${tableRows}</tbody>
+      </table>`;
+
+      // Cosmetic advisor
+      const [origStr, usdStr] = $<HTMLSelectElement>('ef-cosmetic-item').value.split(',');
+      const origCost = Number(origStr);
+      const directUsd = Number(usdStr);
+      const marginal = Number($<HTMLSelectElement>('ef-cosmetic-tier').value);
+      const evalW = Number.isFinite(currentW) ? currentW : 1.0;
+      const res = evaluateEndfieldCosmetic(origCost, directUsd, marginal, {
+        weaponToCharRatio: evalW,
+        dossierMode,
+      });
+      const box = $('ef-cosmetic-result');
+      box.className = `advisory-box ${res.recommendation === 'direct_usd' ? '' : 'amber'}`;
+      box.innerHTML =
+        `<strong>Recommendation: ${res.recommendation === 'direct_usd' ? 'Pay Direct USD ($' + directUsd.toFixed(2) + ')' : 'Spend ' + origCost + ' Origeometry (衍质源石)'}</strong><br />` +
+        `Saves <strong>${res.equivPullsSaved.toFixed(1)}</strong> equiv. pulls at <strong>$${res.impliedUsdPerPull.toFixed(2)}/pull</strong> ` +
+        `(vs. your marginal pack at $${marginal.toFixed(2)}/pull).`;
+    }
+
+    ['ef-dossier-mode', 'ef-used-first', 'ef-excl-timegated', 'ef-excl-onetime', 'ef-cosmetic-item', 'ef-cosmetic-tier']
+      .forEach((id) => $(id).addEventListener('change', renderShop));
+
+    runSim();
+    renderShop();
+  </script>
+</BaseLayout>
