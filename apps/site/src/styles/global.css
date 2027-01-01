@@ -411,7 +411,8 @@ a:hover {
   background: var(--callout-note-bg);
 }
 
-.callout-important {
+.callout-important,
+.callout-warning {
   border-left-color: var(--callout-imp-border);
   background: var(--callout-imp-bg);
 }

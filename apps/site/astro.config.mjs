@@ -30,6 +30,9 @@ export default defineConfig({
   site: process.env.SITE_URL ?? 'https://kuki-shinobu.github.io',
   base: normalizedBase || '/',
   output: 'static',
+  build: {
+    assets: 'assets',
+  },
   integrations: [
     {
       name: 'sync-docs-assets',
