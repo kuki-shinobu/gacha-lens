@@ -299,7 +299,7 @@ export function simulateEndfieldWeapon(
     atPerIssue,
     base6Rate,
     featuredRate,
-    pity6Pulls,
+    pity6Issues,
     sparkIssues,
     featuredMilestoneFirst,
     milestoneStepIssues,
@@ -308,9 +308,10 @@ export function simulateEndfieldWeapon(
   const issuesArr = new Float64Array(trials);
   const atArr = new Float64Array(trials);
   const sixArr = new Float64Array(trials);
+  const initDryIssues = Math.min(pity6Issues - 1, Math.max(0, Math.floor(startPity6 / issueSize)));
 
   for (let t = 0; t < trials; t++) {
-    let p6 = startPity6;
+    let dryIssues = initDryIssues;
     let totalIssues = startIssues;
     let spentIssues = 0;
     let copies = 0;
@@ -325,21 +326,24 @@ export function simulateEndfieldWeapon(
         sparkAvailable = false;
         copies++;
         sixWeapons++;
-        p6 = 0;
+        dryIssues = 0;
       } else {
+        // Confirmed Issue-level Model A: slots 1..9 roll at 4%; slot 10 forces a 6★
+        // only if dryIssues === 3 (3 prior dry Issues) AND slots 1..9 all missed.
+        let hitSixInIssue = false;
         for (let slot = 1; slot <= issueSize; slot++) {
-          const hitSix = p6 === pity6Pulls - 1 ? true : rng.next() < base6Rate;
+          const forceSix = slot === issueSize && dryIssues === pity6Issues - 1 && !hitSixInIssue;
+          const hitSix = forceSix ? true : rng.next() < base6Rate;
           if (hitSix) {
+            hitSixInIssue = true;
             sixWeapons++;
-            p6 = 0;
             if (rng.next() < featuredRate) {
               copies++;
               sparkAvailable = false;
             }
-          } else {
-            p6++;
           }
         }
+        dryIssues = hitSixInIssue ? 0 : dryIssues + 1;
       }
 
       // Bonus featured weapon milestone at Issue 18, 34, 50, ... (every 16 Issues after 18)
@@ -557,8 +561,8 @@ export function simulateEndfieldCombined(
       if (paidPulls > opR.hardPity * 20) break;
     }
 
-    // 2. Simulate Arsenal Issue Weapon banner
-    let wp6 = 0;
+    // 2. Simulate Arsenal Issue Weapon banner (confirmed Issue-level Model A)
+    let wpDryIssues = 0;
     let totalIssues = 0;
     let wpCopies = 0;
     let wpSparkAvailable = true;
@@ -568,20 +572,22 @@ export function simulateEndfieldCombined(
       if (wpSparkAvailable && totalIssues === wpR.sparkIssues) {
         wpSparkAvailable = false;
         wpCopies++;
-        wp6 = 0;
+        wpDryIssues = 0;
       } else {
+        let hitSixInIssue = false;
         for (let slot = 1; slot <= wpR.issueSize; slot++) {
-          const hitSix = wp6 === wpR.pity6Pulls - 1 ? true : rng.next() < wpR.base6Rate;
+          const forceSix =
+            slot === wpR.issueSize && wpDryIssues === wpR.pity6Issues - 1 && !hitSixInIssue;
+          const hitSix = forceSix ? true : rng.next() < wpR.base6Rate;
           if (hitSix) {
-            wp6 = 0;
+            hitSixInIssue = true;
             if (rng.next() < wpR.featuredRate) {
               wpCopies++;
               wpSparkAvailable = false;
             }
-          } else {
-            wp6++;
           }
         }
+        wpDryIssues = hitSixInIssue ? 0 : wpDryIssues + 1;
       }
       if (
         totalIssues >= wpR.featuredMilestoneFirst &&
