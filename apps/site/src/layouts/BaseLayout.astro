@@ -5,7 +5,7 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description: string;
-  active?: 'home' | 'endfield' | 'endfield-usd' | 'wuwa';
+  active?: 'home' | 'endfield' | 'endfield-usd' | 'wuwa' | 'wuwa-usd';
 }
 
 const { title, description, active = 'home' } = Astro.props;
@@ -67,7 +67,14 @@ const base = import.meta.env.BASE_URL.endsWith('/')
             href={`${base}wuwa/math/`}
             aria-current={active === 'wuwa' ? 'page' : undefined}
           >
-            WuWa (鸣潮)
+            WuWa Math (鸣潮)
+          </a>
+          <a
+            class="nav-link"
+            href={`${base}wuwa/usd-value/`}
+            aria-current={active === 'wuwa-usd' ? 'page' : undefined}
+          >
+            WuWa USD
           </a>
           <a
             class="nav-link"

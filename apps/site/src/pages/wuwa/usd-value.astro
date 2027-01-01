@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { renderGameDoc } from '../../lib/renderDoc';
+
+const { html, title } = await renderGameDoc('wuwa', 'usd-value.md', import.meta.env.BASE_URL);
+---
+
+<BaseLayout
+  title={title}
+  description="Wuthering Waves (鸣潮) America US USD shop & pack value guide in $/pull, Lunite first-time and repeat top-up tiers, debut USD vs. subsequent Astrite accessories, and Waveband USD savings."
+  active="wuwa-usd"
+>
+  <div class="doc-toolbar">
+    <span>Source: <code>docs/wuwa/usd-value.md</code></span>
+    <a
+      href="https://github.com/kuki-shinobu/gacha-lens/blob/main/docs/wuwa/usd-value.md"
+      target="_blank"
+      rel="noreferrer"
+    >
+      View Markdown on GitHub ↗
+    </a>
+  </div>
+  <article class="prose" set:html={html} />
+</BaseLayout>
