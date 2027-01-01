@@ -28,8 +28,8 @@
 10. **Protocol Flow Bundle (*协议源流组合包*) — \$29.99** `[Per-version]` *(`10` Chartered + `2,000` AT)*
 11. **Value Arsenal Ticket Pack (*特惠武库配额包*) — \$13.99** `[Per-banner, 1×]` *(`2,000` AT)*
 12. **Repeat Top-Ups (Top 3):** **\$69.99 (`+48`)** → **\$33.99 (`+20`)** → **\$20.99 (`+11`)** `[Unlimited]`
-13. **Discount AT vs. Lower Repeat Top-Ups:** **\$16.99 Discount AT** `[Per-banner, 3×]` · **\$12.99 (`+6`)** → **\$1.99 (`+2`)** → **\$8.99 (`+5`)** `[Unlimited]`
-14. **Remaining Pure AT Packs:** **\$49.99 Loaded AT** `[Per-banner]` → **\$19.99 Standard AT** `[Per-banner, 10×]`
+13. **Discount AT vs. Lower Repeat Top-Ups:** **\$16.99 Discount AT** `[Per-banner, 3× after $13.99]` · **\$12.99 (`+6`)** → **\$1.99 (`+2`)** → **\$8.99 (`+5`)** `[Unlimited]`
+14. **Remaining Pure AT Packs:** **\$49.99 Loaded AT** `[Per-banner, 3× after 3× $16.99]` → **\$19.99 Standard AT** `[Per-banner, 3× after 3× $16.99]`
 
 > *Different priority? See [Section 5](#5-methodology-assumptions--verified-sources).*
 
@@ -64,10 +64,10 @@
 | **18** | **\$20.99 Repeat Top-Up (`+11`)** | **\$20.99** | Unlimited | `57 + 11 = 68` Orig | `0.520` (`$2.06`) | `0.0239` (`0.0409`) | `0.83 / 0.86` | `0.676` | `10.8` |
 | **19** | **\$12.99 Repeat Top-Up (`+6`)** | **\$12.99** | Unlimited | `34 + 6 = 40` Orig | `0.495` (`$2.17`) | `0.0227` (`0.0389`) | `0.79 / 0.82` | `0.642` | `10.0` |
 | **20** | **\$1.99 Repeat Top-Up (`+2`)** | **\$1.99** | Unlimited | `4 + 2 = 6` Orig | `0.484` (`$2.21`) | `0.0223` (`0.0381`) | `0.77 / 0.80` | `0.629` | `9.7` |
-| **21** | **Discount Arsenal (*优惠武库*)** | **\$16.99** | Per-banner (3×) | `2,000` AT + `200` Arms INSP Kits | `0` (`—`) | `0.0595` (`0.0595`) | `0.77 / 0.85` | `0.386` | *Always `<` \$13.99 AT* |
+| **21** | **Discount Arsenal (*优惠武库*)** | **\$16.99** | Per-banner (3×; unlocks after \$13.99) | `2,000` AT + `200` Arms INSP Kits | `0` (`—`) | `0.0595` (`0.0595`) | `0.77 / 0.85` | `0.386` | *Always `<` \$13.99 AT* |
 | **22** | **\$8.99 Repeat Top-Up (`+5`, Worst)** | **\$8.99** | Unlimited | `21 + 5 = 26` Orig | `0.464` (`$2.31`) | `0.0214` (`0.0365`) | `0.74 / 0.77` | `0.603` | **`9.1`** |
-| **23** | **Loaded Arsenal (*满载武库*)** | **\$49.99** | Per-banner | `5,280` AT + `90k` T-Creds + mats | `0` (`—`) | `0.0533` (`0.0533`) | `0.69 / 0.76` | `0.347` | *Beats \$19.99 Std AT* |
-| **24** | **Standard Arsenal (*标准武库*)** | **\$19.99** | Per-banner (10×) | `2,000` AT + `30k` T-Creds + mats | `0` (`—`) | `0.0505` (`0.0505`) | `0.65 / 0.72` | `0.328` | *Worst AT pack* |
+| **23** | **Loaded Arsenal (*满载武库*)** | **\$49.99** | Per-banner (3×; unlocks after 3× \$16.99) | `5,280` AT + `90k` T-Creds + mats | `0` (`—`) | `0.0533` (`0.0533`) | `0.69 / 0.76` | `0.347` | *Beats \$19.99 Std AT* |
+| **24** | **Standard Arsenal (*标准武库*)** | **\$19.99** | Per-banner (3×; unlocks after 3× \$16.99) | `2,000` AT + `30k` T-Creds + mats | `0` (`—`) | `0.0505` (`0.0505`) | `0.65 / 0.72` | `0.328` | *Worst AT pack* |
 | **—** | **⚠️ HR Support Bundle (*人事支援组合包*)** | **\$14.99** | Weekly (1×) | **`10` Basic (STANDARD ONLY!)** + `100k` T-Creds | **`0` lim.** (`$1.50` std) | `0.0329` *(std pulls)* | **Std-only** | **Std-only** | **Do NOT confuse w/ limited!** |
 
 *\*Total `10×` Issues / \$1 = direct AT + char-pull AT byproduct; value in parentheses `(…)` shows max `10×` Issues / \$1 if all Origeometry is converted directly `1:25` to AT instead of character pulls.*
@@ -133,7 +133,7 @@ The decision is a pure comparison between the cosmetic's implied rate (`4.085 �
    - **All Rounder (\$19.99)** jumps ahead of **all five `2×` first-time top-ups (\$69.99 → \$8.99)**.
    - **Protocol Flow (\$29.99)** beats **every** repeat top-up and **every** pure AT pack.
    - **\$13.99 Value AT Pack** cleanly **beats ALL 6 repeat top-ups** (`+5%` to `+12%` ahead of repeat \$69.99), while still losing to all 6 first-time top-ups and `$1.50`/pull limited bundles.
-5. **Among pure AT packs, skip \$19.99 Standard Arsenal if buying larger:** **\$49.99 Loaded Arsenal (`5,280` AT)** beats **\$19.99 Standard Arsenal (`2,000` AT)** by **`+5.6%` AT/\$1**.
+5. **Pure AT packs unlock in a tiered ladder:** Only **\$13.99 Value AT (`1×`)** appears at first → buying it unlocks **\$16.99 Discount AT (`3×`)** → buying all `3×` unlocks **both \$49.99 Loaded AT (`3×`) and \$19.99 Standard AT (`3×`)** simultaneously (buy Loaded before Standard for **`+5.6%` more AT/\$1**).
 
 ---
 
@@ -174,8 +174,8 @@ If you place **`0` value on character pulls** (ranking purely by max `10×` Issu
 5. <sub><i>All Rounder Bundle (全面人才) — \$19.99 [One-time] (`0.0752` Issues/\$1 from `2,000` AT + 10-pull byproduct)</i></sub>
 6. **Value Arsenal Ticket Pack (*特惠武库配额包*) — \$13.99** `[Per-banner, 1×]` *(`0.0722` Issues/\$1 — beats all five `2×` top-ups)*
 7. <sub><i>\$69.99 → \$20.99 → \$33.99 → \$12.99 First-Time Top-Ups (`2×`) [One-time, anniv. reset] (`0.0661 – 0.0700` Issues/\$1)</i></sub>
-8. **Discount Arsenal Bundle (*优惠武库*) — \$16.99** `[Per-banner, 3×]` *(`0.0595` Issues/\$1 — barely edges \$8.99 `2×` at `0.0590`)*
-9. **Loaded Arsenal (*满载武库*) — \$49.99** `[Per-banner]` *(`0.0533`)* → **Standard Arsenal (*标准武库*) — \$19.99** `[Per-banner, 10×]` *(`0.0505`)* → **Protocol Flow — \$29.99** `[Per-version]` *(`0.0501`)*
+8. **Discount Arsenal Bundle (*优惠武库*) — \$16.99** `[Per-banner, 3× after $13.99]` *(`0.0595` Issues/\$1 — barely edges \$8.99 `2×` at `0.0590`)*
+9. **Loaded Arsenal (*满载武库*) — \$49.99** `[Per-banner, 3× after 3× $16.99]` *(`0.0533`)* → **Standard Arsenal (*标准武库*) — \$19.99** `[Per-banner, 3× after 3× $16.99]` *(`0.0505`)* → **Protocol Flow — \$29.99** `[Per-version]` *(`0.0501`)*
 10. **Repeat Origeometry Top-Ups (`1:25`)** `[Unlimited]` *(`0.0365 – 0.0437` Issues/\$1)*
 
 #### 4. Sensitivity & Unpriced Bonuses
