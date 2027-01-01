@@ -1,0 +1,914 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Wuthering Waves (鸣潮) — Gacha Probability Math &amp; Backing Evidence · Gacha Lens</title><meta name="description" content="Wuthering Waves (鸣潮) standalone post-1.0 Convene probability math, 15M-pull soft pity audit, and Afterglow Coral 4+1 to 6+1 confidence intervals."><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1117'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%232dd4bf' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23f59e0b'/%3E%3C/svg%3E"><script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('gacha-lens-theme');
+          if (saved === 'light' || saved === 'dark') {
+            document.documentElement.setAttribute('data-theme', saved);
+          }
+        } catch (_) {}
+      })();
+    </script><link rel="stylesheet" href="/gacha-lens/pr-preview/pr-9/assets/calculator.CBXREaBl.css"></head> <body> <header class="site-header"> <div class="header-inner"> <a class="brand" href="/gacha-lens/pr-preview/pr-9/"> <span>Gacha Lens</span> <span class="brand-sub">Probability &amp; USD Value</span> </a> <nav class="nav-links" aria-label="Primary navigation"> <a class="nav-link" href="/gacha-lens/pr-preview/pr-9/">
+Overview
+</a> <span class="nav-sep" aria-hidden="true">|</span> <a class="nav-link" href="/gacha-lens/pr-preview/pr-9/endfield/calculator/">
+Endfield App
+</a> <a class="nav-link" href="/gacha-lens/pr-preview/pr-9/endfield/math/">
+Math
+</a> <a class="nav-link" href="/gacha-lens/pr-preview/pr-9/endfield/usd-value/">
+USD
+</a> <span class="nav-sep" aria-hidden="true">|</span> <a class="nav-link" href="/gacha-lens/pr-preview/pr-9/wuwa/calculator/">
+WuWa App
+</a> <a class="nav-link" href="/gacha-lens/pr-preview/pr-9/wuwa/math/" aria-current="page">
+Math
+</a> <a class="nav-link" href="/gacha-lens/pr-preview/pr-9/wuwa/usd-value/">
+USD
+</a> <span class="nav-sep" aria-hidden="true">|</span> <a class="nav-link" href="https://github.com/kuki-shinobu/gacha-lens" target="_blank" rel="noreferrer">
+GitHub
+</a> <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle color theme">
+Light mode
+</button> </nav> </div> </header> <main class="site-main">  <div class="doc-toolbar"> <span>Source: <code>docs/wuwa/gacha-math.md</code></span> <a href="https://github.com/kuki-shinobu/gacha-lens/blob/main/docs/wuwa/gacha-math.md" target="_blank" rel="noreferrer">
+View Markdown on GitHub ↗
+</a> </div> <article class="prose"><h1 id="wuthering-waves-鸣潮--gacha-probability-math--backing-evidence">Wuthering Waves (<em>鸣潮</em>) — Gacha Probability Math &#x26; Backing Evidence</h1>
+<blockquote>
+<p><strong>Scope:</strong> Standalone mathematical specification and empirical backing evidence for <strong>Wuthering Waves (<em>鸣潮</em>)</strong> (post-1.0 Convene mechanics), cross-checked against <strong><code>79.56M</code> live limited pulls</strong> (<code>WuWaTracker</code> + <code>TrackMyPulls</code>) and OneBST's 15M-pull baseline. See <a href="/gacha-lens/pr-preview/pr-9/wuwa/usd-value/">US USD Shop &#x26; Pack Value Analysis</a> for Lunite top-up tiers, recurring bundles, and debut-USD vs. Astrite accessory pricing in <code>$/pull</code>.</p>
+</blockquote>
+<p><strong>Quick Jump:</strong>
+<a href="#tldr-quick-reference">TL;DR</a> ·
+<a href="#1-what-overall-rate-%E7%BB%BC%E5%90%88%E6%A6%82%E7%8E%87-means">1. What "Overall Rate (综合概率)" Means</a> ·
+<a href="#2-per-pull-5-convene-curve--5-overrides-4">2. Per-Pull <code>5★</code> Curve &#x26; <code>5★</code> Overrides <code>4★</code></a> ·
+<a href="#3-featured-resonator--weapon-banner-mechanics">3. Featured Resonator &#x26; Weapon Banners</a> ·
+<a href="#4-side-outputs--afterglow-coral-%E4%BD%99%E6%B3%A2%E7%8F%8A%E7%91%9A-waveband-math">4. Side Outputs &#x26; <em>Afterglow Coral (余波珊瑚)</em> Waveband Math</a> ·
+<a href="#5-backing-evidence--empirical-audit">5. Backing Evidence &#x26; Empirical Audit</a> ·
+<a href="/gacha-lens/pr-preview/pr-9/wuwa/usd-value/">US USD Shop Value →</a></p>
+<hr>
+<h2 id="tldr-quick-reference">TL;DR Quick Reference</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">Banner</th>
+<th align="center">Base Top Rate</th>
+<th align="center">Soft Pity (<em>软保底</em>, Empirical)</th>
+<th align="center">Effective Hard Cap</th>
+<th align="center">Featured Guarantee</th>
+<th align="center">Exact Mean / Overall Rate (<em>综合概率</em>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Featured Resonator (<em>角色活动唤取</em>)</strong> — Any <code>5★</code></td>
+<td align="center"><code>0.8%</code></td>
+<td align="center">Pull <code>66+</code> (<code>+4%</code> / <code>+8%</code> / <code>+10%</code>)</td>
+<td align="center">Pull <code>79</code> <em>(listed 80)</em></td>
+<td align="center"><code>50/50</code> + Guarantee <em>(carries over)</em></td>
+<td align="center"><strong><code>54.10</code> pulls</strong> (<code>1.848%</code> / pub. <code>1.8%</code>)</td>
+</tr>
+<tr>
+<td align="left"><strong>Featured Resonator (<em>角色活动唤取</em>)</strong> — Featured <code>5★</code></td>
+<td align="center"><code>0.4%</code> <em>(or <code>0.8%</code> guar.)</em></td>
+<td align="center">Same counter</td>
+<td align="center"><code>158</code> <em>(2 × 79)</em></td>
+<td align="center">Next <code>5★</code> guaranteed after loss</td>
+<td align="center"><strong><code>81.15</code> pulls</strong> <em>(1.50× <code>54.10</code>)</em></td>
+</tr>
+<tr>
+<td align="left"><strong>Featured Weapon (<em>武器活动唤取</em>)</strong> — Featured <code>5★</code></td>
+<td align="center"><code>0.8%</code></td>
+<td align="center">Same <code>66+</code> curve</td>
+<td align="center">Pull <code>79</code> <em>(listed 80)</em></td>
+<td align="center"><strong><code>100%</code> Featured</strong> <em>(carries over)</em></td>
+<td align="center"><strong><code>54.10</code> pulls</strong> (<code>1.848%</code> / pub. <code>1.8%</code>)</td>
+</tr>
+<tr>
+<td align="left"><strong>Standard Convene (<em>常驻唤取</em>)</strong> — Any <code>5★</code></td>
+<td align="center"><code>0.8%</code></td>
+<td align="center">Same <code>66+</code> curve</td>
+<td align="center">Pull <code>79</code> <em>(listed 80)</em></td>
+<td align="center">Selectable target on weapon banner</td>
+<td align="center"><strong><code>54.10</code> pulls</strong> (<code>1.848%</code> / pub. <code>1.8%</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<details>
+<summary><strong>Bilingual Glossary (EN / 中文 / 日本語 / 한국어)</strong></summary>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">Concept</th>
+<th align="left">English</th>
+<th align="left">Chinese (简体中文)</th>
+<th align="left">Japanese (日本語)</th>
+<th align="left">Korean (한국어)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Gacha System</td>
+<td align="left">Convene</td>
+<td align="left">唤取</td>
+<td align="left">集音</td>
+<td align="left">튜닝</td>
+</tr>
+<tr>
+<td align="left">Featured Character Banner</td>
+<td align="left">Featured Resonator Convene</td>
+<td align="left">角色活动唤取</td>
+<td align="left">イベント集音・キャラクター</td>
+<td align="left">캐릭터 이벤트 튜닝</td>
+</tr>
+<tr>
+<td align="left">Featured Weapon Banner</td>
+<td align="left">Featured Weapon Convene</td>
+<td align="left">武器活动唤取</td>
+<td align="left">イベント集音・武器</td>
+<td align="left">무기 이벤트 튜닝</td>
+</tr>
+<tr>
+<td align="left">Paid Premium Currency</td>
+<td align="left">Lunite</td>
+<td align="left">月相</td>
+<td align="left">月相</td>
+<td align="left">달빛</td>
+</tr>
+<tr>
+<td align="left">Standard Pull Currency</td>
+<td align="left">Astrite (<code>160</code>/pull)</td>
+<td align="left">星声 (<code>160</code>/抽)</td>
+<td align="left">星声 (<code>160</code>/回)</td>
+<td align="left">별의 소리 (<code>160</code>/회)</td>
+</tr>
+<tr>
+<td align="left">Character / Weapon Tickets</td>
+<td align="left">Radiant / Forging Tide</td>
+<td align="left">浮金 / 铸潮波纹</td>
+<td align="left">金髄 / 鍛潮の波紋</td>
+<td align="left">금빛 / 울림의 파도 무늬</td>
+</tr>
+<tr>
+<td align="left">High-Tier Side Output</td>
+<td align="left">Afterglow Coral</td>
+<td align="left">余波珊瑚</td>
+<td align="left">余波珊瑚</td>
+<td align="left">여파의 산호</td>
+</tr>
+<tr>
+<td align="left">Low-Tier Side Output (<code>3★</code>)</td>
+<td align="left">Oscillated Coral</td>
+<td align="left">残振珊瑚</td>
+<td align="left">残振珊瑚</td>
+<td align="left">잔진의 산호</td>
+</tr>
+<tr>
+<td align="left">Shop Resonance Chain Dupe</td>
+<td align="left">Waveband (<code>360</code> Coral)</td>
+<td align="left">回音频段 / 共鸣链 (<code>360</code>珊瑚)</td>
+<td align="left">周波数帯 (<code>360</code>珊瑚)</td>
+<td align="left">울림의 주파수 대역 (<code>360</code>산호)</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<hr>
+<h2 id="1-what-overall-rate-综合概率-means">1. What "Overall Rate (<em>综合概率</em>)" Means</h2>
+<p><strong>Short answer: It is the inverse of the expected pulls per <code>5★</code> (or <code>4★</code>) over an infinite stream of pulls (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>→</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">T \to \infty</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord">∞</span></span></span></span>).</strong></p>
+<p>Because pulling resets your pity counter to <code>0</code> after every <code>5★</code>, each cycle is an independent renewal taking <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> pulls with expected value <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false">[</mo><mi>N</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">E[N]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mopen">[</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">]</span></span></span></span>. By the <strong>Elementary Renewal Theorem</strong>:</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Overall Rate (综合概率)</mtext><mo>=</mo><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>T</mi><mo>→</mo><mi mathvariant="normal">∞</mi></mrow></munder><mfrac><mrow><mtext>Total </mtext><mn>5</mn><mo>⋆</mo><mtext> obtained in </mtext><mi>T</mi><mtext> pulls</mtext></mrow><mi>T</mi></mfrac><mo>=</mo><mfrac><mn>1</mn><mrow><mi>E</mi><mo stretchy="false">[</mo><mi>N</mi><mo stretchy="false">]</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\text{Overall Rate (综合概率)} = \lim_{T \to \infty} \frac{\text{Total } 5\star \text{ obtained in } T \text{ pulls}}{T} = \frac{1}{E[N]}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">Overall Rate (</span><span class="mord cjk_fallback">综合概率</span><span class="mord">)</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.1158em;vertical-align:-0.7443em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-2.3557em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span><span class="mrel mtight">→</span><span class="mord mtight">∞</span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">lim</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7443em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">Total </span></span><span class="mord">5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋆</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord text"><span class="mord"> obtained in </span></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord text"><span class="mord"> pulls</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.2574em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mopen">[</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">]</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span>
+<ul>
+<li><strong>Kuro Games publishes:</strong> <code>0.8%</code> base <code>5★</code> rate, <strong><code>1.8%</code> overall <code>5★</code> rate</strong>, and <strong><code>12.0%</code> overall <code>4★</code> rate</strong> — without disclosing the exact soft-pity formula.</li>
+<li><strong>Exact empirical model gives:</strong> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false">[</mo><msub><mi>N</mi><mn>5</mn></msub><mo stretchy="false">]</mo><mo>=</mo><mn>54.1027</mn><mtext>  </mtext><mo>⟹</mo><mtext>  </mtext><mfrac><mn>1</mn><mn>54.1027</mn></mfrac><mo>=</mo><mrow><mn mathvariant="bold">1.8483</mn><mi mathvariant="bold">%</mi></mrow></mrow><annotation encoding="application/x-tex">E[N_5] = 54.1027 \implies \frac{1}{54.1027} = \mathbf{1.8483\%}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mopen">[</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">5</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">]</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6684em;vertical-align:-0.024em;"></span><span class="mord">54.1027</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⟹</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">54.1027</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord"><span class="mord mathbf">1.8483%</span></span></span></span></span> (rounded conservatively to <code>1.8%</code>), and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false">[</mo><msub><mi>N</mi><mn>4</mn></msub><mo stretchy="false">]</mo><mo>=</mo><mn>8.1927</mn><mtext>  </mtext><mo>⟹</mo><mtext>  </mtext><mrow><mn mathvariant="bold">12.2060</mn><mi mathvariant="bold">%</mi></mrow></mrow><annotation encoding="application/x-tex">E[N_4] = 8.1927 \implies \mathbf{12.2060\%}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mopen">[</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">]</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6684em;vertical-align:-0.024em;"></span><span class="mord">8.1927</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⟹</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord"><span class="mord mathbf">12.2060%</span></span></span></span></span> (rounded conservatively to <code>12.0%</code>).</li>
+</ul>
+<aside class="callout callout-note"><div class="callout-title">Note</div><div class="callout-body"><p><strong>Why <code>1.8%</code> proves soft pity exists:</strong> Without soft pity (flat <code>0.8%</code> for pulls <code>1–79</code>, <code>100%</code> at <code>80</code>), the exact mean would be <code>59.26</code> pulls (<code>1.688%</code>), which is strictly below the published <code>1.8%</code> overall rate. Soft pity is mathematically required to reach <code>≥ 1.8%</code>.</p>
+</div></aside>
+<hr>
+<h2 id="2-per-pull-5-convene-curve--5-overrides-4">2. Per-Pull <code>5★</code> Convene Curve &#x26; <code>5★</code> Overrides <code>4★</code></h2>
+<p>All non-beginner Convene (<em>唤取</em>) banners in <em>Wuthering Waves (鸣潮)</em> share the same 3-stage piecewise soft-pity curve (post-1.0, empirically reverse-engineered by OneBST from ~15M WuWaTracker pulls).</p>
+<figure class="themed-chart">
+  <img class="chart-img chart-dark" src="/gacha-lens/pr-preview/pr-9/docs-assets/wuwa/convene-pity-curve-dark.svg" alt="Wuthering Waves 5-Star Convene Per-Pull Probability Curve" loading="lazy" decoding="async">
+  <img class="chart-img chart-light" src="/gacha-lens/pr-preview/pr-9/docs-assets/wuwa/convene-pity-curve-light.svg" alt="Wuthering Waves 5-Star Convene Per-Pull Probability Curve" loading="lazy" decoding="async">
+</figure>
+<h3 id="21-piecewise-per-pull-hazard-function-h_5k">2.1 Piecewise Per-Pull Hazard Function <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>5</mn></msub><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">h_5(k)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">5</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">)</span></span></span></span></h3>
+<p>Let <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>∈</mo><mo stretchy="false">{</mo><mn>1</mn><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><mn>79</mn><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">k \in \{1, \dots, 79\}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7335em;vertical-align:-0.0391em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">79</span><span class="mclose">}</span></span></span></span> be the pull index since the last <code>5★</code>:</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>h</mi><mn>5</mn></msub><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mn>5</mn><mo>⋆</mo><mtext> on pull </mtext><mi>k</mi><mo>∣</mo><mtext>no </mtext><mn>5</mn><mo>⋆</mo><mtext> in pulls </mtext><mn>1</mn><mo>…</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true">{</mo><mtable rowspacing="0.36em" columnalign="left left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0.008</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>1</mn><mo>≤</mo><mi>k</mi><mo>≤</mo><mn>65</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>0.008</mn><mo>+</mo><mn>0.04</mn><mtext> </mtext><mo stretchy="false">(</mo><mi>k</mi><mo>−</mo><mn>65</mn><mo stretchy="false">)</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>66</mn><mo>≤</mo><mi>k</mi><mo>≤</mo><mn>70</mn><mspace width="1em"></mspace><mo stretchy="false">(</mo><mo>+</mo><mn>4</mn><mi mathvariant="normal">%</mi><mi mathvariant="normal">/</mi><mtext>pull</mtext><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>0.208</mn><mo>+</mo><mn>0.08</mn><mtext> </mtext><mo stretchy="false">(</mo><mi>k</mi><mo>−</mo><mn>70</mn><mo stretchy="false">)</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>71</mn><mo>≤</mo><mi>k</mi><mo>≤</mo><mn>75</mn><mspace width="1em"></mspace><mo stretchy="false">(</mo><mo>+</mo><mn>8</mn><mi mathvariant="normal">%</mi><mi mathvariant="normal">/</mi><mtext>pull</mtext><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>0.608</mn><mo>+</mo><mn>0.10</mn><mtext> </mtext><mo stretchy="false">(</mo><mi>k</mi><mo>−</mo><mn>75</mn><mo stretchy="false">)</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>76</mn><mo>≤</mo><mi>k</mi><mo>≤</mo><mn>78</mn><mspace width="1em"></mspace><mo stretchy="false">(</mo><mo>+</mo><mn>10</mn><mi mathvariant="normal">%</mi><mi mathvariant="normal">/</mi><mtext>pull</mtext><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1.00</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>k</mi><mo>=</mo><mn>79</mn><mspace width="1em"></mspace><mo stretchy="false">(</mo><mtext>clips </mtext><mn>100.8</mn><mi mathvariant="normal">%</mi><mo>→</mo><mn>100</mn><mi mathvariant="normal">%</mi><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">h_5(k) = P(5\star \text{ on pull } k \mid \text{no } 5\star \text{ in pulls } 1 \dots k-1) =
+\begin{cases}
+0.008 &#x26; 1 \le k \le 65 \\
+0.008 + 0.04\,(k - 65) &#x26; 66 \le k \le 70 \quad (+4\%/\text{pull}) \\
+0.208 + 0.08\,(k - 70) &#x26; 71 \le k \le 75 \quad (+8\%/\text{pull}) \\
+0.608 + 0.10\,(k - 75) &#x26; 76 \le k \le 78 \quad (+10\%/\text{pull}) \\
+1.00 &#x26; k = 79 \quad (\text{clips } 100.8\% \to 100\%)
+\end{cases}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">5</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord">5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋆</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord"> on pull </span></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord text"><span class="mord">no </span></span><span class="mord">5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋆</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord"> in pulls </span></span><span class="mord">1</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:7.2em;vertical-align:-3.35em;"></span><span class="minner"><span class="mopen"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:3.85em;"><span style="top:-1.366em;"><span class="pstrut" style="height:3.816em;"></span><span class="delimsizinginner delim-size4"><span>⎩</span></span></span><span style="top:-1.358em;"><span class="pstrut" style="height:3.816em;"></span><span style="height:1.816em;width:0.8889em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.8889em" height="1.816em" style="width:0.8889em" viewBox="0 0 888.89 1816" preserveAspectRatio="xMinYMin"><path d="M384 0 H504 V1816 H384z M384 0 H504 V1816 H384z"></path></svg></span></span><span style="top:-3.816em;"><span class="pstrut" style="height:3.816em;"></span><span class="delimsizinginner delim-size4"><span>⎨</span></span></span><span style="top:-4.958em;"><span class="pstrut" style="height:3.816em;"></span><span style="height:1.816em;width:0.8889em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.8889em" height="1.816em" style="width:0.8889em" viewBox="0 0 888.89 1816" preserveAspectRatio="xMinYMin"><path d="M384 0 H504 V1816 H384z M384 0 H504 V1816 H384z"></path></svg></span></span><span style="top:-6.766em;"><span class="pstrut" style="height:3.816em;"></span><span class="delimsizinginner delim-size4"><span>⎧</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:3.35em;"><span></span></span></span></span></span></span><span class="mord"><span class="mtable"><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:3.85em;"><span style="top:-5.85em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">0.008</span></span></span><span style="top:-4.41em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">0.008</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">0.04</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">65</span><span class="mclose">)</span></span></span><span style="top:-2.97em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">0.208</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">0.08</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">70</span><span class="mclose">)</span></span></span><span style="top:-1.53em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">0.608</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">0.10</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">75</span><span class="mclose">)</span></span></span><span style="top:-0.09em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">1.00</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:3.35em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:1em;"></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:3.85em;"><span style="top:-5.85em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">65</span></span></span><span style="top:-4.41em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">66</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">70</span><span class="mspace" style="margin-right:1em;"></span><span class="mopen">(</span><span class="mord">+</span><span class="mord">4%/</span><span class="mord text"><span class="mord">pull</span></span><span class="mclose">)</span></span></span><span style="top:-2.97em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">71</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">75</span><span class="mspace" style="margin-right:1em;"></span><span class="mopen">(</span><span class="mord">+</span><span class="mord">8%/</span><span class="mord text"><span class="mord">pull</span></span><span class="mclose">)</span></span></span><span style="top:-1.53em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">76</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">78</span><span class="mspace" style="margin-right:1em;"></span><span class="mopen">(</span><span class="mord">+</span><span class="mord">10%/</span><span class="mord text"><span class="mord">pull</span></span><span class="mclose">)</span></span></span><span style="top:-0.09em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">79</span><span class="mspace" style="margin-right:1em;"></span><span class="mopen">(</span><span class="mord text"><span class="mord">clips </span></span><span class="mord">100.8%</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">100%</span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:3.35em;"><span></span></span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span>
+<ul>
+<li><strong>Why the effective hard cap is pull <code>79</code> (not <code>80</code>):</strong> Starting at <code>60.8%</code> on pull <code>75</code> and adding <code>+10%</code>/pull yields <code>70.8%</code> (<code>76</code>), <code>80.8%</code> (<code>77</code>), <code>90.8%</code> (<code>78</code>), and <code>100.8% → 100%</code> on pull <code>79</code>. Post-1.0 empirical logs show <code>5★</code> drops ending at pull <code>79</code> (no valid <code>80</code> hits).</li>
+<li><strong>Panel B (Where hits actually land):</strong> <strong><code>40.7%</code></strong> of <code>5★</code> hits occur early (<code>≤ 65</code>). The soft-pity wave peaks at <strong>pull <code>71</code></strong> (<strong>Mode: <code>8.52%</code></strong>) with <strong>Median: pull <code>68</code></strong> (<code>55.1%</code> cumulative). Reaching pull <code>79</code> occurs only <strong><code>0.0070%</code></strong> of the time (<strong>1 in 14,253</strong>).</li>
+</ul>
+<details>
+<summary><strong>Click to expand Full Soft-Pity Pull-by-Pull Table (k = 65..79)</strong></summary>
+<p><em>(Pulls <code>1–64</code> stay flat at <code>0.8%</code> per pull, accumulating to <code>40.67%</code> by pull <code>65</code>.)</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="center">Pull <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></th>
+<th align="center">Ramp Stage</th>
+<th align="center">Per-Pull Chance <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>5</mn></msub><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">h_5(k)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">5</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">)</span></span></span></span></th>
+<th align="center">Exact Hit PMF <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>N</mi><mo>=</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(N=k)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">)</span></span></span></span></th>
+<th align="center">Cumulative <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>N</mi><mo>≤</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(N \le k)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">)</span></span></span></span></th>
+<th align="center">Still Dry <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>N</mi><mo>></mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(N > k)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">)</span></span></span></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">65</td>
+<td align="center">Base</td>
+<td align="center"><code>0.8%</code></td>
+<td align="center"><code>0.4785%</code></td>
+<td align="center"><code>40.67%</code></td>
+<td align="center"><code>59.3279%</code></td>
+</tr>
+<tr>
+<td align="center">66</td>
+<td align="center">Stage 1 (<code>+4%</code>)</td>
+<td align="center"><code>4.8%</code></td>
+<td align="center"><code>2.8477%</code></td>
+<td align="center"><code>43.52%</code></td>
+<td align="center"><code>56.4801%</code></td>
+</tr>
+<tr>
+<td align="center">67</td>
+<td align="center">Stage 1 (<code>+4%</code>)</td>
+<td align="center"><code>8.8%</code></td>
+<td align="center"><code>4.9703%</code></td>
+<td align="center"><code>48.49%</code></td>
+<td align="center"><code>51.5099%</code></td>
+</tr>
+<tr>
+<td align="center">68</td>
+<td align="center">Stage 1 (<code>+4%</code>)</td>
+<td align="center"><code>12.8%</code></td>
+<td align="center"><code>6.5933%</code></td>
+<td align="center"><strong><code>55.08%</code></strong> <em>(Median)</em></td>
+<td align="center"><code>44.9166%</code></td>
+</tr>
+<tr>
+<td align="center">69</td>
+<td align="center">Stage 1 (<code>+4%</code>)</td>
+<td align="center"><code>16.8%</code></td>
+<td align="center"><code>7.5460%</code></td>
+<td align="center"><code>62.63%</code></td>
+<td align="center"><code>37.3706%</code></td>
+</tr>
+<tr>
+<td align="center">70</td>
+<td align="center">Stage 1 (<code>+4%</code>)</td>
+<td align="center"><code>20.8%</code></td>
+<td align="center"><code>7.7731%</code></td>
+<td align="center"><code>70.40%</code></td>
+<td align="center"><code>29.5975%</code></td>
+</tr>
+<tr>
+<td align="center">71</td>
+<td align="center">Stage 2 (<code>+8%</code>)</td>
+<td align="center"><code>28.8%</code></td>
+<td align="center"><strong><code>8.5241%</code></strong> <em>(Mode)</em></td>
+<td align="center"><code>78.93%</code></td>
+<td align="center"><code>21.0734%</code></td>
+</tr>
+<tr>
+<td align="center">72</td>
+<td align="center">Stage 2 (<code>+8%</code>)</td>
+<td align="center"><code>36.8%</code></td>
+<td align="center"><code>7.7550%</code></td>
+<td align="center"><code>86.68%</code></td>
+<td align="center"><code>13.3184%</code></td>
+</tr>
+<tr>
+<td align="center">73</td>
+<td align="center">Stage 2 (<code>+8%</code>)</td>
+<td align="center"><code>44.8%</code></td>
+<td align="center"><code>5.9666%</code></td>
+<td align="center"><code>92.65%</code></td>
+<td align="center"><code>7.3518%</code></td>
+</tr>
+<tr>
+<td align="center">74</td>
+<td align="center">Stage 2 (<code>+8%</code>)</td>
+<td align="center"><code>52.8%</code></td>
+<td align="center"><code>3.8817%</code></td>
+<td align="center"><code>96.53%</code></td>
+<td align="center"><code>3.4700%</code></td>
+</tr>
+<tr>
+<td align="center">75</td>
+<td align="center">Stage 2 (<code>+8%</code>)</td>
+<td align="center"><code>60.8%</code></td>
+<td align="center"><code>2.1098%</code></td>
+<td align="center"><code>98.64%</code></td>
+<td align="center"><code>1.3603%</code></td>
+</tr>
+<tr>
+<td align="center">76</td>
+<td align="center">Stage 3 (<code>+10%</code>)</td>
+<td align="center"><code>70.8%</code></td>
+<td align="center"><code>0.9631%</code></td>
+<td align="center"><code>99.60%</code></td>
+<td align="center"><code>0.3972%</code></td>
+</tr>
+<tr>
+<td align="center">77</td>
+<td align="center">Stage 3 (<code>+10%</code>)</td>
+<td align="center"><code>80.8%</code></td>
+<td align="center"><code>0.3209%</code></td>
+<td align="center"><code>99.92%</code></td>
+<td align="center"><code>0.0763%</code></td>
+</tr>
+<tr>
+<td align="center">78</td>
+<td align="center">Stage 3 (<code>+10%</code>)</td>
+<td align="center"><code>90.8%</code></td>
+<td align="center"><code>0.0692%</code></td>
+<td align="center"><code>99.99%</code></td>
+<td align="center"><code>0.0070%</code></td>
+</tr>
+<tr>
+<td align="center">79</td>
+<td align="center">Hard Cap</td>
+<td align="center"><code>100.0%</code></td>
+<td align="center"><code>0.0070%</code> <em>(1 in 14,253)</em></td>
+<td align="center"><code>100.00%</code></td>
+<td align="center"><code>0.0000%</code></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="22-post-10-5-overrides-4-priority--zero-4-soft-pity">2.2 Post-1.0 <code>5★</code> Overrides <code>4★</code> Priority &#x26; Zero <code>4★</code> Soft Pity</h3>
+<ul>
+<li><strong>Flat <code>6.0%</code> <code>4★</code> rate — NO <code>4★</code> soft pity (not even on pull <code>9</code>):</strong> Unlike <em>Genshin Impact</em> (where <code>4★</code> rate jumps from <code>5.1%</code> to <code>56.1%</code> on pull <code>9</code>), WuWa keeps a <strong>flat <code>6.0%</code> <code>4★</code> rate across pulls <code>1–9</code></strong> and jumps straight to <strong><code>100%</code> on pull <code>10</code></strong> (<code>p4 = 9</code>). Across <code>8.65M</code> <code>4★</code> drops (<code>WuWaTracker</code> + <code>TrackMyPulls</code>), pull <code>9</code> shows zero spike (<code>6.32%</code> / <code>6.45%</code> conditional rate) and <strong><code>53.6%</code></strong> of all <code>4★</code> drops land directly on pull <code>10</code>.</li>
+<li><strong>Priority (changed after v1.0):</strong> <code>5★</code> takes strict priority over <code>4★</code>, and <strong>obtaining a <code>5★</code> resets the <code>4★</code> counter (<code>p4 → 0</code>)</strong>. Because <code>5★</code> hits interrupt and censor later <code>4★</code> pulls before pull <code>10</code>, naive tracker <code>4★</code> conditional hazards slope <em>downward</em> from <strong><code>7.04%</code> (<code>k=1</code>) to <code>6.32%</code> (<code>k=9</code>)</strong> — matching our exact 2D Markov prediction (<code>6.91% → 6.23%</code>; see <a href="#5-backing-evidence--empirical-audit">§5</a>).</li>
+<li><strong>Exact stationary check (790-state 2D Markov chain):</strong>
+<ul>
+<li><code>5★</code>: <strong><code>1.8483%</code></strong> (<code>1</code> every <code>54.10</code> pulls) — published <code>1.8%</code></li>
+<li><code>4★</code>: <strong><code>12.2060%</code></strong> (<code>1</code> every <code>8.19</code> pulls) — published <code>12.0%</code></li>
+<li><code>3★</code>: <strong><code>85.9457%</code></strong></li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="3-featured-resonator--weapon-banner-mechanics">3. Featured Resonator &#x26; Weapon Banner Mechanics</h2>
+<ul>
+<li><strong>Featured Resonator Convene (<em>角色活动唤取</em>):</strong>
+<ul>
+<li><code>50/50</code> on the first <code>5★</code>; losing guarantees the next <code>5★</code> is the featured Resonator.</li>
+<li>Both pity count (<code>0–78</code>) and guarantee status <strong>carry over indefinitely</strong> across Featured Resonator banners.</li>
+<li>Expected <code>5★</code> drops per featured Resonator = <code>1.50</code> (<code>0.50</code> off-rate + <code>1.00</code> featured) → <strong><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false">[</mo><mtext>Featured </mtext><mn>5</mn><mo>⋆</mo><mo stretchy="false">]</mo><mo>=</mo><mn>1.5</mn><mo>×</mo><mn>54.1027</mn><mo>=</mo><mrow><mn mathvariant="bold">81.15</mn><mtext> pulls</mtext></mrow></mrow><annotation encoding="application/x-tex">E[\text{Featured } 5\star] = 1.5 \times 54.1027 = \mathbf{81.15\text{ pulls}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mopen">[</span><span class="mord text"><span class="mord">Featured </span></span><span class="mord">5</span><span class="mord">⋆</span><span class="mclose">]</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1.5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">54.1027</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathbf">81.15</span><span class="mord text"><span class="mord"> pulls</span></span></span></span></span></span></strong>, worst-case cap = <code>158</code> pulls (<code>2 × 79</code>).</li>
+</ul>
+</li>
+<li><strong>Featured Weapon Convene (<em>武器活动唤取</em>):</strong>
+<ul>
+<li><strong><code>100%</code> guaranteed featured <code>5★</code> weapon</strong> (no <code>50/50</code> loss). Pity carries over across Featured Weapon banners.</li>
+<li><strong><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false">[</mo><mtext>Featured </mtext><mn>5</mn><mo>⋆</mo><mtext> Weapon</mtext><mo stretchy="false">]</mo><mo>=</mo><mrow><mn mathvariant="bold">54.10</mn><mtext> pulls</mtext></mrow></mrow><annotation encoding="application/x-tex">E[\text{Featured } 5\star \text{ Weapon}] = \mathbf{54.10\text{ pulls}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mopen">[</span><span class="mord text"><span class="mord">Featured </span></span><span class="mord">5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋆</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord"> Weapon</span></span><span class="mclose">]</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathbf">54.10</span><span class="mord text"><span class="mord"> pulls</span></span></span></span></span></span></strong>, worst-case cap = <code>79</code> pulls.</li>
+</ul>
+</li>
+<li><strong>Shared <em>Astrite (星声)</em> Economy (No Cross-Banner Exchange Friction):</strong>
+<ul>
+<li>Both Resonator and Weapon banners pull directly from the same <em>Astrite (星声)</em> (<code>160</code>/pull) pool (<code>Radiant Tide / 浮金波纹</code> and <code>Forging Tide / 铸潮波纹</code> are 1:1 in cost). There is no separate character-to-weapon currency bottleneck.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="4-side-outputs--afterglow-coral-余波珊瑚-waveband-math">4. Side Outputs &#x26; <em>Afterglow Coral (余波珊瑚)</em> Waveband Math</h2>
+<p>Convene pulls generate two coral currencies — <strong>neither is modeled as a per-pull tide rebate</strong>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">Currency (EN / 中文)</th>
+<th align="left">Drop Rules (Official In-Game Spec)</th>
+<th align="left">Role in Pull Math</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Afterglow Coral (<em>余波珊瑚</em>)</strong></td>
+<td align="left"><strong><code>5★</code> Resonator:</strong> <code>15</code> (copies 1–7, incl. 1st copy) → <code>40</code> (8th+); <strong>plus <code>+30</code> on any 50/50 loss</strong> (<code>45</code> total, or <code>70</code> if standard <code>5★</code> is S6).<br><strong><code>4★</code> Resonator:</strong> <code>3</code> (copies 1–7) → <code>8</code> (8th+, post-S6).<br><strong><code>5★</code> Weapon:</strong> <code>15</code> · <strong><code>4★</code> Weapon:</strong> <code>3</code> <em>(always; no 50/50 bonus)</em>.</td>
+<td align="left"><strong>Saved for Resonance Chain <em>Wavebands (回音频段)</em> — NOT counted as a pull rebate.</strong> One Waveband costs <code>360</code> coral (<code>= 45</code> pulls at <code>8</code>/Tide vs. <code>81.15</code> avg pulls on banner, limit <code>2</code> per featured <code>5★</code> = <code>720</code> coral).</td>
+</tr>
+<tr>
+<td align="left"><strong>Oscillated Coral (<em>残振珊瑚</em>)</strong></td>
+<td align="left"><strong><code>3★</code> Weapon:</strong> <code>15</code> per pull (<code>85.95%</code> of all pulls).</td>
+<td align="left"><strong>Excluded from per-pull math.</strong> Capped per patch (<code>7</code> Radiant + <code>7</code> Forging + <code>7</code> Lustrous = <code>1,470</code>/patch) — saturated in active play, so treated as fixed per-patch free income.</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="themed-chart">
+  <img class="chart-img chart-dark" src="/gacha-lens/pr-preview/pr-9/docs-assets/wuwa/afterglow-coral-s4-dist-dark.svg" alt="Wuthering Waves Afterglow Coral and 4+1 to 6+1 Distribution" loading="lazy" decoding="async">
+  <img class="chart-img chart-light" src="/gacha-lens/pr-preview/pr-9/docs-assets/wuwa/afterglow-coral-s4-dist-light.svg" alt="Wuthering Waves Afterglow Coral and 4+1 to 6+1 Distribution" loading="lazy" decoding="async">
+</figure>
+<h3 id="41-pulls-needed-for-1-waveband-360--2-wavebands-720">4.1 Pulls Needed for 1 Waveband (<code>360</code>) &#x26; 2 Wavebands (<code>720</code>)</h3>
+<p>Exact 1,000,000-trial post-1.0 2D Markov simulation (start pity <code>0</code>, <code>50/50</code>, empirically verified <strong><code>50/50</code> off-rate <code>4★</code> Resonator vs. Weapon category split</strong> → <strong><code>5/6</code></strong> <code>4★</code> Resonators on Character banners, <strong><code>1/6</code></strong> on Weapon banners; see <a href="#5-backing-evidence--empirical-audit">§5</a>):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">Account Tier / Banner</th>
+<th align="center">Mean Coral / Pull</th>
+<th align="center"><strong>1 Chain (<code>360</code>)</strong> Mean <em>(90% CI)</em></th>
+<th align="center"><strong>2 Chains (<code>720</code>)</strong> Mean ± SD</th>
+<th align="center"><strong>2 Chains (<code>720</code>)</strong> Median</th>
+<th align="center"><strong>80% CI</strong> <em>(P10–P90)</em></th>
+<th align="center"><strong>90% CI</strong> <em>(P5–P95)</em></th>
+<th align="center"><strong>95% CI</strong> <em>(P2.5–P97.5)</em></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Veteran</strong> <em>(all <code>4★</code> S6, std <code>5★</code> &#x3C; S6)</em></td>
+<td align="center"><strong><code>1.34</code></strong></td>
+<td align="center"><code>277</code> <em>(231–322)</em></td>
+<td align="center"><strong><code>546.0 ± 37.9</code></strong></td>
+<td align="center"><code>546</code></td>
+<td align="center"><code>498 – 594</code></td>
+<td align="center"><strong><code>484 – 608</code></strong></td>
+<td align="center"><code>471 – 620</code></td>
+</tr>
+<tr>
+<td align="left"><strong>Whale</strong> <em>(all <code>4★</code> &#x26; all std <code>5★</code> S6)</em></td>
+<td align="center"><strong><code>1.49</code></strong></td>
+<td align="center"><code>249</code> <em>(197–304)</em></td>
+<td align="center"><strong><code>490.9 ± 45.9</code></strong></td>
+<td align="center"><code>490</code></td>
+<td align="center"><code>432 – 550</code></td>
+<td align="center"><strong><code>416 – 568</code></strong></td>
+<td align="center"><code>403 – 583</code></td>
+</tr>
+<tr>
+<td align="left"><strong>Mid</strong> <em>(only 3 featured <code>4★</code> S6)</em></td>
+<td align="center"><code>1.24</code></td>
+<td align="center"><code>300</code> <em>(250–349)</em></td>
+<td align="center"><code>591.0 ± 41.1</code></td>
+<td align="center"><code>591</code></td>
+<td align="center"><code>538 – 643</code></td>
+<td align="center"><code>523 – 658</code></td>
+<td align="center"><code>510 – 671</code></td>
+</tr>
+<tr>
+<td align="left"><strong>New</strong> <em>(no S6 <code>4★</code> or std <code>5★</code>)</em></td>
+<td align="center"><code>0.83</code></td>
+<td align="center"><code>444</code> <em>(363–523)</em></td>
+<td align="center"><code>879.0 ± 66.9</code></td>
+<td align="center"><code>879</code></td>
+<td align="center"><code>793 – 964</code></td>
+<td align="center"><code>768 – 988</code></td>
+<td align="center"><code>747 – 1,009</code></td>
+</tr>
+<tr>
+<td align="left"><strong>Weapon Convene</strong> <em>(all <code>4★</code> S6)</em></td>
+<td align="center"><code>0.75</code></td>
+<td align="center"><code>493</code> <em>(435–548)</em></td>
+<td align="center"><code>975.7 ± 47.9</code></td>
+<td align="center"><code>976</code></td>
+<td align="center"><code>914 – 1,037</code></td>
+<td align="center"><code>896 – 1,053</code></td>
+<td align="center"><code>880 – 1,068</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="42-testing-the-41-s4r1--buy-2-chains--61-s6r1-hypothesis">4.2 Testing the "<code>4+1</code> (<code>S4R1</code>) → Buy 2 Chains → <code>6+1</code> (<code>S6R1</code>)" Hypothesis</h3>
+<aside class="callout callout-important"><div class="callout-title">Important</div><div class="callout-body"><p><strong>Verdict: Still disproved on average starting from <code>0</code> coral — even with the signature weapon (<code>4+1</code>) and verified <code>50/50</code> off-rate <code>4★</code> split, pulling <code>4+1</code> falls short of <code>720</code> coral <code>86.3%</code> of the time for a Veteran (and <code>69.0%</code> even for a Whale).</strong></p>
+<ul>
+<li>Pulling <strong><code>4+1</code></strong> (<code>5</code> featured Resonators + <code>1</code> signature weapon) averages <strong><code>459.9</code> pulls</strong> (<code>90% CI: 311–610</code>), yielding <strong><code>582.8 ± 122.6</code> <em>Afterglow Coral</em></strong> (<code>90% CI: 383–788</code>) — an average shortfall of <strong><code>~139</code> coral</strong> at median (<code>R1</code> weapon pulls only add <code>~40</code> coral because <code>5/6</code> of weapon-banner <code>4★</code>s are <code>4★</code> weapons giving <code>3</code> coral, with no <code>+30</code> 50/50-loss bonus).</li>
+<li><strong>When <code>4+1 → 6+1</code> <em>does</em> self-fund:</strong> Losing 50/50s adds both <code>~54</code> pulls of <code>4★</code> coral and <code>+45</code> (<code>+70</code> Whale) <code>5★</code> coral (<code>~+93</code> coral/loss). You hit <code>≥ 720</code> coral mainly when you <strong>lose 4–5 of your 50/50s</strong> (<code>52.1%</code> / <code>88.9%</code> Veteran; <code>91.7%</code> / <code>99.8%</code> Whale).</li>
+<li><strong>Practical rule:</strong> Starting from <code>0</code> coral, reaching <code>6+1</code> optimally (buying 1 chain + pulling <code>5+1</code> when coral &#x3C; <code>720</code>, or buying 2 chains on unlucky runs) averages <strong><code>518.7</code> pulls</strong> (<code>90% CI: 379–623</code>). Or if you enter the banner with <strong><code>~139</code> pre-saved coral</strong> (median; <code>295</code> coral for 90% confidence), pulling <code>4+1</code> lands cleanly at <code>6+1</code>.</li>
+</ul>
+</div></aside>
+<details>
+<summary><strong>Click to expand Full 4+1 → 6+1 Distribution, Pre-Saved Coral Buffer &#x26; 50/50-Loss Breakdown</strong></summary>
+<h4 id="coral-earned-by-41-s4r1-5-featured-chars--1-sig-weapon-start-pity-0-5050-0-coral">Coral Earned by <code>4+1</code> (<code>S4R1</code>: <code>5</code> Featured Chars + <code>1</code> Sig Weapon, Start Pity <code>0</code>, <code>50/50</code>, <code>0</code> Coral)</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">Account Tier</th>
+<th align="center"><code>4+1</code> Pulls <em>(90% CI)</em></th>
+<th align="center">Coral Mean ± SD</th>
+<th align="center">Coral <strong>90% CI</strong> <em>(95% CI)</em></th>
+<th align="center"><strong><code>P(≥ 720)</code></strong> <em>(instant <code>6+1</code>)</em></th>
+<th align="center"><strong><code>P(360–719)</code></strong> <em>(<code>5+1</code> only)</em></th>
+<th align="center"><strong>Pre-Saved Coral Needed</strong> <em>Med (P90)</em></th>
+<th align="center"><strong>Optimal <code>6+1</code> Pulls</strong> <em>(90% CI)</em></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Veteran</strong> <em>(all <code>4★</code> S6, std <code>5★</code> &#x3C; S6)</em></td>
+<td align="center"><code>459.9</code> <em>(311–610)</em></td>
+<td align="center"><strong><code>582.8 ± 122.6</code></strong></td>
+<td align="center"><strong><code>383 – 788</code></strong> <em>(349–825)</em></td>
+<td align="center"><strong><code>13.73%</code></strong></td>
+<td align="center"><code>83.16%</code></td>
+<td align="center"><strong><code>139</code></strong> <em>(295)</em></td>
+<td align="center"><strong><code>518.7</code></strong> <em>(379–623)</em></td>
+</tr>
+<tr>
+<td align="left"><strong>Whale</strong> <em>(all <code>4★</code> + all std <code>5★</code> S6)</em></td>
+<td align="center"><code>459.8</code> <em>(311–610)</em></td>
+<td align="center"><strong><code>645.1 ± 146.8</code></strong></td>
+<td align="center"><strong><code>406 – 891</code></strong> <em>(364–934)</em></td>
+<td align="center"><strong><code>30.99%</code></strong></td>
+<td align="center"><code>66.72%</code></td>
+<td align="center"><strong><code>77</code></strong> <em>(265)</em></td>
+<td align="center"><strong><code>502.6</code></strong> <em>(378–612)</em></td>
+</tr>
+<tr>
+<td align="left"><strong>Mid</strong> <em>(only 3 featured <code>4★</code> S6)</em></td>
+<td align="center"><code>459.9</code> <em>(311–610)</em></td>
+<td align="center"><code>535.5 ± 113.0</code></td>
+<td align="center"><code>352 – 725</code> <em>(320–759)</em></td>
+<td align="center"><code>5.48%</code></td>
+<td align="center"><code>88.67%</code></td>
+<td align="center"><code>186</code> <em>(330)</em></td>
+<td align="center"><code>529.6</code> <em>(380–647)</em></td>
+</tr>
+<tr>
+<td align="left"><strong>New</strong> <em>(no S6 <code>4★</code> or std <code>5★</code>)</em></td>
+<td align="center"><code>459.9</code> <em>(311–610)</em></td>
+<td align="center"><code>370.9 ± 77.9</code></td>
+<td align="center"><code>243 – 501</code> <em>(219–522)</em></td>
+<td align="center"><code>0.00%</code></td>
+<td align="center"><code>55.52%</code></td>
+<td align="center"><code>351</code> <em>(450)</em></td>
+<td align="center"><code>549.9</code> <em>(417–704)</em></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>(Without the signature weapon — pure <code>S4</code> (<code>4+0</code>) — Veteran averages <code>405.8</code> pulls and <code>542.2 ± 121.8</code> coral, with <code>P(≥ 720) = 7.66%</code> and optimal S6 = <code>472.3</code> pulls.)</em></p>
+<h4 id="breakdown-by-number-of-5050-losses-during-41-s4r1">Breakdown by Number of 50/50 Losses During <code>4+1</code> (<code>S4R1</code>)</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="center">50/50 Losses</th>
+<th align="center">Probability</th>
+<th align="center">Avg Pulls to <code>4+1</code></th>
+<th align="center">Veteran Avg Coral</th>
+<th align="center">Veteran <code>P(≥ 720)</code></th>
+<th align="center">Whale Avg Coral</th>
+<th align="center">Whale <code>P(≥ 720)</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center"><code>0</code> losses</td>
+<td align="center"><code>3.11%</code></td>
+<td align="center"><code>325.0</code></td>
+<td align="center"><code>352.2</code></td>
+<td align="center"><code>0.00%</code></td>
+<td align="center"><code>352.5</code></td>
+<td align="center"><code>0.00%</code></td>
+</tr>
+<tr>
+<td align="center"><code>1</code> loss</td>
+<td align="center"><code>15.66%</code></td>
+<td align="center"><code>378.5</code></td>
+<td align="center"><code>444.1</code></td>
+<td align="center"><code>0.00%</code></td>
+<td align="center"><code>469.2</code></td>
+<td align="center"><code>0.00%</code></td>
+</tr>
+<tr>
+<td align="center"><code>2</code> losses</td>
+<td align="center"><code>31.21%</code></td>
+<td align="center"><code>432.9</code></td>
+<td align="center"><code>536.7</code></td>
+<td align="center"><code>0.03%</code></td>
+<td align="center"><code>586.6</code></td>
+<td align="center"><code>1.19%</code></td>
+</tr>
+<tr>
+<td align="center"><code>3</code> losses</td>
+<td align="center"><code>31.20%</code></td>
+<td align="center"><code>487.0</code></td>
+<td align="center"><code>629.0</code></td>
+<td align="center"><code>8.91%</code></td>
+<td align="center"><code>703.9</code></td>
+<td align="center"><code>42.26%</code></td>
+</tr>
+<tr>
+<td align="center"><code>4</code> losses</td>
+<td align="center"><code>15.70%</code></td>
+<td align="center"><code>540.8</code></td>
+<td align="center"><strong><code>721.1</code></strong></td>
+<td align="center"><strong><code>52.05%</code></strong></td>
+<td align="center"><strong><code>821.2</code></strong></td>
+<td align="center"><strong><code>91.67%</code></strong></td>
+</tr>
+<tr>
+<td align="center"><code>5</code> losses</td>
+<td align="center"><code>3.11%</code></td>
+<td align="center"><code>595.6</code></td>
+<td align="center"><strong><code>814.0</code></strong></td>
+<td align="center"><strong><code>88.90%</code></strong></td>
+<td align="center"><strong><code>939.2</code></strong></td>
+<td align="center"><strong><code>99.77%</code></strong></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<hr>
+<h2 id="5-backing-evidence--empirical-audit">5. Backing Evidence &#x26; Empirical Audit</h2>
+<p>Every core parameter above was independently audited against <strong><code>79,555,026</code> live limited pulls</strong> (<code>82.03M</code> incl. Standard) across two global trackers (<code>WuWaTracker</code>: <code>68,976,369</code> pulls across 4 Featured Resonator + 4 Weapon banners; <code>TrackMyPulls</code>: <code>10,578,657</code> limited pulls across all 45 phases through Dec 2026):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">Metric</th>
+<th align="center">Theoretical Model (Post-1.0)</th>
+<th align="center">Observed (<code>79.56M</code> Limited Pulls)</th>
+<th align="left">Audit Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>5★</code> Overall Rate (<em>综合概率</em>)</td>
+<td align="center"><strong><code>1.848%</code></strong> (<code>54.10</code> pulls)</td>
+<td align="center"><strong><code>1.840%</code></strong> (<code>1.877%</code> WT Char / <code>1.747%</code> WT Wpn / <code>1.881%</code> TMP Char)</td>
+<td align="left"><strong>Confirmed</strong> <em>(published <code>1.8%</code>)</em></td>
+</tr>
+<tr>
+<td align="left"><code>4★</code> Overall Rate (<em>综合概率</em>)</td>
+<td align="center"><strong><code>12.206%</code></strong> (<code>8.19</code> pulls)</td>
+<td align="center"><strong><code>12.126%</code></strong> (<code>12.13%</code> WT / <code>12.24%</code> TMP Char / <code>12.39%</code> TMP Wpn)</td>
+<td align="left"><strong>Confirmed</strong> <em>(published <code>12.0%</code>)</em></td>
+</tr>
+<tr>
+<td align="left"><code>5★</code> Soft-Pity Curve (<code>k = 66–79</code>)</td>
+<td align="center"><code>+4%</code> (<code>66–70</code>), <code>+8%</code> (<code>71–75</code>), <code>+10%</code> (<code>76–78</code>), <code>100%</code> (<code>79</code>)</td>
+<td align="center">Exact kink at <code>71</code> (<code>28.81%</code> Char / <code>28.51%</code> Wpn); <code>h(76) = 71.47%</code> on clean pools</td>
+<td align="left"><strong>Confirmed</strong> on both Char &#x26; Weapon</td>
+</tr>
+<tr>
+<td align="left"><code>4★</code> Soft Pity &#x26; <code>5★ > 4★</code> Reset</td>
+<td align="center">Flat <code>6.0%</code> (<code>1–9</code>), <code>100%</code> (<code>10</code>); <code>5★</code> resets <code>p4 → 0</code></td>
+<td align="center">Zero pull-9 boost (<code>6.32%</code> WT / <code>6.45%</code> TMP); downward <code>7.04% → 6.32%</code> matches <code>6.91% → 6.23%</code></td>
+<td align="left"><strong>Confirmed</strong> across <code>8.65M</code> <code>4★</code> drops</td>
+</tr>
+<tr>
+<td align="left">Off-Rate <code>4★</code> Category Split</td>
+<td align="center"><strong><code>50%</code> Resonator / <code>50%</code> Weapon</strong> <em>(both banners)</em></td>
+<td align="center"><strong><code>50.043%</code></strong> Char banners (<code>p = 0.23</code>) · <strong><code>49.853%</code></strong> Wpn banners (<code>2.80M</code> drops)</td>
+<td align="left"><strong>Confirmed</strong> <em>(rejects uniform <code>35.5%</code> by <code>> 400σ</code>)</em></td>
+</tr>
+<tr>
+<td align="left">Featured <code>5★</code> <code>50/50</code> + Guarantee</td>
+<td align="center"><code>66.67%</code> stationary featured share</td>
+<td align="center"><strong><code>67.02%</code></strong> across <code>866,278</code> <code>5★</code> drops (<code>65.11%–67.74%</code> per banner)</td>
+<td align="left"><strong>Confirmed</strong> <em>(pure <code>50/50</code>, no hidden boost)</em></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Four key empirical takeaways:</strong></p>
+<ol>
+<li><strong>Identical <code>5★</code> curve on Resonator &#x26; Weapon banners (and why tiny <code>Pity 80</code> counts appear on <code>WuWaTracker</code>):</strong> Pulls <code>66–75</code> match <code>4.8% → 60.8%</code> to within <code>~0.1%–0.3%</code> on both banner types, with the <code>+4% → +8%</code> kink hitting pull <code>71</code> cleanly. On the 3 cleanest datasets without 6-month carryover misalignment (<code>Collab 1100001</code> fresh pity pool, <code>TrackMyPulls Char+Wpn</code>, and <code>WT 100047</code>; <code>S76 = 4,830</code>), <code>h(76) = 71.47%</code> matches the Stage-3 <code>+10%</code> ramp (<code>70.8%</code>, <code>p = 0.31</code>) and rejects continuing <code>+8%</code> (<code>68.8%</code>, <code>z = +4.01</code>). <code>TrackMyPulls</code> Featured Resonator (<code>146,985</code> <code>5★</code>s) records <strong><code>0</code></strong> hits at <code>Pity 80</code>, and the fresh-pool Collab banner <code>1100001</code> drops <code>10×</code> to <code>4 / 134,987</code> (<code>0.003%</code>), indicating <code>WuWaTracker</code>'s <code>0.014%</code> (<code>183 / 1.27M</code>) <code>Pity 80</code> count stems from rare cross-banner import/6-month-cutoff misalignments (~1 in 6,000 accounts). Even under a hypothetical <code>+8%</code> cap-80 tail, <code>E[N]</code> changes by only <code>0.0006</code> pulls (<code>54.1027</code> vs. <code>54.1033</code>).</li>
+<li><strong>Zero <code>4★</code> soft pity + smoking-gun proof that <code>5★</code> resets <code>4★</code>:</strong> Across <code>8.65M</code> <code>4★</code> drops, conditional hazard slopes monotonically <em>downward</em> from <code>7.04%</code> (<code>k=1</code>) to <code>6.32%</code> (<code>k=9</code>) with zero jump at pull <code>9</code> and <code>53.6%</code> landing on pull <code>10</code>. That downward slope is the exact mathematical signature of a flat <code>6.0%</code> <code>4★</code> base rate interrupted by <code>5★</code> resets (which censor <code>Pity 10</code> more heavily than <code>Pity 1</code>, matching our 2D Markov chain's <code>6.91% → 6.23%</code>).</li>
+<li><strong>Off-rate <code>4★</code> drops split <code>50/50</code> by category first:</strong> Across <code>2,803,098</code> off-rate <code>4★</code> drops (<code>1.87M</code> on Resonator banners, <code>932k</code> on Weapon banners), Resonators and Weapons split <code>50.0% / 50.0%</code> regardless of pool size (<code>8–12</code> <code>4★</code> Resonators vs. <code>17–20</code> <code>4★</code> Weapons). Thus each off-rate <code>4★</code> Resonator drops <code>2.22×</code> as often as each <code>4★</code> Weapon on Character banners (<code>1.86%</code> vs. <code>0.84%</code>) and <code>1.42×</code> on Weapon banners (<code>1.45%</code> vs. <code>1.02%</code>), giving exact <strong><code>5/6</code> (<code>83.33%</code>)</strong> <code>4★</code> Resonators on Character banners and <strong><code>1/6</code> (<code>16.67%</code>)</strong> on Weapon banners.</li>
+<li><strong>Data hygiene note:</strong> Neither <code>WuWaTracker</code> (closed-source since PR #63) nor <code>TrackMyPulls</code> exposes multi-player raw pull-log dumps (<code>astrite.gg</code> is defunct), so verification uses exact per-pity and per-item integer histograms extracted directly from both trackers.</li>
+</ol>
+<details>
+<summary><strong>Click to expand Pull-by-Pull Verification Tables (5★ k = 65..80 &#x26; 4★ k = 1..10)</strong></summary>
+<h4 id="a-5-conditional-hazard-h_5k-across-146m-5-drops-k--6580">A. <code>5★</code> Conditional Hazard <code>h_5(k)</code> Across <code>1.46M</code> <code>5★</code> Drops (<code>k = 65..80</code>)</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="center">Pull <code>k</code></th>
+<th align="center">Model <code>h_5(k)</code></th>
+<th align="center"><code>WuWaTracker</code> Char (<code>46.2M</code>)</th>
+<th align="center"><code>WuWaTracker</code> Wpn (<code>22.8M</code>)</th>
+<th align="center">Collab <code>1100001</code> <em>(Fresh Pool)</em></th>
+<th align="center"><code>TrackMyPulls</code> Char (<code>7.8M</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">65</td>
+<td align="center"><code>0.80%</code></td>
+<td align="center"><code>1.03%</code></td>
+<td align="center"><code>1.16%</code></td>
+<td align="center"><code>0.90%</code></td>
+<td align="center"><code>1.20%</code></td>
+</tr>
+<tr>
+<td align="center">66</td>
+<td align="center"><code>4.80%</code></td>
+<td align="center"><code>4.97%</code></td>
+<td align="center"><code>5.20%</code></td>
+<td align="center"><code>4.78%</code></td>
+<td align="center"><code>5.22%</code></td>
+</tr>
+<tr>
+<td align="center">67</td>
+<td align="center"><code>8.80%</code></td>
+<td align="center"><code>8.86%</code></td>
+<td align="center"><code>8.98%</code></td>
+<td align="center"><code>8.92%</code></td>
+<td align="center"><code>9.41%</code></td>
+</tr>
+<tr>
+<td align="center">68</td>
+<td align="center"><code>12.80%</code></td>
+<td align="center"><code>12.91%</code></td>
+<td align="center"><code>13.13%</code></td>
+<td align="center"><code>12.84%</code></td>
+<td align="center"><code>13.23%</code></td>
+</tr>
+<tr>
+<td align="center">69</td>
+<td align="center"><code>16.80%</code></td>
+<td align="center"><code>16.87%</code></td>
+<td align="center"><code>16.94%</code></td>
+<td align="center"><code>16.87%</code></td>
+<td align="center"><code>16.86%</code></td>
+</tr>
+<tr>
+<td align="center">70</td>
+<td align="center"><code>20.80%</code></td>
+<td align="center"><code>20.84%</code></td>
+<td align="center"><code>20.72%</code></td>
+<td align="center"><code>20.84%</code></td>
+<td align="center"><code>21.00%</code></td>
+</tr>
+<tr>
+<td align="center"><strong>71</strong> <em>(kink)</em></td>
+<td align="center"><strong><code>28.80%</code></strong></td>
+<td align="center"><strong><code>28.81%</code></strong></td>
+<td align="center"><strong><code>28.51%</code></strong></td>
+<td align="center"><strong><code>28.62%</code></strong></td>
+<td align="center"><strong><code>29.80%</code></strong></td>
+</tr>
+<tr>
+<td align="center">72</td>
+<td align="center"><code>36.80%</code></td>
+<td align="center"><code>36.43%</code></td>
+<td align="center"><code>36.70%</code></td>
+<td align="center"><code>37.42%</code></td>
+<td align="center"><code>35.90%</code></td>
+</tr>
+<tr>
+<td align="center">73</td>
+<td align="center"><code>44.80%</code></td>
+<td align="center"><code>44.56%</code></td>
+<td align="center"><code>44.29%</code></td>
+<td align="center"><code>44.60%</code></td>
+<td align="center"><code>45.02%</code></td>
+</tr>
+<tr>
+<td align="center">74</td>
+<td align="center"><code>52.80%</code></td>
+<td align="center"><code>52.59%</code></td>
+<td align="center"><code>52.12%</code></td>
+<td align="center"><code>52.79%</code></td>
+<td align="center"><code>53.17%</code></td>
+</tr>
+<tr>
+<td align="center">75</td>
+<td align="center"><code>60.80%</code></td>
+<td align="center"><code>59.44%</code></td>
+<td align="center"><code>58.69%</code></td>
+<td align="center"><code>60.68%</code></td>
+<td align="center"><code>60.91%</code></td>
+</tr>
+<tr>
+<td align="center">76</td>
+<td align="center"><code>70.80%</code></td>
+<td align="center"><code>67.93%</code></td>
+<td align="center"><code>67.57%</code></td>
+<td align="center"><strong><code>71.48%</code></strong></td>
+<td align="center"><strong><code>72.54%</code></strong></td>
+</tr>
+<tr>
+<td align="center">77</td>
+<td align="center"><code>80.80%</code></td>
+<td align="center"><code>73.03%</code></td>
+<td align="center"><code>69.48%</code></td>
+<td align="center"><code>78.72%</code></td>
+<td align="center"><code>76.24%</code></td>
+</tr>
+<tr>
+<td align="center">78</td>
+<td align="center"><code>90.80%</code></td>
+<td align="center"><code>70.16%</code></td>
+<td align="center"><code>66.67%</code></td>
+<td align="center"><code>87.00%</code></td>
+<td align="center"><code>96.36%</code></td>
+</tr>
+<tr>
+<td align="center">79</td>
+<td align="center"><code>100.00%</code></td>
+<td align="center"><code>170</code> hits</td>
+<td align="center"><code>102</code> hits</td>
+<td align="center"><code>9</code> hits</td>
+<td align="center"><code>4</code> hits (<code>100%</code>)</td>
+</tr>
+<tr>
+<td align="center">80</td>
+<td align="center"><code>0</code> hits</td>
+<td align="center"><code>120</code> hits <em>(carryover noise)</em></td>
+<td align="center"><code>63</code> hits <em>(carryover noise)</em></td>
+<td align="center"><code>4</code> hits (<code>0.003%</code>)</td>
+<td align="center"><strong><code>0</code> hits</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="b-4-conditional-hazard-h_4k-across-865m-4-drops-k--110">B. <code>4★</code> Conditional Hazard <code>h_4(k)</code> Across <code>8.65M</code> <code>4★</code> Drops (<code>k = 1..10</code>)</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="center">Pull <code>k</code></th>
+<th align="center">Exact 2D Markov (<code>6.0%</code> + <code>5★</code> Reset)</th>
+<th align="center"><code>WuWaTracker</code> Obs (<code>7.35M</code> <code>4★</code>s)</th>
+<th align="center"><code>TrackMyPulls</code> Obs (<code>1.30M</code> <code>4★</code>s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">1</td>
+<td align="center"><code>6.91%</code></td>
+<td align="center"><code>7.04%</code></td>
+<td align="center"><code>7.08%</code></td>
+</tr>
+<tr>
+<td align="center">2</td>
+<td align="center"><code>6.84%</code></td>
+<td align="center"><code>6.95%</code></td>
+<td align="center"><code>7.09%</code></td>
+</tr>
+<tr>
+<td align="center">3</td>
+<td align="center"><code>6.76%</code></td>
+<td align="center"><code>6.87%</code></td>
+<td align="center"><code>6.94%</code></td>
+</tr>
+<tr>
+<td align="center">4</td>
+<td align="center"><code>6.69%</code></td>
+<td align="center"><code>6.81%</code></td>
+<td align="center"><code>6.98%</code></td>
+</tr>
+<tr>
+<td align="center">5</td>
+<td align="center"><code>6.60%</code></td>
+<td align="center"><code>6.72%</code></td>
+<td align="center"><code>6.90%</code></td>
+</tr>
+<tr>
+<td align="center">6</td>
+<td align="center"><code>6.52%</code></td>
+<td align="center"><code>6.63%</code></td>
+<td align="center"><code>6.69%</code></td>
+</tr>
+<tr>
+<td align="center">7</td>
+<td align="center"><code>6.43%</code></td>
+<td align="center"><code>6.51%</code></td>
+<td align="center"><code>6.60%</code></td>
+</tr>
+<tr>
+<td align="center">8</td>
+<td align="center"><code>6.33%</code></td>
+<td align="center"><code>6.41%</code></td>
+<td align="center"><code>6.62%</code></td>
+</tr>
+<tr>
+<td align="center"><strong>9</strong> <em>(no soft pity)</em></td>
+<td align="center"><strong><code>6.23%</code></strong></td>
+<td align="center"><strong><code>6.32%</code></strong></td>
+<td align="center"><strong><code>6.45%</code></strong></td>
+</tr>
+<tr>
+<td align="center"><strong>10</strong> <em>(hard pity)</em></td>
+<td align="center"><code>100.00%</code> (<code>54.14%</code> PMF)</td>
+<td align="center"><code>100.00%</code> (<code>53.60%</code> PMF)</td>
+<td align="center"><code>100.00%</code> (<code>52.96%</code> PMF)</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary><strong>Click to expand Sources &#x26; References</strong></summary>
+<ul>
+<li><strong>Official Kuro Games Convene &#x26; Coral Rules (CN):</strong> <a href="https://wiki.bittopup.com/zh-CN/wuthering/news/757">鸣潮官方唤取详情 — 余波珊瑚与残振珊瑚规则 (<code>mc.kurogame.com</code> archive)</a></li>
+<li><strong>Live Cross-Tracker Global Stats (<code>79.56M</code> Limited Pulls):</strong> <a href="https://wuwatracker.com/tracker/stats">WuWaTracker Global Statistics</a> (<code>100030</code>, <code>100022</code>, <code>100029</code>, <code>100047</code>, <code>1100001</code>, <code>200030</code>, <code>200025</code>, <code>200023</code>) &#x26; <a href="https://trackmypulls.com/en/wuwa/global-stats">TrackMyPulls WuWa Global Stats</a> (<code>45</code> phases, <code>13.05M</code> total pulls).</li>
+<li><strong>Empirical 15M-Pull Baseline (OneBST):</strong> <a href="https://www.reddit.com/r/WutheringWaves/comments/1fw3fsi/breakdown_of_wuwa_gacha_system/">Breakdown of WuWa Gacha System (<code>r/WutheringWaves</code>, <code>1fw3fsi</code>)</a> — bias-filtered analysis (<code>>1,000</code> pulls per account) establishing the <code>66–70 (+4%)</code>, <code>71–75 (+8%)</code>, <code>76–78 (+10%)</code>, <code>79 (100%)</code> piecewise curve and post-1.0 <code>4★</code> priority change.</li>
+<li><strong>Reference Implementation:</strong> <a href="https://github.com/OneBST/GGanalysis">OneBST / GGanalysis (GitHub)</a> — open-source Markov / convolution gacha probability library.</li>
+<li><strong>Community Coral Cross-Checks:</strong> <a href="https://forum.gamer.com.tw/C.php?bsn=74934&#x26;snA=14182">Bahamut — 鳴潮抽卡規劃：珊瑚推算篇 v2.0 (<code>snA=14182</code>)</a> &#x26; <a href="https://bbs.nga.cn/read.php?tid=45951120">NGA — 满链常驻歪出70余波珊瑚确认 (<code>tid=45951120</code>)</a>.</li>
+<li><strong>Pull History &#x26; Tracker Architecture:</strong> <a href="https://wuwatracker.com/articles/how-to-fix-wuthering-waves-pull-history-issues">WuWaTracker — Pull History &#x26; Retention Documentation</a> — documents <code>record_id</code> Convene URL expiration and 6-month server retention.</li>
+</ul>
+</details></article>  </main> <footer class="site-footer"> <div class="footer-inner"> <span>Gacha Lens — Open-source gacha math, simulation &amp; USD pack valuation.</span> <span>Built with Astro &amp; KaTeX · Static GitHub Pages</span> </div> </footer> <script>
+      (function () {
+        var btn = document.getElementById('theme-toggle');
+        if (!btn) return;
+        function syncLabel() {
+          var current = document.documentElement.getAttribute('data-theme') || 'dark';
+          btn.textContent = current === 'dark' ? 'Light mode' : 'Dark mode';
+        }
+        syncLabel();
+        btn.addEventListener('click', function () {
+          var current = document.documentElement.getAttribute('data-theme') || 'dark';
+          var next = current === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try {
+            localStorage.setItem('gacha-lens-theme', next);
+          } catch (_) {}
+          syncLabel();
+        });
+      })();
+    </script> </body> </html>
