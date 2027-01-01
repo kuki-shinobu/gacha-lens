@@ -29,7 +29,7 @@ Light mode
 View Markdown on GitHub ↗
 </a> </div> <article class="prose"><h1 id="wuthering-waves-鸣潮--gacha-probability-math--backing-evidence">Wuthering Waves (<em>鸣潮</em>) — Gacha Probability Math &#x26; Backing Evidence</h1>
 <blockquote>
-<p><strong>Scope:</strong> Standalone mathematical specification and empirical backing evidence for <strong>Wuthering Waves (<em>鸣潮</em>)</strong> (post-1.0 Convene mechanics). Built independently around WuWa's own rules and 15M-pull empirical reverse-engineering. See <a href="/gacha-lens/wuwa/usd-value/">US USD Shop &#x26; Pack Value Analysis</a> for Lunite top-up tiers, recurring bundles, and debut-USD vs. Astrite accessory pricing in <code>$/pull</code>.</p>
+<p><strong>Scope:</strong> Standalone mathematical specification and empirical backing evidence for <strong>Wuthering Waves (<em>鸣潮</em>)</strong> (post-1.0 Convene mechanics), cross-checked against <strong><code>79.56M</code> live limited pulls</strong> (<code>WuWaTracker</code> + <code>TrackMyPulls</code>) and OneBST's 15M-pull baseline. See <a href="/gacha-lens/wuwa/usd-value/">US USD Shop &#x26; Pack Value Analysis</a> for Lunite top-up tiers, recurring bundles, and debut-USD vs. Astrite accessory pricing in <code>$/pull</code>.</p>
 </blockquote>
 <p><strong>Quick Jump:</strong>
 <a href="#tldr-quick-reference">TL;DR</a> ·
@@ -336,10 +336,10 @@ View Markdown on GitHub ↗
 </tbody>
 </table></div>
 </details>
-<h3 id="22-post-10-5-overrides-4-priority">2.2 Post-1.0 <code>5★</code> Overrides <code>4★</code> Priority</h3>
+<h3 id="22-post-10-5-overrides-4-priority--zero-4-soft-pity">2.2 Post-1.0 <code>5★</code> Overrides <code>4★</code> Priority &#x26; Zero <code>4★</code> Soft Pity</h3>
 <ul>
-<li><strong>Base <code>4★</code> rate:</strong> <code>6.0%</code> with <strong>no soft pity</strong>, plus a hard guarantee on pull <code>10</code> (<code>p4 = 9</code>) since the last <code>4★</code> or <code>5★</code>.</li>
-<li><strong>Priority (changed after v1.0):</strong> <code>5★</code> takes strict priority over <code>4★</code>, and <strong>obtaining a <code>5★</code> resets the <code>4★</code> counter (<code>p4 → 0</code>)</strong>.</li>
+<li><strong>Flat <code>6.0%</code> <code>4★</code> rate — NO <code>4★</code> soft pity (not even on pull <code>9</code>):</strong> Unlike <em>Genshin Impact</em> (where <code>4★</code> rate jumps from <code>5.1%</code> to <code>56.1%</code> on pull <code>9</code>), WuWa keeps a <strong>flat <code>6.0%</code> <code>4★</code> rate across pulls <code>1–9</code></strong> and jumps straight to <strong><code>100%</code> on pull <code>10</code></strong> (<code>p4 = 9</code>). Across <code>8.65M</code> <code>4★</code> drops (<code>WuWaTracker</code> + <code>TrackMyPulls</code>), pull <code>9</code> shows zero spike (<code>6.32%</code> / <code>6.45%</code> conditional rate) and <strong><code>53.6%</code></strong> of all <code>4★</code> drops land directly on pull <code>10</code>.</li>
+<li><strong>Priority (changed after v1.0):</strong> <code>5★</code> takes strict priority over <code>4★</code>, and <strong>obtaining a <code>5★</code> resets the <code>4★</code> counter (<code>p4 → 0</code>)</strong>. Because <code>5★</code> hits interrupt and censor later <code>4★</code> pulls before pull <code>10</code>, naive tracker <code>4★</code> conditional hazards slope <em>downward</em> from <strong><code>7.04%</code> (<code>k=1</code>) to <code>6.32%</code> (<code>k=9</code>)</strong> — matching our exact 2D Markov prediction (<code>6.91% → 6.23%</code>; see <a href="#5-backing-evidence--empirical-audit">§5</a>).</li>
 <li><strong>Exact stationary check (790-state 2D Markov chain):</strong>
 <ul>
 <li><code>5★</code>: <strong><code>1.8483%</code></strong> (<code>1</code> every <code>54.10</code> pulls) — published <code>1.8%</code></li>
@@ -399,7 +399,7 @@ View Markdown on GitHub ↗
   <img class="chart-img chart-light" src="/gacha-lens/docs-assets/wuwa/afterglow-coral-s4-dist-light.svg" alt="Wuthering Waves Afterglow Coral and 4+1 to 6+1 Distribution" loading="lazy" decoding="async">
 </figure>
 <h3 id="41-pulls-needed-for-1-waveband-360--2-wavebands-720">4.1 Pulls Needed for 1 Waveband (<code>360</code>) &#x26; 2 Wavebands (<code>720</code>)</h3>
-<p>Exact 1,000,000-trial post-1.0 2D Markov simulation (start pity <code>0</code>, <code>50/50</code>, uniform off-rate <code>4★</code> pool <code>~35.5%</code> Resonators / <code>64.5%</code> Weapons):</p>
+<p>Exact 1,000,000-trial post-1.0 2D Markov simulation (start pity <code>0</code>, <code>50/50</code>, empirically verified <strong><code>50/50</code> off-rate <code>4★</code> Resonator vs. Weapon category split</strong> → <strong><code>5/6</code></strong> <code>4★</code> Resonators on Character banners, <strong><code>1/6</code></strong> on Weapon banners; see <a href="#5-backing-evidence--empirical-audit">§5</a>):</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -416,29 +416,29 @@ View Markdown on GitHub ↗
 <tbody>
 <tr>
 <td align="left"><strong>Veteran</strong> <em>(all <code>4★</code> S6, std <code>5★</code> &#x3C; S6)</em></td>
-<td align="center"><strong><code>1.31</code></strong></td>
-<td align="center"><code>283</code> <em>(236–330)</em></td>
-<td align="center"><strong><code>558.4 ± 38.9</code></strong></td>
-<td align="center"><code>559</code></td>
-<td align="center"><code>509 – 608</code></td>
-<td align="center"><strong><code>494 – 622</code></strong></td>
-<td align="center"><code>482 – 634</code></td>
+<td align="center"><strong><code>1.34</code></strong></td>
+<td align="center"><code>277</code> <em>(231–322)</em></td>
+<td align="center"><strong><code>546.0 ± 37.9</code></strong></td>
+<td align="center"><code>546</code></td>
+<td align="center"><code>498 – 594</code></td>
+<td align="center"><strong><code>484 – 608</code></strong></td>
+<td align="center"><code>471 – 620</code></td>
 </tr>
 <tr>
 <td align="left"><strong>Whale</strong> <em>(all <code>4★</code> &#x26; all std <code>5★</code> S6)</em></td>
-<td align="center"><strong><code>1.46</code></strong></td>
-<td align="center"><code>254</code> <em>(201–311)</em></td>
-<td align="center"><strong><code>500.8 ± 47.2</code></strong></td>
-<td align="center"><code>500</code></td>
-<td align="center"><code>441 – 562</code></td>
-<td align="center"><strong><code>425 – 580</code></strong></td>
-<td align="center"><code>411 – 595</code></td>
+<td align="center"><strong><code>1.49</code></strong></td>
+<td align="center"><code>249</code> <em>(197–304)</em></td>
+<td align="center"><strong><code>490.9 ± 45.9</code></strong></td>
+<td align="center"><code>490</code></td>
+<td align="center"><code>432 – 550</code></td>
+<td align="center"><strong><code>416 – 568</code></strong></td>
+<td align="center"><code>403 – 583</code></td>
 </tr>
 <tr>
 <td align="left"><strong>Mid</strong> <em>(only 3 featured <code>4★</code> S6)</em></td>
 <td align="center"><code>1.24</code></td>
 <td align="center"><code>300</code> <em>(250–349)</em></td>
-<td align="center"><code>591.1 ± 41.1</code></td>
+<td align="center"><code>591.0 ± 41.1</code></td>
 <td align="center"><code>591</code></td>
 <td align="center"><code>538 – 643</code></td>
 <td align="center"><code>523 – 658</code></td>
@@ -448,30 +448,30 @@ View Markdown on GitHub ↗
 <td align="left"><strong>New</strong> <em>(no S6 <code>4★</code> or std <code>5★</code>)</em></td>
 <td align="center"><code>0.83</code></td>
 <td align="center"><code>444</code> <em>(363–523)</em></td>
-<td align="center"><code>879.0 ± 67.0</code></td>
+<td align="center"><code>879.0 ± 66.9</code></td>
 <td align="center"><code>879</code></td>
 <td align="center"><code>793 – 964</code></td>
-<td align="center"><code>768 – 989</code></td>
-<td align="center"><code>746 – 1,010</code></td>
+<td align="center"><code>768 – 988</code></td>
+<td align="center"><code>747 – 1,009</code></td>
 </tr>
 <tr>
 <td align="left"><strong>Weapon Convene</strong> <em>(all <code>4★</code> S6)</em></td>
-<td align="center"><code>0.72</code></td>
-<td align="center"><code>513</code> <em>(454–569)</em></td>
-<td align="center"><code>1,016.0 ± 49.2</code></td>
-<td align="center"><code>1,017</code></td>
-<td align="center"><code>952 – 1,078</code></td>
-<td align="center"><code>934 – 1,095</code></td>
-<td align="center"><code>917 – 1,110</code></td>
+<td align="center"><code>0.75</code></td>
+<td align="center"><code>493</code> <em>(435–548)</em></td>
+<td align="center"><code>975.7 ± 47.9</code></td>
+<td align="center"><code>976</code></td>
+<td align="center"><code>914 – 1,037</code></td>
+<td align="center"><code>896 – 1,053</code></td>
+<td align="center"><code>880 – 1,068</code></td>
 </tr>
 </tbody>
 </table></div>
 <h3 id="42-testing-the-41-s4r1--buy-2-chains--61-s6r1-hypothesis">4.2 Testing the "<code>4+1</code> (<code>S4R1</code>) → Buy 2 Chains → <code>6+1</code> (<code>S6R1</code>)" Hypothesis</h3>
-<aside class="callout callout-important"><div class="callout-title">Important</div><div class="callout-body"><p><strong>Verdict: Still disproved on average starting from <code>0</code> coral — even including the signature weapon (<code>4+1</code>), pulling <code>4+1</code> falls short of <code>720</code> coral <code>89.0%</code> of the time for a Veteran (and <code>72.4%</code> even for a Whale).</strong></p>
+<aside class="callout callout-important"><div class="callout-title">Important</div><div class="callout-body"><p><strong>Verdict: Still disproved on average starting from <code>0</code> coral — even with the signature weapon (<code>4+1</code>) and verified <code>50/50</code> off-rate <code>4★</code> split, pulling <code>4+1</code> falls short of <code>720</code> coral <code>86.3%</code> of the time for a Veteran (and <code>69.0%</code> even for a Whale).</strong></p>
 <ul>
-<li>Pulling <strong><code>4+1</code></strong> (<code>5</code> featured Resonators + <code>1</code> signature weapon) averages <strong><code>459.9</code> pulls</strong> (<code>90% CI: 311–610</code>), yielding <strong><code>569.0 ± 119.9</code> <em>Afterglow Coral</em></strong> (<code>90% CI: 374–770</code>) — an average shortfall of <strong><code>~153</code> coral</strong> at median (<code>R1</code> weapon pulls only add <code>~39</code> coral because <code>2/3</code> of weapon-banner <code>4★</code>s are <code>4★</code> weapons giving <code>3</code> coral, with no <code>+30</code> 50/50-loss bonus).</li>
-<li><strong>When <code>4+1 → 6+1</code> <em>does</em> self-fund:</strong> Losing 50/50s adds both <code>~54</code> pulls of <code>4★</code> coral and <code>+45</code> (<code>+70</code> Whale) <code>5★</code> coral (<code>~+91</code> coral/loss). You hit <code>≥ 720</code> coral mainly when you <strong>lose 4–5 of your 50/50s</strong> (<code>43.2%</code> / <code>84.9%</code> Veteran; <code>88.6%</code> / <code>99.6%</code> Whale).</li>
-<li><strong>Practical rule:</strong> Starting from <code>0</code> coral, reaching <code>6+1</code> optimally (buying 1 chain + pulling <code>5+1</code> when coral &#x3C; <code>720</code>, or buying 2 chains on unlucky runs) averages <strong><code>522.1</code> pulls</strong> (<code>90% CI: 379–630</code>). Or if you enter the banner with <strong><code>~153</code> pre-saved coral</strong> (median; <code>306</code> coral for 90% confidence), pulling <code>4+1</code> lands cleanly at <code>6+1</code>.</li>
+<li>Pulling <strong><code>4+1</code></strong> (<code>5</code> featured Resonators + <code>1</code> signature weapon) averages <strong><code>459.9</code> pulls</strong> (<code>90% CI: 311–610</code>), yielding <strong><code>582.8 ± 122.6</code> <em>Afterglow Coral</em></strong> (<code>90% CI: 383–788</code>) — an average shortfall of <strong><code>~139</code> coral</strong> at median (<code>R1</code> weapon pulls only add <code>~40</code> coral because <code>5/6</code> of weapon-banner <code>4★</code>s are <code>4★</code> weapons giving <code>3</code> coral, with no <code>+30</code> 50/50-loss bonus).</li>
+<li><strong>When <code>4+1 → 6+1</code> <em>does</em> self-fund:</strong> Losing 50/50s adds both <code>~54</code> pulls of <code>4★</code> coral and <code>+45</code> (<code>+70</code> Whale) <code>5★</code> coral (<code>~+93</code> coral/loss). You hit <code>≥ 720</code> coral mainly when you <strong>lose 4–5 of your 50/50s</strong> (<code>52.1%</code> / <code>88.9%</code> Veteran; <code>91.7%</code> / <code>99.8%</code> Whale).</li>
+<li><strong>Practical rule:</strong> Starting from <code>0</code> coral, reaching <code>6+1</code> optimally (buying 1 chain + pulling <code>5+1</code> when coral &#x3C; <code>720</code>, or buying 2 chains on unlucky runs) averages <strong><code>518.7</code> pulls</strong> (<code>90% CI: 379–623</code>). Or if you enter the banner with <strong><code>~139</code> pre-saved coral</strong> (median; <code>295</code> coral for 90% confidence), pulling <code>4+1</code> lands cleanly at <code>6+1</code>.</li>
 </ul>
 </div></aside>
 <details>
@@ -494,56 +494,46 @@ View Markdown on GitHub ↗
 <tr>
 <td align="left"><strong>Veteran</strong> <em>(all <code>4★</code> S6, std <code>5★</code> &#x3C; S6)</em></td>
 <td align="center"><code>459.9</code> <em>(311–610)</em></td>
-<td align="center"><strong><code>569.0 ± 119.9</code></strong></td>
-<td align="center"><strong><code>374 – 770</code></strong> <em>(341–807)</em></td>
-<td align="center"><strong><code>10.95%</code></strong></td>
-<td align="center"><code>85.32%</code></td>
-<td align="center"><strong><code>153</code></strong> <em>(306)</em></td>
-<td align="center"><strong><code>522.1</code></strong> <em>(379–630)</em></td>
+<td align="center"><strong><code>582.8 ± 122.6</code></strong></td>
+<td align="center"><strong><code>383 – 788</code></strong> <em>(349–825)</em></td>
+<td align="center"><strong><code>13.73%</code></strong></td>
+<td align="center"><code>83.16%</code></td>
+<td align="center"><strong><code>139</code></strong> <em>(295)</em></td>
+<td align="center"><strong><code>518.7</code></strong> <em>(379–623)</em></td>
 </tr>
 <tr>
 <td align="left"><strong>Whale</strong> <em>(all <code>4★</code> + all std <code>5★</code> S6)</em></td>
-<td align="center"><code>459.9</code> <em>(311–610)</em></td>
-<td align="center"><strong><code>631.6 ± 144.4</code></strong></td>
-<td align="center"><strong><code>396 – 873</code></strong> <em>(356–916)</em></td>
-<td align="center"><strong><code>27.62%</code></strong></td>
-<td align="center"><code>69.69%</code></td>
-<td align="center"><strong><code>90</code></strong> <em>(275)</em></td>
-<td align="center"><strong><code>505.7</code></strong> <em>(378–614)</em></td>
+<td align="center"><code>459.8</code> <em>(311–610)</em></td>
+<td align="center"><strong><code>645.1 ± 146.8</code></strong></td>
+<td align="center"><strong><code>406 – 891</code></strong> <em>(364–934)</em></td>
+<td align="center"><strong><code>30.99%</code></strong></td>
+<td align="center"><code>66.72%</code></td>
+<td align="center"><strong><code>77</code></strong> <em>(265)</em></td>
+<td align="center"><strong><code>502.6</code></strong> <em>(378–612)</em></td>
 </tr>
 <tr>
 <td align="left"><strong>Mid</strong> <em>(only 3 featured <code>4★</code> S6)</em></td>
 <td align="center"><code>459.9</code> <em>(311–610)</em></td>
-<td align="center"><code>535.4 ± 113.0</code></td>
+<td align="center"><code>535.5 ± 113.0</code></td>
 <td align="center"><code>352 – 725</code> <em>(320–759)</em></td>
-<td align="center"><code>5.49%</code></td>
-<td align="center"><code>88.66%</code></td>
+<td align="center"><code>5.48%</code></td>
+<td align="center"><code>88.67%</code></td>
 <td align="center"><code>186</code> <em>(330)</em></td>
-<td align="center"><code>529.6</code> <em>(380–648)</em></td>
+<td align="center"><code>529.6</code> <em>(380–647)</em></td>
 </tr>
 <tr>
 <td align="left"><strong>New</strong> <em>(no S6 <code>4★</code> or std <code>5★</code>)</em></td>
 <td align="center"><code>459.9</code> <em>(311–610)</em></td>
-<td align="center"><code>370.9 ± 77.8</code></td>
-<td align="center"><code>243 – 501</code> <em>(222–522)</em></td>
+<td align="center"><code>370.9 ± 77.9</code></td>
+<td align="center"><code>243 – 501</code> <em>(219–522)</em></td>
 <td align="center"><code>0.00%</code></td>
-<td align="center"><code>55.42%</code></td>
+<td align="center"><code>55.52%</code></td>
 <td align="center"><code>351</code> <em>(450)</em></td>
 <td align="center"><code>549.9</code> <em>(417–704)</em></td>
 </tr>
-<tr>
-<td align="left"><em>Sensitivity: Veteran w/ 50/50 off-rate <code>4★</code></em></td>
-<td align="center"><code>459.9</code> <em>(311–610)</em></td>
-<td align="center"><code>582.8 ± 122.5</code></td>
-<td align="center"><code>384 – 788</code> <em>(350–825)</em></td>
-<td align="center"><code>13.71%</code></td>
-<td align="center"><code>83.19%</code></td>
-<td align="center"><code>139</code> <em>(295)</em></td>
-<td align="center"><code>518.7</code> <em>(379–623)</em></td>
-</tr>
 </tbody>
 </table></div>
-<p><em>(Without the signature weapon — pure <code>S4</code> (<code>4+0</code>) — Veteran averages <code>405.7</code> pulls and <code>530.0</code> coral, with <code>P(≥ 720) = 5.93%</code> and optimal S6 = <code>474.7</code> pulls.)</em></p>
+<p><em>(Without the signature weapon — pure <code>S4</code> (<code>4+0</code>) — Veteran averages <code>405.8</code> pulls and <code>542.2 ± 121.8</code> coral, with <code>P(≥ 720) = 7.66%</code> and optimal S6 = <code>472.3</code> pulls.)</em></p>
 <h4 id="breakdown-by-number-of-5050-losses-during-41-s4r1">Breakdown by Number of 50/50 Losses During <code>4+1</code> (<code>S4R1</code>)</h4>
 <div class="table-wrap"><table>
 <thead>
@@ -560,110 +550,344 @@ View Markdown on GitHub ↗
 <tbody>
 <tr>
 <td align="center"><code>0</code> losses</td>
-<td align="center"><code>3.12%</code></td>
-<td align="center"><code>324.7</code></td>
-<td align="center"><code>342.4</code></td>
+<td align="center"><code>3.11%</code></td>
+<td align="center"><code>325.0</code></td>
+<td align="center"><code>352.2</code></td>
 <td align="center"><code>0.00%</code></td>
-<td align="center"><code>342.4</code></td>
+<td align="center"><code>352.5</code></td>
 <td align="center"><code>0.00%</code></td>
 </tr>
 <tr>
 <td align="center"><code>1</code> loss</td>
-<td align="center"><code>15.67%</code></td>
-<td align="center"><code>378.6</code></td>
-<td align="center"><code>433.0</code></td>
+<td align="center"><code>15.66%</code></td>
+<td align="center"><code>378.5</code></td>
+<td align="center"><code>444.1</code></td>
 <td align="center"><code>0.00%</code></td>
-<td align="center"><code>457.8</code></td>
+<td align="center"><code>469.2</code></td>
 <td align="center"><code>0.00%</code></td>
 </tr>
 <tr>
 <td align="center"><code>2</code> losses</td>
-<td align="center"><code>31.24%</code></td>
+<td align="center"><code>31.21%</code></td>
 <td align="center"><code>432.9</code></td>
-<td align="center"><code>523.7</code></td>
-<td align="center"><code>0.01%</code></td>
-<td align="center"><code>573.6</code></td>
-<td align="center"><code>0.44%</code></td>
+<td align="center"><code>536.7</code></td>
+<td align="center"><code>0.03%</code></td>
+<td align="center"><code>586.6</code></td>
+<td align="center"><code>1.19%</code></td>
 </tr>
 <tr>
 <td align="center"><code>3</code> losses</td>
-<td align="center"><code>31.23%</code></td>
+<td align="center"><code>31.20%</code></td>
 <td align="center"><code>487.0</code></td>
-<td align="center"><code>614.4</code></td>
-<td align="center"><code>4.93%</code></td>
-<td align="center"><code>689.5</code></td>
-<td align="center"><code>33.61%</code></td>
+<td align="center"><code>629.0</code></td>
+<td align="center"><code>8.91%</code></td>
+<td align="center"><code>703.9</code></td>
+<td align="center"><code>42.26%</code></td>
 </tr>
 <tr>
 <td align="center"><code>4</code> losses</td>
-<td align="center"><code>15.60%</code></td>
-<td align="center"><code>541.1</code></td>
-<td align="center"><code>705.2</code></td>
-<td align="center"><strong><code>43.16%</code></strong></td>
-<td align="center"><strong><code>805.0</code></strong></td>
-<td align="center"><strong><code>88.62%</code></strong></td>
+<td align="center"><code>15.70%</code></td>
+<td align="center"><code>540.8</code></td>
+<td align="center"><strong><code>721.1</code></strong></td>
+<td align="center"><strong><code>52.05%</code></strong></td>
+<td align="center"><strong><code>821.2</code></strong></td>
+<td align="center"><strong><code>91.67%</code></strong></td>
 </tr>
 <tr>
 <td align="center"><code>5</code> losses</td>
-<td align="center"><code>3.15%</code></td>
-<td align="center"><code>594.8</code></td>
-<td align="center"><strong><code>795.8</code></strong></td>
-<td align="center"><strong><code>84.89%</code></strong></td>
-<td align="center"><strong><code>921.3</code></strong></td>
-<td align="center"><strong><code>99.60%</code></strong></td>
+<td align="center"><code>3.11%</code></td>
+<td align="center"><code>595.6</code></td>
+<td align="center"><strong><code>814.0</code></strong></td>
+<td align="center"><strong><code>88.90%</code></strong></td>
+<td align="center"><strong><code>939.2</code></strong></td>
+<td align="center"><strong><code>99.77%</code></strong></td>
 </tr>
 </tbody>
 </table></div>
 </details>
 <hr>
 <h2 id="5-backing-evidence--empirical-audit">5. Backing Evidence &#x26; Empirical Audit</h2>
+<p>Every core parameter above was independently audited against <strong><code>79,555,026</code> live limited pulls</strong> (<code>82.03M</code> incl. Standard) across two global trackers (<code>WuWaTracker</code>: <code>68,976,369</code> pulls across 4 Featured Resonator + 4 Weapon banners; <code>TrackMyPulls</code>: <code>10,578,657</code> limited pulls across all 45 phases through Dec 2026):</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th align="left">Metric</th>
-<th align="center">Empirical Model (Post-1.0)</th>
-<th align="center">Official Published Rate</th>
-<th align="left">Backing Evidence</th>
+<th align="center">Theoretical Model (Post-1.0)</th>
+<th align="center">Observed (<code>79.56M</code> Limited Pulls)</th>
+<th align="left">Audit Verdict</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td align="left"><code>5★</code> Overall Rate (<em>综合概率</em>)</td>
-<td align="center"><code>1.848%</code> (<code>54.10</code> pulls)</td>
-<td align="center"><code>1.8%</code></td>
-<td align="left">OneBST analysis of ~15M WuWaTracker pulls (v1.0–1.2, filtered <code>N > 1,000</code> pulls/account)</td>
+<td align="center"><strong><code>1.848%</code></strong> (<code>54.10</code> pulls)</td>
+<td align="center"><strong><code>1.840%</code></strong> (<code>1.877%</code> WT Char / <code>1.747%</code> WT Wpn / <code>1.881%</code> TMP Char)</td>
+<td align="left"><strong>Confirmed</strong> <em>(published <code>1.8%</code>)</em></td>
 </tr>
 <tr>
 <td align="left"><code>4★</code> Overall Rate (<em>综合概率</em>)</td>
-<td align="center"><code>12.21%</code> (<code>8.19</code> pulls)</td>
-<td align="center"><code>12.0%</code></td>
-<td align="left">Same 15M-pull WuWaTracker audit confirming post-1.0 <code>5★ > 4★</code> priority &#x26; reset</td>
+<td align="center"><strong><code>12.206%</code></strong> (<code>8.19</code> pulls)</td>
+<td align="center"><strong><code>12.126%</code></strong> (<code>12.13%</code> WT / <code>12.24%</code> TMP Char / <code>12.39%</code> TMP Wpn)</td>
+<td align="left"><strong>Confirmed</strong> <em>(published <code>12.0%</code>)</em></td>
 </tr>
 <tr>
-<td align="left">Featured <code>5★</code> Resonator Mean</td>
-<td align="center"><code>81.15</code> pulls</td>
-<td align="center">—</td>
-<td align="left">Exact <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.5</mn><mo>×</mo><mn>54.1027</mn></mrow><annotation encoding="application/x-tex">1.5 \times 54.1027</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1.5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">54.1027</span></span></span></span>; matches WuWaTracker global averages (<code>~81</code>)</td>
+<td align="left"><code>5★</code> Soft-Pity Curve (<code>k = 66–79</code>)</td>
+<td align="center"><code>+4%</code> (<code>66–70</code>), <code>+8%</code> (<code>71–75</code>), <code>+10%</code> (<code>76–78</code>), <code>100%</code> (<code>79</code>)</td>
+<td align="center">Exact kink at <code>71</code> (<code>28.81%</code> Char / <code>28.51%</code> Wpn); <code>h(76) = 71.47%</code> on clean pools</td>
+<td align="left"><strong>Confirmed</strong> on both Char &#x26; Weapon</td>
 </tr>
 <tr>
-<td align="left">Featured <code>5★</code> Weapon Mean</td>
-<td align="center"><code>54.10</code> pulls</td>
-<td align="center">—</td>
-<td align="left">Exact <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.0</mn><mo>×</mo><mn>54.1027</mn></mrow><annotation encoding="application/x-tex">1.0 \times 54.1027</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1.0</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">54.1027</span></span></span></span> (<code>100%</code> guaranteed featured)</td>
+<td align="left"><code>4★</code> Soft Pity &#x26; <code>5★ > 4★</code> Reset</td>
+<td align="center">Flat <code>6.0%</code> (<code>1–9</code>), <code>100%</code> (<code>10</code>); <code>5★</code> resets <code>p4 → 0</code></td>
+<td align="center">Zero pull-9 boost (<code>6.32%</code> WT / <code>6.45%</code> TMP); downward <code>7.04% → 6.32%</code> matches <code>6.91% → 6.23%</code></td>
+<td align="left"><strong>Confirmed</strong> across <code>8.65M</code> <code>4★</code> drops</td>
 </tr>
 <tr>
-<td align="left"><em>Afterglow Coral (余波珊瑚)</em> Drop Rules</td>
-<td align="center"><code>15/40</code> (<code>+30</code> loss), <code>3/8</code> (<code>4★</code>), <code>15/3</code> (wpn)</td>
-<td align="center">Official Convene text</td>
-<td align="left">Kuro Games CN official Convene details (<code>mc.kurogame.com</code>), NGA (<code>tid=45951120</code>), Bahamut (<code>snA=14182</code>)</td>
+<td align="left">Off-Rate <code>4★</code> Category Split</td>
+<td align="center"><strong><code>50%</code> Resonator / <code>50%</code> Weapon</strong> <em>(both banners)</em></td>
+<td align="center"><strong><code>50.043%</code></strong> Char banners (<code>p = 0.23</code>) · <strong><code>49.853%</code></strong> Wpn banners (<code>2.80M</code> drops)</td>
+<td align="left"><strong>Confirmed</strong> <em>(rejects uniform <code>35.5%</code> by <code>> 400σ</code>)</em></td>
+</tr>
+<tr>
+<td align="left">Featured <code>5★</code> <code>50/50</code> + Guarantee</td>
+<td align="center"><code>66.67%</code> stationary featured share</td>
+<td align="center"><strong><code>67.02%</code></strong> across <code>866,278</code> <code>5★</code> drops (<code>65.11%–67.74%</code> per banner)</td>
+<td align="left"><strong>Confirmed</strong> <em>(pure <code>50/50</code>, no hidden boost)</em></td>
 </tr>
 </tbody>
 </table></div>
+<p><strong>Four key empirical takeaways:</strong></p>
+<ol>
+<li><strong>Identical <code>5★</code> curve on Resonator &#x26; Weapon banners (and why tiny <code>Pity 80</code> counts appear on <code>WuWaTracker</code>):</strong> Pulls <code>66–75</code> match <code>4.8% → 60.8%</code> to within <code>~0.1%–0.3%</code> on both banner types, with the <code>+4% → +8%</code> kink hitting pull <code>71</code> cleanly. On the 3 cleanest datasets without 6-month carryover misalignment (<code>Collab 1100001</code> fresh pity pool, <code>TrackMyPulls Char+Wpn</code>, and <code>WT 100047</code>; <code>S76 = 4,830</code>), <code>h(76) = 71.47%</code> matches the Stage-3 <code>+10%</code> ramp (<code>70.8%</code>, <code>p = 0.31</code>) and rejects continuing <code>+8%</code> (<code>68.8%</code>, <code>z = +4.01</code>). <code>TrackMyPulls</code> Featured Resonator (<code>146,985</code> <code>5★</code>s) records <strong><code>0</code></strong> hits at <code>Pity 80</code>, and the fresh-pool Collab banner <code>1100001</code> drops <code>10×</code> to <code>4 / 134,987</code> (<code>0.003%</code>), indicating <code>WuWaTracker</code>'s <code>0.014%</code> (<code>183 / 1.27M</code>) <code>Pity 80</code> count stems from rare cross-banner import/6-month-cutoff misalignments (~1 in 6,000 accounts). Even under a hypothetical <code>+8%</code> cap-80 tail, <code>E[N]</code> changes by only <code>0.0006</code> pulls (<code>54.1027</code> vs. <code>54.1033</code>).</li>
+<li><strong>Zero <code>4★</code> soft pity + smoking-gun proof that <code>5★</code> resets <code>4★</code>:</strong> Across <code>8.65M</code> <code>4★</code> drops, conditional hazard slopes monotonically <em>downward</em> from <code>7.04%</code> (<code>k=1</code>) to <code>6.32%</code> (<code>k=9</code>) with zero jump at pull <code>9</code> and <code>53.6%</code> landing on pull <code>10</code>. That downward slope is the exact mathematical signature of a flat <code>6.0%</code> <code>4★</code> base rate interrupted by <code>5★</code> resets (which censor <code>Pity 10</code> more heavily than <code>Pity 1</code>, matching our 2D Markov chain's <code>6.91% → 6.23%</code>).</li>
+<li><strong>Off-rate <code>4★</code> drops split <code>50/50</code> by category first:</strong> Across <code>2,803,098</code> off-rate <code>4★</code> drops (<code>1.87M</code> on Resonator banners, <code>932k</code> on Weapon banners), Resonators and Weapons split <code>50.0% / 50.0%</code> regardless of pool size (<code>8–12</code> <code>4★</code> Resonators vs. <code>17–20</code> <code>4★</code> Weapons). Thus each off-rate <code>4★</code> Resonator drops <code>2.22×</code> as often as each <code>4★</code> Weapon on Character banners (<code>1.86%</code> vs. <code>0.84%</code>) and <code>1.42×</code> on Weapon banners (<code>1.45%</code> vs. <code>1.02%</code>), giving exact <strong><code>5/6</code> (<code>83.33%</code>)</strong> <code>4★</code> Resonators on Character banners and <strong><code>1/6</code> (<code>16.67%</code>)</strong> on Weapon banners.</li>
+<li><strong>Data hygiene note:</strong> Neither <code>WuWaTracker</code> (closed-source since PR #63) nor <code>TrackMyPulls</code> exposes multi-player raw pull-log dumps (<code>astrite.gg</code> is defunct), so verification uses exact per-pity and per-item integer histograms extracted directly from both trackers.</li>
+</ol>
+<details>
+<summary><strong>Click to expand Pull-by-Pull Verification Tables (5★ k = 65..80 &#x26; 4★ k = 1..10)</strong></summary>
+<h4 id="a-5-conditional-hazard-h_5k-across-146m-5-drops-k--6580">A. <code>5★</code> Conditional Hazard <code>h_5(k)</code> Across <code>1.46M</code> <code>5★</code> Drops (<code>k = 65..80</code>)</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="center">Pull <code>k</code></th>
+<th align="center">Model <code>h_5(k)</code></th>
+<th align="center"><code>WuWaTracker</code> Char (<code>46.2M</code>)</th>
+<th align="center"><code>WuWaTracker</code> Wpn (<code>22.8M</code>)</th>
+<th align="center">Collab <code>1100001</code> <em>(Fresh Pool)</em></th>
+<th align="center"><code>TrackMyPulls</code> Char (<code>7.8M</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">65</td>
+<td align="center"><code>0.80%</code></td>
+<td align="center"><code>1.03%</code></td>
+<td align="center"><code>1.16%</code></td>
+<td align="center"><code>0.90%</code></td>
+<td align="center"><code>1.20%</code></td>
+</tr>
+<tr>
+<td align="center">66</td>
+<td align="center"><code>4.80%</code></td>
+<td align="center"><code>4.97%</code></td>
+<td align="center"><code>5.20%</code></td>
+<td align="center"><code>4.78%</code></td>
+<td align="center"><code>5.22%</code></td>
+</tr>
+<tr>
+<td align="center">67</td>
+<td align="center"><code>8.80%</code></td>
+<td align="center"><code>8.86%</code></td>
+<td align="center"><code>8.98%</code></td>
+<td align="center"><code>8.92%</code></td>
+<td align="center"><code>9.41%</code></td>
+</tr>
+<tr>
+<td align="center">68</td>
+<td align="center"><code>12.80%</code></td>
+<td align="center"><code>12.91%</code></td>
+<td align="center"><code>13.13%</code></td>
+<td align="center"><code>12.84%</code></td>
+<td align="center"><code>13.23%</code></td>
+</tr>
+<tr>
+<td align="center">69</td>
+<td align="center"><code>16.80%</code></td>
+<td align="center"><code>16.87%</code></td>
+<td align="center"><code>16.94%</code></td>
+<td align="center"><code>16.87%</code></td>
+<td align="center"><code>16.86%</code></td>
+</tr>
+<tr>
+<td align="center">70</td>
+<td align="center"><code>20.80%</code></td>
+<td align="center"><code>20.84%</code></td>
+<td align="center"><code>20.72%</code></td>
+<td align="center"><code>20.84%</code></td>
+<td align="center"><code>21.00%</code></td>
+</tr>
+<tr>
+<td align="center"><strong>71</strong> <em>(kink)</em></td>
+<td align="center"><strong><code>28.80%</code></strong></td>
+<td align="center"><strong><code>28.81%</code></strong></td>
+<td align="center"><strong><code>28.51%</code></strong></td>
+<td align="center"><strong><code>28.62%</code></strong></td>
+<td align="center"><strong><code>29.80%</code></strong></td>
+</tr>
+<tr>
+<td align="center">72</td>
+<td align="center"><code>36.80%</code></td>
+<td align="center"><code>36.43%</code></td>
+<td align="center"><code>36.70%</code></td>
+<td align="center"><code>37.42%</code></td>
+<td align="center"><code>35.90%</code></td>
+</tr>
+<tr>
+<td align="center">73</td>
+<td align="center"><code>44.80%</code></td>
+<td align="center"><code>44.56%</code></td>
+<td align="center"><code>44.29%</code></td>
+<td align="center"><code>44.60%</code></td>
+<td align="center"><code>45.02%</code></td>
+</tr>
+<tr>
+<td align="center">74</td>
+<td align="center"><code>52.80%</code></td>
+<td align="center"><code>52.59%</code></td>
+<td align="center"><code>52.12%</code></td>
+<td align="center"><code>52.79%</code></td>
+<td align="center"><code>53.17%</code></td>
+</tr>
+<tr>
+<td align="center">75</td>
+<td align="center"><code>60.80%</code></td>
+<td align="center"><code>59.44%</code></td>
+<td align="center"><code>58.69%</code></td>
+<td align="center"><code>60.68%</code></td>
+<td align="center"><code>60.91%</code></td>
+</tr>
+<tr>
+<td align="center">76</td>
+<td align="center"><code>70.80%</code></td>
+<td align="center"><code>67.93%</code></td>
+<td align="center"><code>67.57%</code></td>
+<td align="center"><strong><code>71.48%</code></strong></td>
+<td align="center"><strong><code>72.54%</code></strong></td>
+</tr>
+<tr>
+<td align="center">77</td>
+<td align="center"><code>80.80%</code></td>
+<td align="center"><code>73.03%</code></td>
+<td align="center"><code>69.48%</code></td>
+<td align="center"><code>78.72%</code></td>
+<td align="center"><code>76.24%</code></td>
+</tr>
+<tr>
+<td align="center">78</td>
+<td align="center"><code>90.80%</code></td>
+<td align="center"><code>70.16%</code></td>
+<td align="center"><code>66.67%</code></td>
+<td align="center"><code>87.00%</code></td>
+<td align="center"><code>96.36%</code></td>
+</tr>
+<tr>
+<td align="center">79</td>
+<td align="center"><code>100.00%</code></td>
+<td align="center"><code>170</code> hits</td>
+<td align="center"><code>102</code> hits</td>
+<td align="center"><code>9</code> hits</td>
+<td align="center"><code>4</code> hits (<code>100%</code>)</td>
+</tr>
+<tr>
+<td align="center">80</td>
+<td align="center"><code>0</code> hits</td>
+<td align="center"><code>120</code> hits <em>(carryover noise)</em></td>
+<td align="center"><code>63</code> hits <em>(carryover noise)</em></td>
+<td align="center"><code>4</code> hits (<code>0.003%</code>)</td>
+<td align="center"><strong><code>0</code> hits</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="b-4-conditional-hazard-h_4k-across-865m-4-drops-k--110">B. <code>4★</code> Conditional Hazard <code>h_4(k)</code> Across <code>8.65M</code> <code>4★</code> Drops (<code>k = 1..10</code>)</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="center">Pull <code>k</code></th>
+<th align="center">Exact 2D Markov (<code>6.0%</code> + <code>5★</code> Reset)</th>
+<th align="center"><code>WuWaTracker</code> Obs (<code>7.35M</code> <code>4★</code>s)</th>
+<th align="center"><code>TrackMyPulls</code> Obs (<code>1.30M</code> <code>4★</code>s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">1</td>
+<td align="center"><code>6.91%</code></td>
+<td align="center"><code>7.04%</code></td>
+<td align="center"><code>7.08%</code></td>
+</tr>
+<tr>
+<td align="center">2</td>
+<td align="center"><code>6.84%</code></td>
+<td align="center"><code>6.95%</code></td>
+<td align="center"><code>7.09%</code></td>
+</tr>
+<tr>
+<td align="center">3</td>
+<td align="center"><code>6.76%</code></td>
+<td align="center"><code>6.87%</code></td>
+<td align="center"><code>6.94%</code></td>
+</tr>
+<tr>
+<td align="center">4</td>
+<td align="center"><code>6.69%</code></td>
+<td align="center"><code>6.81%</code></td>
+<td align="center"><code>6.98%</code></td>
+</tr>
+<tr>
+<td align="center">5</td>
+<td align="center"><code>6.60%</code></td>
+<td align="center"><code>6.72%</code></td>
+<td align="center"><code>6.90%</code></td>
+</tr>
+<tr>
+<td align="center">6</td>
+<td align="center"><code>6.52%</code></td>
+<td align="center"><code>6.63%</code></td>
+<td align="center"><code>6.69%</code></td>
+</tr>
+<tr>
+<td align="center">7</td>
+<td align="center"><code>6.43%</code></td>
+<td align="center"><code>6.51%</code></td>
+<td align="center"><code>6.60%</code></td>
+</tr>
+<tr>
+<td align="center">8</td>
+<td align="center"><code>6.33%</code></td>
+<td align="center"><code>6.41%</code></td>
+<td align="center"><code>6.62%</code></td>
+</tr>
+<tr>
+<td align="center"><strong>9</strong> <em>(no soft pity)</em></td>
+<td align="center"><strong><code>6.23%</code></strong></td>
+<td align="center"><strong><code>6.32%</code></strong></td>
+<td align="center"><strong><code>6.45%</code></strong></td>
+</tr>
+<tr>
+<td align="center"><strong>10</strong> <em>(hard pity)</em></td>
+<td align="center"><code>100.00%</code> (<code>54.14%</code> PMF)</td>
+<td align="center"><code>100.00%</code> (<code>53.60%</code> PMF)</td>
+<td align="center"><code>100.00%</code> (<code>52.96%</code> PMF)</td>
+</tr>
+</tbody>
+</table></div>
+</details>
 <details>
 <summary><strong>Click to expand Sources &#x26; References</strong></summary>
 <ul>
 <li><strong>Official Kuro Games Convene &#x26; Coral Rules (CN):</strong> <a href="https://wiki.bittopup.com/zh-CN/wuthering/news/757">鸣潮官方唤取详情 — 余波珊瑚与残振珊瑚规则 (<code>mc.kurogame.com</code> archive)</a></li>
-<li><strong>Empirical 15M-Pull Reverse-Engineering (OneBST):</strong> <a href="https://www.reddit.com/r/WutheringWaves/comments/1fw3fsi/breakdown_of_wuwa_gacha_system/">Breakdown of WuWa Gacha System (<code>r/WutheringWaves</code>, <code>1fw3fsi</code>)</a> — bias-filtered analysis (<code>>1,000</code> pulls per account) establishing the <code>66–70 (+4%)</code>, <code>71–75 (+8%)</code>, <code>76–78 (+10%)</code>, <code>79 (100%)</code> piecewise curve and post-1.0 <code>4★</code> priority change.</li>
+<li><strong>Live Cross-Tracker Global Stats (<code>79.56M</code> Limited Pulls):</strong> <a href="https://wuwatracker.com/tracker/stats">WuWaTracker Global Statistics</a> (<code>100030</code>, <code>100022</code>, <code>100029</code>, <code>100047</code>, <code>1100001</code>, <code>200030</code>, <code>200025</code>, <code>200023</code>) &#x26; <a href="https://trackmypulls.com/en/wuwa/global-stats">TrackMyPulls WuWa Global Stats</a> (<code>45</code> phases, <code>13.05M</code> total pulls).</li>
+<li><strong>Empirical 15M-Pull Baseline (OneBST):</strong> <a href="https://www.reddit.com/r/WutheringWaves/comments/1fw3fsi/breakdown_of_wuwa_gacha_system/">Breakdown of WuWa Gacha System (<code>r/WutheringWaves</code>, <code>1fw3fsi</code>)</a> — bias-filtered analysis (<code>>1,000</code> pulls per account) establishing the <code>66–70 (+4%)</code>, <code>71–75 (+8%)</code>, <code>76–78 (+10%)</code>, <code>79 (100%)</code> piecewise curve and post-1.0 <code>4★</code> priority change.</li>
 <li><strong>Reference Implementation:</strong> <a href="https://github.com/OneBST/GGanalysis">OneBST / GGanalysis (GitHub)</a> — open-source Markov / convolution gacha probability library.</li>
 <li><strong>Community Coral Cross-Checks:</strong> <a href="https://forum.gamer.com.tw/C.php?bsn=74934&#x26;snA=14182">Bahamut — 鳴潮抽卡規劃：珊瑚推算篇 v2.0 (<code>snA=14182</code>)</a> &#x26; <a href="https://bbs.nga.cn/read.php?tid=45951120">NGA — 满链常驻歪出70余波珊瑚确认 (<code>tid=45951120</code>)</a>.</li>
 <li><strong>Pull History &#x26; Tracker Architecture:</strong> <a href="https://wuwatracker.com/articles/how-to-fix-wuthering-waves-pull-history-issues">WuWaTracker — Pull History &#x26; Retention Documentation</a> — documents <code>record_id</code> Convene URL expiration and 6-month server retention.</li>
