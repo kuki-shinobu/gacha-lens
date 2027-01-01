@@ -230,23 +230,45 @@ In the **Quota Exchange (*配额兑换所*)**, **only Bond Quota (*保障配额*
 
 ### 5.1 Per-Pull Refund Expectation & Confidence Intervals
 
-**Currency conversion baseline:** `1` **Origeometry (*衍质源石*)** = `75` **Oroberyl (*嵌晶玉*)** (`0.15` char pull at `500`/pull) = `25` **Arsenal Tickets (*武库配额*)** (`79.2` Orig = `1,980` AT = `1` `10×` *Arsenal Issue*).
+**Currency & potential baseline:** `1` **Origeometry (*衍质源石*)** = `75` **Oroberyl (*嵌晶玉*)** (`0.15` char pull at `500`/pull) = `25` **Arsenal Tickets (*武库配额*)** (`79.2` Orig = `1,980` AT = `1` `10×` *Arsenal Issue*). Both operators and weapons max at **`P5` (`5/5` Potential / *潜能*) = `6` total copies** (`1` base + `5` dupes); *Bond Quota (保障配额)* starts on the **2nd copy (`P1`)**, while excess *Endpoint / AIC Quota* starts after `P5` (`7th+` copy).
 
 Per **1 character pull** (steady-state `trunc_reset`, excluding 30/60 banner milestones and capped *AIC Quota*):
-- **Character pull refund** (*Bond Quota / 保障配额*, `25` = `1` pull): **`0.091`** mature (`5★` + `6★` dupes; **`0.100`** if reinvested) · **`0.072`** typical new banner (`5★` + off-rate `6★` dupes) · **`0.054`** floor (`5★` dupes only).
-- **Weapon Issue equivalent** (*Arsenal Tickets / 武库配额*, `1,980` AT = `1` `10×` Issue): **`0.0408` Issues** (`80.88` AT/pull, i.e., `1` `10×` Issue per `24.5` char pulls; **`0.0449` Issues** reinvested).
+- **Character pull refund** (*Bond Quota / 保障配额*, `25` = `1` pull):
+  - **Realistic non-dupe UP (Year-1 saver: `~96%` `5★` dupes, `~50%` off-rate `6★` dupes, UP `6★` new):** **`~0.061`** per raw pull (**`~0.064–0.068`** per paid Chartered pull once free 30-pull *Urgent Recruitment* drops are credited).
+  - **Veteran non-dupe UP (all `5★` + all off-rate `6★` owned, UP `6★` new):** **`0.072`** per raw pull.
+  - **Floor (`5★` dupes only, `0` `6★` dupes):** **`0.054`** per raw pull.
+  - **Whale / dupe-pulling ceiling (UP `6★` also a dupe):** **`0.091`** per raw pull (**`0.100`** if reinvested).
+- **Weapon Issue equivalent** (*Arsenal Tickets / 武库配额*, `1,980` AT = `1` `10×` Issue; unaffected by dupe status): **`0.0408` Issues** per raw pull (`80.88` AT/pull, `1` Issue per `24.5` pulls; **`0.046` Issues** per paid Chartered pull incl. 30-pull *Urgent Recruitment* + `120` spark).
 - **From weapon Issues:** **`0`** marginal character pulls (`0` *Bond Quota*; `40.0` *AIC Quota* per `10×` Issue is absorbed by the `350`/banner cap).
 
-Over real pulling batches ($N$ pulls; 200,000-trial exact 2D Markov simulation, mature account, stationary start):
+Over real pulling batches ($N$ pulls; 200,000-trial exact 2D Markov simulation, **realistic Year-1 non-dupe-UP baseline**, stationary start):
 
 | Batch Size $N$ | Char Pull Refund / Pull — **50% CI (IQR)** | Char Pull Refund / Pull — **90% CI** | `10×` Weapon Issue Eq. / Pull — **50% CI (IQR)** | `10×` Weapon Issue Eq. / Pull — **90% CI** |
 | :---: | :---: | :---: | :---: | :---: |
-| **10 pulls** | `0.040 – 0.080` | `0.040 – 0.240` | `0.019 – 0.028` | `0.019 – 0.119` |
-| **60 pulls** | `0.080 – 0.100` | `0.053 – 0.127` | `0.037 – 0.042` | `0.022 – 0.057` |
-| **120 pulls** *(1 spark)* | `0.080 – 0.100` | `0.070 – 0.117` | `0.037 – 0.046` | `0.031 – 0.054` |
-| **300 pulls** | `0.085 – 0.096` | `0.079 – 0.105` | `0.038 – 0.043` | `0.035 – 0.048` |
+| **10 pulls** | `0.040 – 0.080` | `0.000 – 0.160` | `0.019 – 0.028` | `0.019 – 0.119` |
+| **60 pulls** | `0.047 – 0.073` | `0.040 – 0.093` | `0.037 – 0.042` | `0.022 – 0.059` |
+| **120 pulls** *(1 spark)* | `0.050 – 0.070` | `0.043 – 0.083` | `0.037 – 0.046` | `0.031 – 0.054` |
+| **300 pulls** | `0.055 – 0.067` | `0.048 – 0.075` | `0.038 – 0.043` | `0.035 – 0.048` |
 
-*(Single-pull discrete outcomes: `84.7%` `4★` → `0` char, `0.010` Issue; `13.4%` `5★` → `0.40` char, `0.101` Issue; `1.86%` `6★` → `2.00` char if dupe, `1.01` Issues. On a new featured banner where the featured `6★` is not a dupe, shift Char Pull Refund down by `~0.02–0.037`; Weapon Issue Eq. is unaffected.)*
+*(Single-pull discrete outcomes: `84.7%` `4★` → `0` char, `0.010` Issue; `13.4%` `5★` → `0.40` char if dupe, `0.101` Issue; `1.86%` `6★` → `2.00` char if dupe, `1.01` Issues. For a Veteran who already owns all off-rate `6★`s (`0.072` mean), the `N = 120` Char Refund 90% CI shifts to `0.047 – 0.100`; for a whale pulling UP dupes (`0.091` mean), `0.070 – 0.117`.)*
+
+<details>
+<summary><strong>Click to expand Day-1 F2P Conservative 120-Saver Simulation (Why Real Refunds Stay ~0.060–0.068 in Year 1)</strong></summary>
+
+40,000 simulated Day-1 F2P accounts (`2` starter `5★`s + `40` *New Horizons* + `98` launch Basic + `8`/banner Basic + 300-pull std selector; `150` launch Chartered + `40`/banner; **pull only when savings `≥ 120`**, stop at 1 UP copy, exact 3-Banner Relay `5` std + `2` previous limiteds):
+
+| Milestone (Year 1 = 16 Banners) | `5★` Dupe Rate | Std `6★` Owned (All `5`?) | Off-Rate `6★` Dupe Rate | Char Refund / Raw Pull *(90% CI)* | Char Refund / Paid Pull *(incl. 30-UR, 90% CI)* |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Banner 1 (~1 mo)** | `95.0%` | `2.48 / 5` (`0.7%`) | `45.9%` | `0.054` (`0.029–0.080`) | `0.060` (`0.030–0.089`) |
+| **6 mo — Active 120-Saver** | `96.6%` | `3.69 / 5` (`16.1%`) | `58.3%` | `0.060` (`0.050–0.071`) | `0.067` (`0.056–0.079`) |
+| **6 mo — Selective (1 in 3)** | `95.5%` | `3.36 / 5` (`8.4%`) | `44.3%` | `0.056` (`0.044–0.070`) | `0.063` (`0.049–0.078`) |
+| **12 mo — Active 120-Saver** | `96.7%` | `4.36 / 5` (`47.0%`) | `65.2%` | `0.061` (`0.054–0.069`) | `0.068` (`0.060–0.077`) |
+| **12 mo — Selective (1 in 3)** | `94.9%` | `4.05 / 5` (`30.1%`) | `49.4%` | `0.057` (`0.048–0.067`) | `0.064` (`0.054–0.074`) |
+
+- **`5★`s saturate in Month 1 (`95%–97%` dupes)**, so the `5★` floor (`0.054`) kicks in almost immediately.
+- **Standard `6★`s stay incomplete all year** (`53%–70%` of F2P savers still lack at least one standard `6★` at 12 months), and skipping banners leaves the `2` recent limiteds in the 3-Banner Relay unowned — keeping overall `6★` dupes at just `18%–26%` of all `6★` hits.
+
+</details>
 
 <details>
 <summary><strong>Click to expand Exact Bond Quota (保障配额) Rebate Math & Why AIC Quota (集成配额) Is Always Saturated</strong></summary>
