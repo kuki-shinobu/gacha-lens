@@ -124,7 +124,24 @@ const base = import.meta.env.BASE_URL.endsWith('/')
             <span class="field-hint">1,980 AT = 1× 10-weapon Issue (forced 10-pull unit).</span>
           </div>
           <div class="field">
-            <label for="ef-wp-model">40-Weapon 6★ Pity Model</label>
+            <div class="field-label-row">
+              <label for="ef-wp-model">40-Weapon 6★ Pity Model</label>
+              <span class="tip-wrap" id="ef-wp-tip-wrap">
+                <button
+                  id="ef-wp-tip-btn"
+                  class="info-tip"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="ef-wp-tip-pop"
+                  aria-label="Explain Model A vs Model B weapon pity"
+                >?</button>
+                <span id="ef-wp-tip-pop" class="tip-popover" role="tooltip">
+                  Arsenal Issue guarantees ≥1 6★ weapon within 4 Issues (40 weapons), but does not disclose the internal slot order on the 4th dry Issue:<br />
+                  <strong>Model A (default):</strong> Slots 1–9 roll normally (4%); slot 10 forces a 6★ only if all 39 prior weapons missed (<strong>5.55</strong> Issues avg, 43.0% hit Issue 8 spark).<br />
+                  <strong>Model B:</strong> 1 slot in the 4th dry Issue is unconditionally a 6★ + 9 normal slots (<strong>5.47</strong> Issues avg, 40.9% hit Issue 8 spark).
+                </span>
+              </span>
+            </div>
             <select id="ef-wp-model">
               <option value="slot40_pity" selected>Model A — 40th-slot hard pity (5.55 avg)</option>
               <option value="forced_slot_in_4th">Model B — Forced slot in 4th Issue (5.47 avg)</option>
@@ -220,7 +237,7 @@ const base = import.meta.env.BASE_URL.endsWith('/')
     <div class="calc-grid">
       <div>
         <div class="calc-card">
-          <h2>Valuation &amp; Budget</h2>
+          <h2>Valuation &amp; Status</h2>
           <div class="field">
             <label for="ef-w-slider">
               <span>Weapon ÷ Char Ratio (<code>w</code>)</span>
@@ -265,14 +282,9 @@ const base = import.meta.env.BASE_URL.endsWith('/')
             </span>
           </div>
 
-          <div class="field">
-            <label for="ef-budget-usd">USD Spending Budget ($)</label>
-            <input id="ef-budget-usd" type="number" min="0" max="2000" step="5" value="100" />
-          </div>
-
           <label class="check-field">
             <input id="ef-used-first" type="checkbox" />
-            <span>Already used all 6 first-time top-ups (2× / 3×)</span>
+            <span><strong>Initial 3×/2× Origeometry top-ups already used</strong> (skip Initial Top-Ups tier)</span>
           </label>
           <label class="check-field">
             <input id="ef-excl-timegated" type="checkbox" />
@@ -310,27 +322,30 @@ const base = import.meta.env.BASE_URL.endsWith('/')
       <div>
         <div class="calc-card">
           <h2>
-            <span>Recommended Buy Cart</span>
-            <span id="ef-cart-blended" class="badge good">—</span>
+            <span>Spending Buckets (Strict <code id="ef-buckets-unit">$/pull</code> Priority)</span>
+            <span id="ef-2x-status" class="badge good">Initial 3×/2× Available</span>
           </h2>
           <div class="kpi-grid">
             <div class="kpi">
-              <div class="kpi-label">Planned Spend</div>
-              <div id="ef-cart-spend" class="kpi-value">—</div>
-              <div id="ef-cart-rem" class="kpi-sub">—</div>
+              <div class="kpi-label">With Initial 3×/2× (Pre-Repeat)</div>
+              <div id="ef-kpi-with2x" class="kpi-value accent">—</div>
+              <div id="ef-kpi-with2x-sub" class="kpi-sub">—</div>
             </div>
             <div class="kpi">
-              <div class="kpi-label" id="ef-cart-pulls-label">Equiv. Pulls</div>
-              <div id="ef-cart-pulls" class="kpi-value accent">—</div>
-              <div class="kpi-sub">Respects AT unlock ladder</div>
+              <div class="kpi-label">Without Initial 3×/2× (Pre-Repeat)</div>
+              <div id="ef-kpi-no2x" class="kpi-value amber">—</div>
+              <div id="ef-kpi-no2x-sub" class="kpi-sub">—</div>
             </div>
             <div class="kpi">
               <div class="kpi-label">Direct 1:25 AT Cap</div>
-              <div id="ef-cart-wcap" class="kpi-value amber">—</div>
+              <div id="ef-cart-wcap" class="kpi-value">—</div>
               <div class="kpi-sub">Never convert Orig→AT below this w</div>
             </div>
           </div>
-          <div id="ef-cart-list" class="calc-table-wrap"></div>
+          <div id="ef-buckets-table" class="calc-table-wrap"></div>
+          <div class="advisory-box" style="margin-top:0.75rem;">
+            <strong>How to use buckets:</strong> Buy top-down in strict value order and stop at whichever cumulative tier fits your goal. Buckets automatically re-order and drop packs worse than Repeat $69.99 as you move the <code>w</code> slider.
+          </div>
         </div>
 
         <div class="calc-card">
@@ -345,7 +360,6 @@ const base = import.meta.env.BASE_URL.endsWith('/')
     import {
       computeDirectAtConversionCap,
       evaluateEndfieldCosmetic,
-      planEndfieldShopPurchases,
       simulateEndfieldCombined,
       simulateEndfieldOperator,
       simulateEndfieldWeapon,
@@ -354,31 +368,45 @@ const base = import.meta.env.BASE_URL.endsWith('/')
       valueEndfieldShop,
       type EndfieldDossierMode,
       type EndfieldDupeProfile,
+      type EndfieldPackMetrics,
       type EndfieldWeaponPityModel,
     } from '@gacha-lens/endfield';
+    import type { ValuedPack } from '@gacha-lens/core';
     import { renderBarSvg, renderCdfSvg } from '../../lib/charts';
 
     const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
 
-    // Click-to-toggle popover tooltip (never triggers the adjacent <select>)
-    const tipWrap = $('ef-dossier-tip-wrap');
-    const tipBtn = $<HTMLButtonElement>('ef-dossier-tip-btn');
-    tipBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const next = !tipWrap.classList.contains('open');
-      tipWrap.classList.toggle('open', next);
-      tipBtn.setAttribute('aria-expanded', String(next));
-    });
+    // Click-to-toggle popover tooltips (never triggers adjacent <select>)
+    const tipPairs = [
+      { wrap: $('ef-wp-tip-wrap'), btn: $<HTMLButtonElement>('ef-wp-tip-btn') },
+      { wrap: $('ef-dossier-tip-wrap'), btn: $<HTMLButtonElement>('ef-dossier-tip-btn') },
+    ];
+    for (const { wrap, btn } of tipPairs) {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const next = !wrap.classList.contains('open');
+        for (const other of tipPairs) {
+          other.wrap.classList.remove('open');
+          other.btn.setAttribute('aria-expanded', 'false');
+        }
+        wrap.classList.toggle('open', next);
+        btn.setAttribute('aria-expanded', String(next));
+      });
+    }
     document.addEventListener('click', (e) => {
-      if (!tipWrap.contains(e.target as Node)) {
-        tipWrap.classList.remove('open');
-        tipBtn.setAttribute('aria-expanded', 'false');
+      for (const { wrap, btn } of tipPairs) {
+        if (!wrap.contains(e.target as Node)) {
+          wrap.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+        }
       }
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        tipWrap.classList.remove('open');
-        tipBtn.setAttribute('aria-expanded', 'false');
+        for (const { wrap, btn } of tipPairs) {
+          wrap.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+        }
       }
     });
 
@@ -725,7 +753,6 @@ const base = import.meta.env.BASE_URL.endsWith('/')
 
     function renderShop() {
       const dossierMode = $<HTMLSelectElement>('ef-dossier-mode').value as EndfieldDossierMode;
-      const budgetUsd = Math.max(0, Number($<HTMLInputElement>('ef-budget-usd').value) || 0);
       const usedFirst = $<HTMLInputElement>('ef-used-first').checked;
       const exclTimegated = $<HTMLInputElement>('ef-excl-timegated').checked;
       const exclOnetime = $<HTMLInputElement>('ef-excl-onetime').checked;
@@ -733,54 +760,203 @@ const base = import.meta.env.BASE_URL.endsWith('/')
       const valued = valueEndfieldShop({ weaponToCharRatio: currentW, dossierMode });
       const cap = computeDirectAtConversionCap({ dossierMode });
 
-      const excludedIds = new Set<string>();
-      for (const p of valued) {
-        if (usedFirst && p.meta.pack.category === 'topup_first') excludedIds.add(p.id);
-        if (exclTimegated && (p.id === 'monthly_pass' || p.id === 'protocol_customized')) excludedIds.add(p.id);
-        if (exclOnetime && (p.cadence === 'one_time' || p.cadence === 'event')) excludedIds.add(p.id);
-      }
+      const repeat69 = valued.find((p) => p.id === 'topup_repeat_6999');
+      const repeatFloor = repeat69?.usdPerPull ?? Infinity;
+      const isInf = !Number.isFinite(currentW);
+      const unitLabel = isInf ? '$/10× Issue' : '$/pull';
+      const qtyUnit = isInf ? 'Issues' : 'pulls';
 
-      const plan = planEndfieldShopPurchases(
-        { budgetUsd, excludedIds },
-        { weaponToCharRatio: currentW, dossierMode },
-      );
-
-      const unitLabel = Number.isFinite(currentW) ? '$/pull' : '$/10× Issue';
-      $('ef-cart-pulls-label').textContent = Number.isFinite(currentW) ? 'Equiv. Pulls' : '10× Issues';
-      $('ef-cart-spend').textContent = `$${plan.totalUsd.toFixed(2)}`;
-      $('ef-cart-rem').textContent = `$${plan.remainingBudgetUsd.toFixed(2)} unspent`;
-      $('ef-cart-pulls').textContent = plan.totalPulls.toFixed(1);
-      $('ef-cart-blended').textContent =
-        plan.totalPulls > 0 ? `$${plan.blendedUsdPerPull.toFixed(2)} ${unitLabel}` : 'No packs fit';
+      $('ef-buckets-unit').textContent = unitLabel;
       $('ef-cart-wcap').textContent = `${cap.wCap.toFixed(2)}×`;
+      $('ef-2x-status').textContent = usedFirst ? 'Initial 3×/2× Already Used' : 'Initial 3×/2× Available';
+      $('ef-2x-status').className = `badge ${usedFirst ? 'warn' : 'good'}`;
 
-      const inPlanIds = new Set(plan.items.map((i) => i.pack.id));
+      const isPackEligible = (p: ValuedPack<EndfieldPackMetrics>): boolean => {
+        if (p.effectivePulls <= 0) return false;
+        if (p.meta.pack.category === 'topup_repeat') return false;
+        // Drop packs worse than Unlimited Repeat $69.99 at the current w
+        if (p.usdPerPull > repeatFloor + 1e-6) return false;
+        if (exclTimegated && (p.id === 'monthly_pass' || p.id === 'protocol_customized')) return false;
+        if (exclOnetime && (p.cadence === 'one_time' || p.cadence === 'event')) return false;
+        return true;
+      };
 
-      if (plan.items.length === 0) {
-        $('ef-cart-list').innerHTML = `<div style="padding:0.85rem;color:var(--muted);font-size:0.86rem;">Increase budget or uncheck exclusions to generate a buy plan.</div>`;
-      } else {
-        const cartRows = plan.items
-          .map(
-            (item) => `<tr>
-              <td><strong>${item.pack.nameEn}</strong> <span style="color:var(--muted)">(${item.pack.nameZh})</span></td>
-              <td class="num">${item.quantity}×</td>
-              <td class="num">$${item.subtotalUsd.toFixed(2)}</td>
-              <td class="num">${item.subtotalPulls.toFixed(1)}</td>
-              <td class="num"><strong>$${item.pack.usdPerPull.toFixed(2)}</strong></td>
-            </tr>`,
-          )
-          .join('');
-        $('ef-cart-list').innerHTML = `<table class="calc-table">
-          <thead><tr><th>Pack</th><th class="num">Qty</th><th class="num">Subtotal</th><th class="num">${Number.isFinite(currentW) ? 'Pulls' : 'Issues'}</th><th class="num">${unitLabel}</th></tr></thead>
-          <tbody>${cartRows}</tbody>
-        </table>`;
+      const eligibleAll = valued.filter(isPackEligible);
+      const firstPacks = eligibleAll.filter((p) => p.meta.pack.category === 'topup_first');
+      const nonFirstPacks = eligibleAll.filter((p) => p.meta.pack.category !== 'topup_first');
+
+      const packQty = (p: ValuedPack<EndfieldPackMetrics>) =>
+        Number.isFinite(p.maxPurchases) ? p.maxPurchases : 1;
+
+      const sumPacks = (arr: ValuedPack<EndfieldPackMetrics>[]) => {
+        const usd = arr.reduce((s, p) => s + p.priceUsd * packQty(p), 0);
+        const pulls = arr.reduce((s, p) => s + p.effectivePulls * packQty(p), 0);
+        return { usd, pulls, rate: pulls > 0 ? usd / pulls : Infinity };
+      };
+
+      const with2xSum = sumPacks(eligibleAll);
+      const no2xSum = sumPacks(nonFirstPacks);
+
+      $('ef-kpi-with2x').textContent = `$${with2xSum.usd.toFixed(0)} → ${with2xSum.pulls.toFixed(0)} ${qtyUnit}`;
+      $('ef-kpi-with2x-sub').textContent =
+        with2xSum.pulls > 0 ? `Blended $${with2xSum.rate.toFixed(2)} ${unitLabel} (${eligibleAll.length} packs)` : 'No packs selected';
+      $('ef-kpi-no2x').textContent = `$${no2xSum.usd.toFixed(0)} → ${no2xSum.pulls.toFixed(0)} ${qtyUnit}`;
+      $('ef-kpi-no2x-sub').textContent =
+        no2xSum.pulls > 0 ? `Blended $${no2xSum.rate.toFixed(2)} ${unitLabel} (${nonFirstPacks.length} packs)` : 'No packs selected';
+
+      // Group non-first packs into tight similar-$/pull tiers (within ~14% of each tier's cheapest pack)
+      type BucketSpec = {
+        readonly sortRate: number;
+        readonly title: string;
+        readonly packs: ValuedPack<EndfieldPackMetrics>[];
+        readonly skipped?: boolean;
+      };
+
+      const dynamicBuckets: BucketSpec[] = [];
+      let currentGroup: ValuedPack<EndfieldPackMetrics>[] = [];
+      let groupAnchorRate = 0;
+
+      const flushGroup = () => {
+        if (currentGroup.length === 0) return;
+        const s = sumPacks(currentGroup);
+        const first = currentGroup[0]!;
+        const title =
+          currentGroup.length === 1
+            ? first.nameEn
+            : first.meta.pack.category === 'bundle_at'
+              ? 'Pure AT Packs (Tiered Ladder)'
+              : 'Limited & Hybrid Bundles';
+        dynamicBuckets.push({
+          sortRate: s.rate,
+          title,
+          packs: currentGroup,
+        });
+        currentGroup = [];
+      };
+
+      for (const p of nonFirstPacks) {
+        if (currentGroup.length === 0) {
+          currentGroup = [p];
+          groupAnchorRate = p.usdPerPull;
+        } else {
+          const sameCategory = currentGroup[0]!.meta.pack.category === p.meta.pack.category;
+          const closeRate = p.usdPerPull <= groupAnchorRate * 1.15 + 1e-6;
+          if (closeRate && (sameCategory || p.priceUsd <= 1.0 || currentGroup[0]!.priceUsd <= 1.0)) {
+            currentGroup.push(p);
+          } else {
+            flushGroup();
+            currentGroup = [p];
+            groupAnchorRate = p.usdPerPull;
+          }
+        }
       }
+      flushGroup();
+
+      if (firstPacks.length > 0) {
+        const fs = sumPacks(firstPacks);
+        dynamicBuckets.push({
+          sortRate: fs.rate,
+          title: 'All 6 Initial 3×/2× Origeometry Top-Ups',
+          packs: firstPacks,
+          skipped: usedFirst,
+        });
+      }
+
+      dynamicBuckets.sort((a, b) => a.sortRate - b.sortRate);
+
+      let cumUsd = 0;
+      let cumPulls = 0;
+      const bucketRows: string[] = [];
+
+      dynamicBuckets.forEach((b, idx) => {
+        const s = sumPacks(b.packs);
+        const minR = Math.min(...b.packs.map((p) => p.usdPerPull));
+        const maxR = Math.max(...b.packs.map((p) => p.usdPerPull));
+        const rangeLabel =
+          Math.abs(maxR - minR) < 0.015
+            ? `$${s.rate.toFixed(2)}`
+            : `$${minR.toFixed(2)} – $${maxR.toFixed(2)}`;
+        const packLabels = b.packs
+          .map((p) => {
+            const q = packQty(p);
+            const qPrefix = q > 1 ? `${q}× ` : '';
+            return p.meta.pack.category === 'topup_first'
+              ? `$${p.priceUsd.toFixed(2)}`
+              : `${qPrefix}${p.nameEn} ($${p.priceUsd.toFixed(2)})`;
+          })
+          .join(' · ');
+
+        if (b.skipped) {
+          bucketRows.push(`<tr class="bucket-skipped">
+            <td><strong>Tier ${idx + 1} · ${b.title}</strong><div style="font-size:0.76rem;color:var(--muted)">Already used — skipped in cumulative totals</div></td>
+            <td class="num">$${s.usd.toFixed(2)}</td>
+            <td class="num">${s.pulls.toFixed(1)}</td>
+            <td class="num">$${s.rate.toFixed(2)}</td>
+            <td class="num">—</td>
+            <td class="num">—</td>
+          </tr>`);
+        } else {
+          cumUsd += s.usd;
+          cumPulls += s.pulls;
+          const cumRate = cumPulls > 0 ? cumUsd / cumPulls : Infinity;
+          bucketRows.push(`<tr class="in-plan">
+            <td>
+              <strong>Tier ${idx + 1} · ${b.title}</strong> <span class="badge">${rangeLabel}</span>
+              <div style="font-size:0.76rem;color:var(--muted);margin-top:0.2rem">${packLabels}</div>
+            </td>
+            <td class="num">+$${s.usd.toFixed(2)}</td>
+            <td class="num">+${s.pulls.toFixed(1)}</td>
+            <td class="num"><strong>$${s.rate.toFixed(2)}</strong></td>
+            <td class="num"><strong>$${cumUsd.toFixed(2)}</strong><div style="font-size:0.75rem;color:var(--muted)">${cumPulls.toFixed(1)} ${qtyUnit}</div></td>
+            <td class="num"><strong>$${cumRate.toFixed(2)}</strong></td>
+          </tr>`);
+        }
+      });
+
+      if (repeat69 && repeat69.effectivePulls > 0) {
+        const afterRepUsd = cumUsd + repeat69.priceUsd;
+        const afterRepPulls = cumPulls + repeat69.effectivePulls;
+        bucketRows.push(`<tr>
+          <td>
+            <strong>Tier ${dynamicBuckets.length + 1} · Repeat $69.99 Top-Up (Unlimited)</strong> <span class="badge warn">$${repeat69.usdPerPull.toFixed(2)}</span>
+            <div style="font-size:0.76rem;color:var(--muted);margin-top:0.2rem">Only after clearing above tiers · +$69.99 (+${repeat69.effectivePulls.toFixed(1)} ${qtyUnit}) per repeat</div>
+          </td>
+          <td class="num">+$69.99</td>
+          <td class="num">+${repeat69.effectivePulls.toFixed(1)}</td>
+          <td class="num">$${repeat69.usdPerPull.toFixed(2)}</td>
+          <td class="num">$${afterRepUsd.toFixed(2)}<div style="font-size:0.75rem;color:var(--muted)">${afterRepPulls.toFixed(1)} ${qtyUnit}</div></td>
+          <td class="num">$${(afterRepUsd / afterRepPulls).toFixed(2)}</td>
+        </tr>`);
+      }
+
+      $('ef-buckets-table').innerHTML = `<table class="calc-table">
+        <thead><tr>
+          <th>Spending Bucket (Buy Top-Down)</th>
+          <th class="num">Tier $</th>
+          <th class="num">Tier ${qtyUnit}</th>
+          <th class="num">Tier ${unitLabel}</th>
+          <th class="num">Cumulative</th>
+          <th class="num">Blended ${unitLabel}</th>
+        </tr></thead>
+        <tbody>${bucketRows.join('')}</tbody>
+      </table>`;
+
+      const activeIds = new Set(
+        (usedFirst ? nonFirstPacks : eligibleAll).map((p) => p.id),
+      );
 
       const tableRows = valued
         .map((p, idx) => {
           const isTrap = p.effectivePulls <= 0;
+          const isSkippedFirst = usedFirst && p.meta.pack.category === 'topup_first';
           const rankLabel = isTrap ? '—' : String(idx + 1);
-          const rowClass = isTrap ? 'trap-row' : inPlanIds.has(p.id) ? 'in-plan' : '';
+          const rowClass = isTrap
+            ? 'trap-row'
+            : isSkippedFirst
+              ? 'bucket-skipped'
+              : activeIds.has(p.id)
+                ? 'in-plan'
+                : '';
           const be = p.meta.breakEvenWVsValueAt;
           const beStr = isTrap
             ? 'Trap'
@@ -829,9 +1005,8 @@ const base = import.meta.env.BASE_URL.endsWith('/')
         `(vs. your marginal pack at $${marginal.toFixed(2)}/pull).`;
     }
 
-    ['ef-dossier-mode', 'ef-budget-usd', 'ef-used-first', 'ef-excl-timegated', 'ef-excl-onetime', 'ef-cosmetic-item', 'ef-cosmetic-tier']
+    ['ef-dossier-mode', 'ef-used-first', 'ef-excl-timegated', 'ef-excl-onetime', 'ef-cosmetic-item', 'ef-cosmetic-tier']
       .forEach((id) => $(id).addEventListener('change', renderShop));
-    $('ef-budget-usd').addEventListener('input', renderShop);
 
     runSim();
     renderShop();
