@@ -136,7 +136,7 @@ export function simulateWuwaTarget(options: WuwaSimOptions = {}): WuwaSimResult 
             coral += star4Base; // 4★ weapon always gives 3 coral
           } else {
             guar4 = true;
-            // Off-rate 4★ on weapon banner: ~35.5% 4★ Resonator, ~64.5% 4★ Weapon
+            // Off-rate 4★ on weapon banner: verified 50/50 split (50% 4★ Resonator, 50% 4★ Weapon)
             const is4Resonator = rng.next() < offRate4ResonatorShare;
             coral += is4Resonator && offRate4ResonatorOverflow ? star4Overflow : star4Base;
           }
