@@ -102,12 +102,12 @@ Conversion baseline: `1` **Lunite (*月相*)** = `1` **Astrite (*星声*)**, and
 
 | US Price | Base Lunite | First-Time `2×` Total *(Pulls)* | First `$/pull` *(Rank)* | Permanent Repeat Bonus *(Total / Pulls)* | Repeat `$/pull` *(Rank)* |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **\$29.99** | `1,980` | `3,960` *(`24.75`)* | **`$1.21`** **(#1 Best 1st)** | `+260` *(`2,240` / `14.00`)* | `$2.14` (#3) |
-| **\$49.99** | `3,280` | `6,560` *(`41.00`)* | `$1.22` (#2 — `$1.219`) | `+600` *(`3,880` / `24.25`)* | `$2.06` (#2) |
-| **\$14.99** | `980` | `1,960` *(`12.25`)* | `$1.22` (#3 — `$1.224`) | `+110` *(`1,090` / `6.81`)* | `$2.20` (#4) |
-| **\$99.99** | `6,480` | `12,960` *(`81.00`)* | `$1.23` (#4) | **`+1,600`** *(`8,080` / `50.50`)* | **`$1.98`** **(#1 Best Repeat)** |
-| **\$0.99** | `60` | `120` *(`0.75`)* | `$1.32` (#5) | **`+0`** *(`60` / `0.38`)* | **`$2.64`** **(#6 Worst Repeat)** |
-| **\$4.99** | `300` | `600` *(`3.75`)* | **`$1.33`** **(#6 Worst 1st)** | `+30` *(`330` / `2.06`)* | `$2.42` (#5) |
+| **\$29.99** | `1,980` | `3,960` *(`24.75`)* | **`$1.212`** **(#1 Best 1st)** | `+260` *(`2,240` / `14.00`)* | `$2.14` (#3) |
+| **\$49.99** | `3,280` | `6,560` *(`41.00`)* | `$1.219` (#2) | `+600` *(`3,880` / `24.25`)* | `$2.06` (#2) |
+| **\$14.99** | `980` | `1,960` *(`12.25`)* | `$1.224` (#3) | `+110` *(`1,090` / `6.81`)* | `$2.20` (#4) |
+| **\$99.99** | `6,480` | `12,960` *(`81.00`)* | `$1.234` (#4) | **`+1,600`** *(`8,080` / `50.50`)* | **`$1.98`** **(#1 Best Repeat)** |
+| **\$0.99** | `60` | `120` *(`0.75`)* | `$1.320` (#5) | **`+0`** *(`60` / `0.38`)* | **`$2.64`** **(#6 Worst Repeat)** |
+| **\$4.99** | `300` | `600` *(`3.75`)* | **`$1.331`** **(#6 Worst 1st)** | `+30` *(`330` / `2.06`)* | `$2.42` (#5) |
 
 - **US USD first-time quirk:** Because US tiers round to `.99` while base Lunites follow CN yuan pricing (`¥6 / ¥30 / ¥98 / ¥198 / ¥328 / ¥648`), **\$29.99 (`$1.212/pull`) beats \$99.99 (`$1.234/pull`)** on first purchase — and **\$0.99 (`$1.320/pull`) edges out \$4.99 (`$1.331/pull`)**.
 - **Repeat purchases follow strict size order:** Once `2×` is consumed, larger tiers carry much larger repeat bonuses (`+24.7%` on \$99.99 down to `+0%` on \$0.99), making **\$99.99 (`$1.98/pull`)** the clear repeat floor.
@@ -128,7 +128,7 @@ Paying **\$3.99 USD** on debut instead of waiting one patch and spending `400` *
 
 | Cosmetic Item (v3.4 – v4.0 Official Pricing) | Debut Patch (Direct USD) | Subsequent Patches (In-Game) | Implied `$/pull` Saved | Cost via Repeat \$99.99 Top-Up |
 | :--- | :---: | :---: | :---: | :---: |
-| **Resonator Accessory (*角色配饰*)** *(e.g., Unbound Brilliance, Corner of the Star Sea, Crown of Silver Thorns, Sleepy Cat)* | **\$3.99** | **`400` *Astrite (星声)*** *(`2.50` pulls)* | **`$1.60`** *(`$1.596`)* | \$4.95 *(debut USD saves `19.4%`)* |
+| **Resonator Accessory (*角色配饰*)** *(e.g., Unbound Brilliance, Corner of the Star Sea, Crown of Silver Thorns, Sleepy Cat)* | **\$3.99** | **`400` *Astrite (星声)*** *(`2.50` pulls)* | **`$1.60`** | \$4.95 *(debut USD saves `19.4%`)* |
 
 #### Buy Debut USD (\$3.99) or Wait for `400` *Astrites* (`2.50` Pulls)? — By Spending Tier
 
