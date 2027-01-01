@@ -776,31 +776,43 @@ const base = import.meta.env.BASE_URL.endsWith('/')
         $('ef-kpi-side').textContent = `${sim.netExtraIssuesNeeded.mean.toFixed(2)} Issues`;
         $('ef-kpi-side-sub').textContent = `Med ${sim.netExtraIssuesNeeded.p50.toFixed(1)} · P90 ${sim.netExtraIssuesNeeded.p90.toFixed(1)} Issues`;
 
-        const xMax = Math.max(savedIssues + 1, Math.ceil(sim.netExtraIssuesNeeded.p975));
+        const xMax = Math.max(10, charBudget, Math.ceil(sim.paidCharPulls.p975 / 10) * 10);
+        const step = Math.max(1, Math.round(xMax / 100));
         const pts: { x: number; cdf: number }[] = [];
-        const steps = 60;
-        for (let i = 0; i <= steps; i++) {
-          const x = (xMax * i) / steps;
-          pts.push({ x, cdf: sim.probExtraIssuesWithin(x) });
+        const opPts: { x: number; cdf: number }[] = [];
+        for (let x = 0; x <= xMax; x += step) {
+          pts.push({ x, cdf: sim.probBothWithinBudget(x, savedAt) });
+          opPts.push({ x, cdf: sim.probBothWithinBudget(x, Infinity) });
         }
-        const savedIssuesFmt = Number(savedIssues.toFixed(2));
+        if (pts[pts.length - 1]?.x !== xMax) {
+          pts.push({ x: xMax, cdf: sim.probBothWithinBudget(xMax, savedAt) });
+          opPts.push({ x: xMax, cdf: sim.probBothWithinBudget(xMax, Infinity) });
+        }
+        const savedLabel =
+          budgetUnit === 'currency'
+            ? `${Math.round(savedAt).toLocaleString()} AT`
+            : `${Number(savedIssues.toFixed(2))} saved Iss`;
         mountCdfChart($('ef-sim-chart'), pts, {
-          title: 'Cumulative Probability vs. Saved Weapon Issues Needed (After Crediting Char-Pull AT)',
-          xLabel: 'Extra Saved 10× Weapon Issues Needed (1,980 AT each)',
-          yLabel: 'Probability Weapon Is Covered',
-          markerValue: savedIssues,
-          markerLabel:
-            budgetUnit === 'currency'
-              ? `${Math.round(savedAt).toLocaleString()} AT (${savedIssuesFmt} Iss): ${(sim.probExtraIssuesWithin(savedIssues) * 100).toFixed(1)}%`
-              : `${savedIssuesFmt} saved Issues: ${(sim.probExtraIssuesWithin(savedIssues) * 100).toFixed(1)}%`,
+          title: `Joint Probability vs. Char Pulls (with ${savedLabel})`,
+          xLabel: 'Paid Operator Pulls (Strict-Stop; Earned AT + Saved AT fund Sig)',
+          yLabel: 'Cumulative Probability',
+          markerValue: charBudget,
+          markerLabel: `${charBudget} pulls: ${(outcome.jointSuccessProb * 100).toFixed(1)}%`,
           xMin: 0,
           xMax,
-          hoverStep: 0.1,
-          evalCdfAt: (x) => sim.probExtraIssuesWithin(x),
-          formatHover: (x, cdf) => ({
-            line1: `${x.toFixed(1)} saved Issues (${Math.round(x * 1980).toLocaleString()} AT)`,
-            line2: `Weapon covered: ${(cdf * 100).toFixed(1)}%`,
-          }),
+          hoverStep: 1,
+          evalCdfAt: (x) => sim.probBothWithinBudget(Math.round(x), savedAt),
+          secondaryPoints: opPts,
+          evalSecondaryAt: (x) => sim.probBothWithinBudget(Math.round(x), Infinity),
+          primaryLabel: 'Both (Op+Sig)',
+          secondaryLabel: 'Op only',
+          formatHover: (x, cdf, opCdf) => {
+            const k = Math.round(x);
+            return {
+              line1: `${k} char pulls (${(k * 500).toLocaleString()} Oroberyl)`,
+              line2: `Both: ${(cdf * 100).toFixed(1)}% · Op only: ${((opCdf ?? 0) * 100).toFixed(1)}%`,
+            };
+          },
         });
 
         const leftoverLine =
