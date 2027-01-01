@@ -5,7 +5,7 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description: string;
-  active?: 'home' | 'endfield' | 'endfield-usd' | 'wuwa' | 'wuwa-usd';
+  active?: 'home' | 'endfield' | 'endfield-usd' | 'endfield-calc' | 'wuwa' | 'wuwa-usd' | 'wuwa-calc';
 }
 
 const { title, description, active = 'home' } = Astro.props;
@@ -48,34 +48,51 @@ const base = import.meta.env.BASE_URL.endsWith('/')
           <a class="nav-link" href={base} aria-current={active === 'home' ? 'page' : undefined}>
             Overview
           </a>
+          <span class="nav-sep" aria-hidden="true">|</span>
+          <a
+            class="nav-link"
+            href={`${base}endfield/calculator/`}
+            aria-current={active === 'endfield-calc' ? 'page' : undefined}
+          >
+            Endfield App
+          </a>
           <a
             class="nav-link"
             href={`${base}endfield/math/`}
             aria-current={active === 'endfield' ? 'page' : undefined}
           >
-            Endfield Math (终末地)
+            Math
           </a>
           <a
             class="nav-link"
             href={`${base}endfield/usd-value/`}
             aria-current={active === 'endfield-usd' ? 'page' : undefined}
           >
-            Endfield USD
+            USD
+          </a>
+          <span class="nav-sep" aria-hidden="true">|</span>
+          <a
+            class="nav-link"
+            href={`${base}wuwa/calculator/`}
+            aria-current={active === 'wuwa-calc' ? 'page' : undefined}
+          >
+            WuWa App
           </a>
           <a
             class="nav-link"
             href={`${base}wuwa/math/`}
             aria-current={active === 'wuwa' ? 'page' : undefined}
           >
-            WuWa Math (鸣潮)
+            Math
           </a>
           <a
             class="nav-link"
             href={`${base}wuwa/usd-value/`}
             aria-current={active === 'wuwa-usd' ? 'page' : undefined}
           >
-            WuWa USD
+            USD
           </a>
+          <span class="nav-sep" aria-hidden="true">|</span>
           <a
             class="nav-link"
             href="https://github.com/kuki-shinobu/gacha-lens"

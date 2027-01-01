@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { ENDFIELD_METADATA } from '@gacha-lens/endfield';
+import { WUWA_METADATA } from '@gacha-lens/wuwa';
 
 const base = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
@@ -9,16 +10,48 @@ const base = import.meta.env.BASE_URL.endsWith('/')
 
 <BaseLayout
   title="Overview"
-  description="Exact gacha probability math, Markov-chain verification, and Americas/Europe USD value analysis for Arknights: Endfield and Wuthering Waves."
+  description="Exact gacha probability math, interactive browser pull simulators, and Americas/Europe US USD pack value optimizers for Arknights: Endfield and Wuthering Waves."
   active="home"
 >
   <section class="hero">
-    <h1>Exact Gacha Math &amp; Value Analysis</h1>
+    <h1>Exact Gacha Math, Simulators &amp; USD Pack Optimizers</h1>
     <p class="hero-lead">
-      Verified per-pull probability distributions, exact 2D Markov pity solvers, and transparent USD
-      shop pack valuation. Every formula below compiles directly from our audited Markdown specs with
-      bilingual English / Chinese (中文) terminology.
+      Interactive client-side pull simulators, exact 2D Markov pity solvers, and transparent US USD
+      budget planners backed by audited bilingual English / Chinese (中文) mathematical specs.
     </p>
+  </section>
+
+  <h2 class="section-heading">Interactive Web Calculators (Live in Browser)</h2>
+  <section class="card-grid" aria-label="Interactive gacha calculators">
+    <a class="game-card" href={`${base}endfield/calculator/`}>
+      <span class="card-meta">Interactive App · {ENDFIELD_METADATA.region}</span>
+      <h2>{ENDFIELD_METADATA.nameEn} ({ENDFIELD_METADATA.nameZh}) — Simulator &amp; Optimizer</h2>
+      <p>
+        Simulate Chartered Headhunting (特许寻访) &amp; Arsenal Issue (武库申领) from any pity or
+        pull count, drag the Weapon ÷ Char (<code>w</code>) slider to re-rank all 25 US USD packs
+        live, and build an optimal USD cart respecting the AT unlock ladder.
+      </p>
+      <div class="card-stats">
+        <span><strong>Exact 2D DP</strong> + Monte Carlo</span>
+        <span><strong>Live w-slider</strong> pack ranker</span>
+        <span><strong>Outfit</strong> USD vs. Orig</span>
+      </div>
+    </a>
+
+    <a class="game-card" href={`${base}wuwa/calculator/`}>
+      <span class="card-meta">Interactive App · {WUWA_METADATA.region}</span>
+      <h2>{WUWA_METADATA.nameEn} ({WUWA_METADATA.nameZh}) — Simulator &amp; Optimizer</h2>
+      <p>
+        Forecast S0..S6 + R1..R5 pull budgets with post-1.0 soft pity and Afterglow Coral (余波珊瑚)
+        Waveband optimization, plan your US USD cart, and translate rotating shop pack names across
+        v1.x–v4.0+ (CoLynch&apos;s / 柯林奇).
+      </p>
+      <div class="card-stats">
+        <span><strong>S0..S6 + R1..R5</strong> Coral sim</span>
+        <span><strong>v1.x–v4.0</strong> pack name lookup</span>
+        <span><strong>Accessory</strong> $3.99 vs. 400 星声</span>
+      </div>
+    </a>
   </section>
 
   <h2 class="section-heading">Verified Specs &amp; Value Guides</h2>
@@ -68,12 +101,12 @@ const base = import.meta.env.BASE_URL.endsWith('/')
     </a>
 
     <a class="game-card" href={`${base}wuwa/usd-value/`}>
-      <span class="card-meta">America · USD Shop Guide</span>
+      <span class="card-meta">{WUWA_METADATA.region} · {WUWA_METADATA.currency} Shop Guide</span>
       <h2>WuWa (鸣潮) — US USD Shop &amp; Pack Value</h2>
       <p>
         Complete US USD shop buy order in <code>$/pull</code>, all 6 Lunite (月相) first-time 2×
-        &amp; repeat tiers, debut-USD vs. subsequent-Astrite accessories, Afterglow Coral Waveband
-        USD savings, and common shop traps.
+        &amp; repeat tiers, v1.x–v4.0 rotating pack naming guide, debut-USD vs. subsequent-Astrite
+        accessories, and Afterglow Coral Waveband USD savings.
       </p>
       <div class="card-stats">
         <span><strong>$0.27/pull</strong> Monthly Pass</span>
@@ -83,7 +116,7 @@ const base = import.meta.env.BASE_URL.endsWith('/')
     </a>
   </section>
 
-  <h2 class="section-heading">Build Roadmap (Incremental PRs)</h2>
+  <h2 class="section-heading">Build Roadmap</h2>
   <section class="roadmap-list" aria-label="Project build roadmap">
     <div class="roadmap-item">
       <span class="roadmap-tag live">Live · PR #1–#4</span>
@@ -91,19 +124,14 @@ const base = import.meta.env.BASE_URL.endsWith('/')
       <p>Single-source Markdown specs for Endfield &amp; WuWa rendered with KaTeX, adaptive dark/light SVGs, and per-PR HTML previews.</p>
     </div>
     <div class="roadmap-item">
-      <span class="roadmap-tag">Next · PR #5–#6</span>
-      <h3>Exact TypeScript Engine</h3>
-      <p>Game-agnostic 2D Markov solver, exact banner DP, seeded Monte Carlo, and Endfield + WuWa benchmark tests.</p>
+      <span class="roadmap-tag live">Live · PR #5</span>
+      <h3>Exact TS Engine &amp; Interactive Calculators</h3>
+      <p>Shared Markov/DP/Monte Carlo + US USD shop optimizer packages powering live Endfield &amp; WuWa browser apps.</p>
     </div>
     <div class="roadmap-item">
-      <span class="roadmap-tag">Planned · PR #7</span>
-      <h3>USD Shop Catalog &amp; Economy Engine</h3>
-      <p>Verified US USD pack datasets, interactive Weapon÷Char weight slider, and outfit currency advisor.</p>
-    </div>
-    <div class="roadmap-item">
-      <span class="roadmap-tag">Planned · PR #8</span>
-      <h3>Browser Sim &amp; Pull Analyzer</h3>
-      <p>Web Worker Monte Carlo simulator plus 100% local JSON/CSV pull-history luck scorer.</p>
+      <span class="roadmap-tag">Planned · Next</span>
+      <h3>Local Pull-History Luck Analyzer</h3>
+      <p>100% client-side JSON/CSV pull-log import scoring exact pity percentile &amp; 50/50 luck with zero data uploaded.</p>
     </div>
   </section>
 </BaseLayout>

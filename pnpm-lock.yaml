@@ -193,6 +193,9 @@ importers:
       '@gacha-lens/endfield':
         specifier: workspace:*
         version: link:../../packages/games/endfield
+      '@gacha-lens/wuwa':
+        specifier: workspace:*
+        version: link:../../packages/games/wuwa
       astro:
         specifier: ^5.7.10
         version: 5.18.2(@types/node@26.6.12)(rollup@4.71.1)(typescript@5.9.3)(yaml@2.9.1)
