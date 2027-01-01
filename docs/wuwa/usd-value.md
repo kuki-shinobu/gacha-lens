@@ -18,18 +18,16 @@
 
 1. **Lunite Subscription (*月相观测卡*) — \$4.99** `[Per-month, 30d]` *(`$0.27/pull` — `300` Lunite + `2,700` Astrite)*
 2. **Weekly Subscription (*周卡*) — \$9.99** `[Event 1×, v3.1+]` *(`$0.70/pull` — `680` Lunite + `1,600` Astrite)*
-3. **Anniversary Micro Pack (*Reunion's Tidal Aid*) — \$1.99** `[Anniversary 1×]` *(`$0.99/pull` — `1` Radiant + `1` Forging)*
-4. **Anniversary Collection (*Reunion's Tidal Collection*) — \$19.99** `[Anniversary 1×]` *(`$1.00/pull` — `10` Radiant + `10` Forging)*
+3. **Reunion's Tidal Aid (*团圆的唤取驰援*) — \$1.99** `[Anniversary 1×]` *(`$0.99/pull` — `1` Radiant + `1` Forging)*
+4. **Reunion's Tidal Collection (*团圆的波纹珍藏*) — \$19.99** `[Anniversary 1×]` *(`$1.00/pull` — `10` Radiant + `10` Forging)*
 5. **Pioneer Podcast: Insider Channel (*先约电台 · 寰宇频道*) — \$9.99** `[Per-version 1×]` *(`$1.08/pull` + `4★` BP weapon + mats)*
-6. **First-Time `2×` Lunite Top-Ups (Top 4):** **\$29.99** → **\$49.99** → **\$14.99** → **\$99.99** `[One-time, anniv. reset]` *(`$1.21 – $1.23/pull`, flexible)*
-7. **Remaining First-Time `2×` Lunite Top-Ups:** **\$0.99** → **\$4.99** `[One-time, anniv. reset]` *(`$1.32 – $1.33/pull`, flexible)*
-8. **Radiant Collection I (*浮金珍藏 I*) — \$9.99** `[Per-version 1×]` *(`$1.33/pull` — `5` Radiant + `400` Astrite)*
-9. **Forging Collection (*铸潮珍藏*) — \$9.99** `[Per-version 1×]` *(`$1.33/pull` — `5` Forging + `400` Astrite, weapon-locked)*
-10. **Monthly Aid (*月度补给*) — \$19.99** `[Per-month 1×]` *(`$1.52/pull` — `5` Radiant + `5` Forging + `500` Astrite)*
-11. **Version Mega Chest (*Astro-Calibration Protocol* etc.) — \$39.99** `[Special / Version 1×]` *(`$1.52/pull` — `4,200` Astrite equiv.)*
-12. **Radiant Collection II (*浮金珍藏 II*) — \$29.99** `[Per-version 1×]` *(`$1.65/pull` — `15` Radiant + `500` Astrite)*
-13. **Repeat Lunite Top-Ups (Top 3):** **\$99.99 (`+1,600`)** → **\$49.99 (`+600`)** → **\$29.99 (`+260`)** `[Unlimited]` *(`$1.98 – $2.14/pull`)*
-14. **Repeat Lunite Top-Ups (Bottom 3):** **\$14.99 (`+110`)** → **\$4.99 (`+30`)** → **\$0.99 (`+0`)** `[Unlimited]` *(`$2.20 – $2.64/pull`)*
+6. **All 6 First-Time `2×` Lunite (*月相*) Top-Ups** `[One-time, anniv. reset]` *(`$1.21 – $1.33/pull`, flexible — see [Section 2](#2-all-6-us-lunite-月相-top-up-tiers) for tier order)*
+7. **Radiant Collection I (*浮金珍藏Ⅰ*) — \$9.99** `[Per-version 1×]` *(`$1.33/pull` — `5` Radiant + `400` Astrite)*
+8. **Forging Collection (*铸潮珍藏Ⅰ*) — \$9.99** `[Per-version 1×]` *(`$1.33/pull` — `5` Forging + `400` Astrite, weapon-locked)*
+9. **Monthly Aid (*月度驰援*) — \$19.99** `[Per-month 1×]` *(`$1.52/pull` — `5` Radiant + `5` Forging + `500` Astrite)*
+10. **Astro-Calibration Protocol (*星寰校准协议*) — \$39.99** `[Special / Version 1×]` *(`$1.52/pull` — `4,200` Astrite equiv.)*
+11. **Radiant Collection II (*浮金珍藏Ⅱ*) — \$29.99** `[Per-version 1×]` *(`$1.65/pull` — `15` Radiant + `500` Astrite)*
+12. **All 6 Repeat Lunite (*月相*) Top-Ups** `[Unlimited]` *(`$1.98 – $2.64/pull`, flexible — see [Section 2](#2-all-6-us-lunite-月相-top-up-tiers) for tier order)*
 
 > [!NOTE]
 > **Spending-event caveat:** During cumulative top-up events (e.g., v3.1 / v3.7 *Moonlit Path*), **Pioneer Podcast (*先约电台*) grants `0` event points/rings** — only direct Lunite top-ups, Subscriptions, and Shop bundles count. For **Resonator Accessories (*配饰*)** that switch from debut USD (\$3.99) to in-game currency (`400` *Astrites*) next patch, see [Section 3](#3-accessories-配饰-debut-usd-vs-subsequent-astrite--target-costs).
@@ -38,42 +36,32 @@
 
 ## 1. Complete US USD Shop Value Table (All Packs)
 
-**Single unit: `$/pull`** (USD per limited Convene pull, **lower = better**). Because *Radiant Tide (浮金波纹)* and *Forging Tide (铸潮波纹)* both cost `160` *Astrite (星声)*, a flexible pull and a banner-specific limited pull have the same nominal cost — `Pull Type` flags whether a pack locks part of its pulls to Character or Weapon banners. *(Seasonal theme prefixes on recurring version packs — e.g., Vault's / Champion's / Truthseeker's / CoLynch's — rotate every patch with identical contents and pricing.)*
+**Single unit: `$/pull`** (USD per limited Convene pull, **lower = better**). Because *Radiant Tide (浮金波纹)* and *Forging Tide (铸潮波纹)* both cost `160` *Astrite (星声)*, a flexible pull and a banner-specific limited pull have the same nominal cost — `Pull Type` flags whether a pack locks part of its pulls to Character or Weapon banners. *(Seasonal theme prefixes on recurring version packs — e.g., Vault's / Champion's / Truthseeker's / CoLynch's / 金库 / 冠军 / 求索 — rotate every patch with identical contents and pricing.)*
 
 | Rank | Pack / Tier (EN / 中文) | Price | Cadence / Limit | Limited Contents | Pull Type | Lim. Pulls | **`$/pull`** | vs. Repeat \$99.99 |
 | :---: | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: |
 | **1** | **Lunite Subscription (*月相观测卡*)** | **\$4.99** | Per-month (30d) | `300` Lunite + `2,700` Astrite (`90`/d) | Flexible | `18.75` | **`$0.27`** | **`+86.6%`** cheaper |
 | **2** | **Weekly Subscription (*周卡*)** | **\$9.99** | Event (1×, v3.1+) | `680` Lunite + `1,600` Astrite + `1` Transducer | Flexible | `14.25` | **`$0.70`** | **`+64.6%`** cheaper |
-| **3** | **Anniversary Micro (*Reunion's Tidal Aid*)** | **\$1.99** | Anniversary (1×) | `1` Radiant + `1` Forging *(+ `1` Lustrous)* | Split 50/50 | `2.00` | **`$0.99`** | **`+49.7%`** cheaper |
-| **4** | **Anniversary Collection (*Reunion's Tidal*)** | **\$19.99** | Anniversary (1×) | `10` Radiant + `10` Forging | Split 50/50 | `20.00` | **`$1.00`** | **`+49.5%`** cheaper |
+| **3** | **Reunion's Tidal Aid (*团圆的唤取驰援*)** | **\$1.99** | Anniversary (1×) | `1` Radiant + `1` Forging *(+ `1` Lustrous)* | Split 50/50 | `2.00` | **`$0.99`** | **`+49.7%`** cheaper |
+| **4** | **Reunion's Tidal Collection (*团圆的波纹珍藏*)** | **\$19.99** | Anniversary (1×) | `10` Radiant + `10` Forging | Split 50/50 | `20.00` | **`$1.00`** | **`+49.5%`** cheaper |
 | **5** | **Pioneer Podcast: Insider (*先约电台 · 寰宇频道*)** | **\$9.99** | Per-version (1×) | `680` Astrite + `5` Radiant *(+ `2` Lustrous + `4★`w + mats)* | Char + Flex | `9.25` | **`$1.08`** | **`+45.5%`** cheaper |
-| **6** | **\$29.99 First Top-Up (`2×`)** | **\$29.99** | One-time (anniv.) | `1,980 + 1,980 = 3,960` Lunite | Flexible | `24.75` | **`$1.21`** | `+38.8%` cheaper |
-| **7** | **\$49.99 First Top-Up (`2×`)** | **\$49.99** | One-time (anniv.) | `3,280 + 3,280 = 6,560` Lunite | Flexible | `41.00` | **`$1.22`** | `+38.4%` cheaper |
-| **8** | **\$14.99 First Top-Up (`2×`)** | **\$14.99** | One-time (anniv.) | `980 + 980 = 1,960` Lunite | Flexible | `12.25` | **`$1.22`** | `+38.2%` cheaper |
-| **9** | **\$99.99 First Top-Up (`2×`)** | **\$99.99** | One-time (anniv.) | `6,480 + 6,480 = 12,960` Lunite | Flexible | `81.00` | **`$1.23`** | `+37.7%` cheaper |
-| **10** | **\$0.99 First Top-Up (`2×`)** | **\$0.99** | One-time (anniv.) | `60 + 60 = 120` Lunite | Flexible | `0.75` | **`$1.32`** | `+33.3%` cheaper |
-| **11** | **\$4.99 First Top-Up (`2×`, Worst 1st)** | **\$4.99** | One-time (anniv.) | `300 + 300 = 600` Lunite | Flexible | `3.75` | **`$1.33`** | `+32.8%` cheaper |
-| **12** | **Radiant Collection I (*浮金珍藏 I*)** | **\$9.99** | Per-version (1×) | `5` Radiant + `400` Astrite | Char + Flex | `7.50` | **`$1.33`** | `+32.7%` cheaper |
-| **13** | **Forging Collection (*铸潮珍藏*)** | **\$9.99** | Per-version (1×) | `5` Forging + `400` Astrite | Wpn + Flex | `7.50` | **`$1.33`** | `+32.7%` cheaper |
-| **14** | **Monthly Aid (*月度补给*)** | **\$19.99** | Per-month (1×) | `5` Radiant + `5` Forging + `500` Astrite | Split + Flex | `13.13` | **`$1.52`** | `+23.1%` cheaper |
-| **15** | **Version Mega Chest (*Astro-Calibration* etc.)** | **\$39.99** | Special / Ver. (1×) | `4,200` Astrite equiv. *(patch-themed)* | Limited | `26.25` | **`$1.52`** | `+23.1%` cheaper |
-| **16** | **Radiant Collection II (*浮金珍藏 II*)** | **\$29.99** | Per-version (1×) | `15` Radiant + `500` Astrite | Char + Flex | `18.13` | **`$1.65`** | `+16.4%` cheaper |
-| **17** | **\$99.99 Repeat Top-Up (`+1,600`)** | **\$99.99** | Unlimited | `6,480 + 1,600 = 8,080` Lunite | Flexible | `50.50` | **`$1.98`** | *Baseline* |
-| **18** | **\$49.99 Repeat Top-Up (`+600`)** | **\$49.99** | Unlimited | `3,280 + 600 = 3,880` Lunite | Flexible | `24.25` | **`$2.06`** | `-4.1%` worse |
-| **19** | **\$29.99 Repeat Top-Up (`+260`)** | **\$29.99** | Unlimited | `1,980 + 260 = 2,240` Lunite | Flexible | `14.00` | **`$2.14`** | `-8.2%` worse |
-| **20** | **⚠️ Pioneer Podcast: Connoisseur (*寰宇特约*)** | **\$19.99** | Per-version (1×) | Same `680` Astrite + `5` Radiant *(+`3` Lustrous, `10` lvls, Modifiers, Sigil)* | Char + Flex | `9.25` | **`$2.16`** | **`-9.1%`** worse |
-| **21** | **\$14.99 Repeat Top-Up (`+110`)** | **\$14.99** | Unlimited | `980 + 110 = 1,090` Lunite | Flexible | `6.81` | **`$2.20`** | `-11.1%` worse |
-| **22** | **\$4.99 Repeat Top-Up (`+30`)** | **\$4.99** | Unlimited | `300 + 30 = 330` Lunite | Flexible | `2.06` | **`$2.42`** | `-22.2%` worse |
-| **23** | **\$0.99 Repeat Top-Up (`+0`, Worst)** | **\$0.99** | Unlimited | `60 + 0 = 60` Lunite | Flexible | `0.38` | **`$2.64`** | **`-33.3%`** worse |
-| **24** | **⚠️ Battlesong / Prep / Gleaner Collection** | **\$19.99** | Per-version (1×) | `600` Astrite + Echo / upgrade mats | Mats Pack | `3.75` | **`$5.33`** | **`-169.2%`** worse |
-| **—** | **⚠️ Awakening Bundle (PS5 Store)** | **\$9.99** | One-time (PS5) | **`5` Lustrous (STANDARD ONLY!)** + starter mats | Std-only | `0.00` | **Std-only** | `$2.00` *(std)* |
-| **—** | **Sage's Solvent Aid** | **\$4.99** | Per-month (1×) | Crystal Solvents *(waveplates)* + Shell Credits | Stamina | `0.00` | **`—`** | `0` pulls |
+| **6** | **All 6 First-Time `2×` Lunite (*月相*) Top-Ups** | **\$0.99–\$99.99** | One-time (anniv.) | `120 – 12,960` Lunite *(exact tier order in [Section 2](#2-all-6-us-lunite-月相-top-up-tiers))* | Flexible | `0.75 – 81.00` | **`$1.21 – $1.33`** | **`+32.8% – +38.8%`** cheaper |
+| **7** | **Radiant Collection I (*浮金珍藏Ⅰ*)** | **\$9.99** | Per-version (1×) | `5` Radiant + `400` Astrite | Char + Flex | `7.50` | **`$1.33`** | `+32.7%` cheaper |
+| **8** | **Forging Collection (*铸潮珍藏Ⅰ*)** | **\$9.99** | Per-version (1×) | `5` Forging + `400` Astrite | Wpn + Flex | `7.50` | **`$1.33`** | `+32.7%` cheaper |
+| **9** | **Monthly Aid (*月度驰援*)** | **\$19.99** | Per-month (1×) | `5` Radiant + `5` Forging + `500` Astrite | Split + Flex | `13.13` | **`$1.52`** | `+23.1%` cheaper |
+| **10** | **Astro-Calibration Protocol (*星寰校准协议*)** | **\$39.99** | Special / Ver. (1×) | `4,200` Astrite equiv. *(patch-themed)* | Limited | `26.25` | **`$1.52`** | `+23.1%` cheaper |
+| **11** | **Radiant Collection II (*浮金珍藏Ⅱ*)** | **\$29.99** | Per-version (1×) | `15` Radiant + `500` Astrite | Char + Flex | `18.13` | **`$1.65`** | `+16.4%` cheaper |
+| **12** | **All 6 Repeat Lunite (*月相*) Top-Ups** | **\$0.99–\$99.99** | Unlimited | `60 – 8,080` Lunite *(exact tier order in [Section 2](#2-all-6-us-lunite-月相-top-up-tiers))* | Flexible | `0.38 – 50.50` | **`$1.98 – $2.64`** | *Baseline (`$1.98`) to `-33.3%`* |
+| **13** | **⚠️ Pioneer Podcast: Connoisseur (*先约电台 · 寰宇特约*)** | **\$19.99** | Per-version (1×) | Same `680` Astrite + `5` Radiant *(+`3` Lustrous, `10` lvls, Modifiers, Sigil)* | Char + Flex | `9.25` | **`$2.16`** | **`-9.1%`** worse |
+| **14** | **⚠️ Battlesong / Prep Collection (*战歌珍藏 / 深空整备协议*)** | **\$19.99** | Per-version (1×) | `600` Astrite + Echo / upgrade mats | Mats Pack | `3.75` | **`$5.33`** | **`-169.2%`** worse |
+| **—** | **⚠️ Awakening Bundle (*初醒礼包*, PS5 Store)** | **\$9.99** | One-time (PS5) | **`5` Lustrous (STANDARD ONLY!)** + starter mats | Std-only | `0.00` | **Std-only** | `$2.00` *(std)* |
+| **—** | **Sage's Solvent Aid (*遍历者的溶剂援护*)** | **\$4.99** | Per-month (1×) | `7` Crystal Solvents *(waveplates)* + `60k` Shell Credits | Stamina | `0.00` | **`—`** | `0` pulls |
 
 > [!WARNING]
 > **Three common traps in the WuWa shop:**
-> - **Connoisseur Channel (*寰宇特约*, \$19.99):** Upgrading from Insider (\$9.99) to Connoisseur (\$19.99) costs **`+$10.00` for ZERO extra limited pulls** (only `+3` standard *Lustrous Tides*, `+10` BP levels, `10` Modifiers, `1` Gilded Ginkgo, and a Profile Sigil) — pushing your BP cost from **`$1.08/pull` → `$2.16/pull`** (worse than a repeat \$29.99 top-up).
-> - **Battlesong / Prep / Gleaner Collection (\$19.99):** Contains only `600` *Astrite* (`3.75` pulls = **`$5.33/pull`**). Buy it *only* if you explicitly want upgrade/Echo materials, never for pulls.
-> - **Standard-banner tickets (*Lustrous Tide / 唤声涡纹*):** Do not confuse *Lustrous Tide* (e.g., PS5 **Awakening Bundle \$9.99** with `5` *Lustrous Tides*) with limited *Radiant / Forging Tides*.
+> - **Connoisseur Channel (*先约电台 · 寰宇特约*, \$19.99):** Upgrading from Insider (\$9.99) to Connoisseur (\$19.99) costs **`+$10.00` for ZERO extra limited pulls** (only `+3` standard *Lustrous Tides*, `+10` BP levels, `10` Modifiers, `1` Gilded Ginkgo, and a Profile Sigil) — pushing your BP cost from **`$1.08/pull` → `$2.16/pull`** (worse than unlimited repeat \$99.99 / \$49.99 / \$29.99 top-ups).
+> - **Battlesong / Prep Collection (*战歌珍藏 / 深空整备协议*, \$19.99):** Contains only `600` *Astrite* (`3.75` pulls = **`$5.33/pull`**). Buy it *only* if you explicitly want upgrade/Echo materials, never for pulls.
+> - **Standard-banner tickets (*Lustrous Tide / 唤声涡纹*):** Do not confuse *Lustrous Tide* (e.g., PS5 **Awakening Bundle / *初醒礼包* \$9.99** with `5` *Lustrous Tides*) with limited *Radiant / Forging Tides*.
 
 ---
 
@@ -118,8 +106,8 @@ Compare **`$1.60/pull`** directly against your **next marginal pack in Table 1**
 | Spending Tier | Next Marginal Pack (`$/pull`) | Recommendation | Why |
 | :--- | :---: | :---: | :--- |
 | **F2P (`$0` budget)** | Free farmable *Astrites* | **Wait 1 patch → `400` *Astrites*** | Only way to obtain without spending cash (`2.50` pulls of free *Astrites*, \$0 USD). |
-| **Light / Mid Spender** *(Monthly / Weekly / BP / First-Time `2×` / Radiant Coll. I / Monthly Aid)* | **`$0.27 – $1.52/pull`** *(Ranks 1–15 in Table 1)* | **Wait 1 patch → `400` *Astrites*** *(or `1:1` Lunites)* | Every pack through **\$19.99 Monthly Aid (`$1.52/pull`)** buys `2.50` pulls for **`$0.67 – $3.81`** — strictly cheaper than paying \$3.99 cash (`$1.60/pull`). Only pay \$3.99 on debut if you want 1-patch early access or *Moonlit Path* rings. |
-| **Dolphin / Whale** *(buying Radiant Collection II or Repeat Top-Ups)* | **`$1.65 – $2.64/pull`** *(Ranks 16–23 in Table 1)* | **Buy for \$3.99 USD in Debut Patch** | Saving `2.50` pulls at **`$1.60/pull`** beats **Radiant Collection II (`$1.65/pull`, saves `3.5%`)** and beats **Repeat \$99.99 (`$1.98/pull`, `$4.95` equiv., saves `19.4%`)**. |
+| **Light / Mid Spender** *(Monthly / Weekly / BP / First-Time `2×` / Radiant Coll. I / Monthly Aid)* | **`$0.27 – $1.52/pull`** *(Ranks 1–10 in Table 1)* | **Wait 1 patch → `400` *Astrites*** *(or `1:1` Lunites)* | Every pack through **\$19.99 Monthly Aid (`$1.52/pull`)** buys `2.50` pulls for **`$0.67 – $3.81`** — strictly cheaper than paying \$3.99 cash (`$1.60/pull`). Only pay \$3.99 on debut if you want 1-patch early access or *Moonlit Path* rings. |
+| **Dolphin / Whale** *(buying Radiant Collection II or Repeat Top-Ups)* | **`$1.65 – $2.64/pull`** *(Ranks 11–12 in Table 1)* | **Buy for \$3.99 USD in Debut Patch** | Saving `2.50` pulls at **`$1.60/pull`** beats **Radiant Collection II (`$1.65/pull`, saves `3.5%`)** and beats **Repeat \$99.99 (`$1.98/pull`, `$4.95` equiv., saves `19.4%`)**. |
 
 > *Single-currency cosmetics omitted:* Full **Outfits (*服饰*, `1,680 – 3,280` *Lunites*)** are Lunite-only (no direct USD checkout), and vehicle/wing sets (e.g., *Dawn upon Thorns* \$9.99, *Edge of Crimson Desire* \$14.99 / \$24.99) are USD-only, so neither involves a currency trade-off. *(Tip: if you ever plan to buy Lunite-only Outfits, avoid converting Monthly/Weekly Pass *Lunites* into *Astrites*.)*
 
