@@ -1,6 +1,6 @@
 # Wuthering Waves (*鸣潮*) — Gacha Probability Math & Backing Evidence
 
-> **Scope:** Standalone mathematical specification and empirical backing evidence for **Wuthering Waves (*鸣潮*)** (post-1.0 Convene mechanics). Built independently around WuWa's own rules and 15M-pull empirical reverse-engineering.
+> **Scope:** Standalone mathematical specification and empirical backing evidence for **Wuthering Waves (*鸣潮*)** (post-1.0 Convene mechanics). Built independently around WuWa's own rules and 15M-pull empirical reverse-engineering. See [US USD Shop & Pack Value Analysis](./usd-value.md) for Lunite top-up tiers, recurring bundles, and outfit pricing in `$/pull`.
 
 **Quick Jump:**
 [TL;DR](#tldr-quick-reference) ·
@@ -8,7 +8,8 @@
 [2. Per-Pull `5★` Curve & `5★` Overrides `4★`](#2-per-pull-5-convene-curve--5-overrides-4) ·
 [3. Featured Resonator & Weapon Banners](#3-featured-resonator--weapon-banner-mechanics) ·
 [4. Side Outputs & *Afterglow Coral (余波珊瑚)* Waveband Math](#4-side-outputs--afterglow-coral-余波珊瑚-waveband-math) ·
-[5. Backing Evidence & Empirical Audit](#5-backing-evidence--empirical-audit)
+[5. Backing Evidence & Empirical Audit](#5-backing-evidence--empirical-audit) ·
+[US USD Shop Value →](./usd-value.md)
 
 ---
 
