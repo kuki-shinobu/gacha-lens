@@ -46,7 +46,7 @@ const base = import.meta.env.BASE_URL.endsWith('/')
           <button type="button" class="preset-btn" data-c="1" data-w="0" data-wb="0" data-b="120">S0 (0+0)</button>
           <button type="button" class="preset-btn active" data-c="1" data-w="1" data-wb="0" data-b="160">S0R1 (0+1)</button>
           <button type="button" class="preset-btn" data-c="3" data-w="1" data-wb="2" data-b="220">S2R1 (2+1)</button>
-          <button type="button" class="preset-btn" data-c="5" data-w="1" data-wb="0" data-b="500">S4R1 (4+1)</button>
+          <button type="button" class="preset-btn" data-c="4" data-w="1" data-wb="2" data-b="290">S3R1 (3+1)</button>
           <button type="button" class="preset-btn" data-c="7" data-w="1" data-wb="2" data-b="550">S6R1 (6+1)</button>
           <button type="button" class="preset-btn" data-c="7" data-w="5" data-wb="2" data-b="750">S6R5 (6+5)</button>
         </div>
@@ -60,8 +60,6 @@ const base = import.meta.env.BASE_URL.endsWith('/')
               <option value="2">S1 (2 copies)</option>
               <option value="3">S2 (3 copies)</option>
               <option value="4">S3 (4 copies)</option>
-              <option value="5">S4 (5 copies)</option>
-              <option value="6">S5 (6 copies)</option>
               <option value="7">S6 (7 copies, Max)</option>
             </select>
           </div>
@@ -183,7 +181,7 @@ const base = import.meta.env.BASE_URL.endsWith('/')
 
           <label class="check-field">
             <input id="ww-used-first" type="checkbox" />
-            <span><strong>Initial 2× Lunite top-ups already used</strong> (skip Bucket 2)</span>
+            <span><strong>Initial 2× Lunite top-ups already used</strong> (skip Tier 4)</span>
           </label>
           <label class="check-field">
             <input id="ww-res-only" type="checkbox" />
@@ -510,22 +508,45 @@ const base = import.meta.env.BASE_URL.endsWith('/')
         skipped?: boolean;
       }> = [
         {
-          title: 'Bucket 1 · Ultra-Value Passes',
-          range: '≤ $1.10/pull',
-          packs: eligibleWith2x.filter((p) => p.usdPerPull <= 1.15),
+          title: 'Tier 1 · Monthly Pass',
+          range: '$0.27/pull',
+          packs: eligibleWith2x.filter((p) => p.id === 'lunite_subscription'),
         },
         {
-          title: 'Bucket 2 · All 6 Initial 2× Lunite Top-Ups',
+          title: 'Tier 2 · Weekly Pass',
+          range: '$0.70/pull',
+          packs: eligibleWith2x.filter((p) => p.id === 'weekly_subscription'),
+        },
+        {
+          title: 'Tier 3 · Anniversary Packs & Insider BP',
+          range: '$0.99 – $1.08/pull',
+          packs: eligibleWith2x.filter(
+            (p) =>
+              p.id === 'anniversary_micro_199' ||
+              p.id === 'anniversary_collection_1999' ||
+              p.id === 'pioneer_podcast_insider',
+          ),
+        },
+        {
+          title: 'Tier 4 · All 6 Initial 2× Lunite Top-Ups',
           range: '$1.21 – $1.33/pull',
           packs: eligibleWith2x.filter((p) => p.meta.pack.category === 'topup_first'),
           skipped: usedFirst,
         },
         {
-          title: 'Bucket 3 · Per-Phase & Monthly Bundles',
-          range: '$1.33 – $1.65/pull',
-          packs: eligibleWith2x.filter(
-            (p) => p.usdPerPull > 1.15 && p.meta.pack.category !== 'topup_first',
-          ),
+          title: 'Tier 5 · $9.99 Per-Phase Bundles (Radiant + Forging)',
+          range: '$1.33/pull',
+          packs: eligibleWith2x.filter((p) => p.id === 'radiant_999' || p.id === 'forging_999'),
+        },
+        {
+          title: 'Tier 6 · $19.99 Monthly & $39.99 Special Mega',
+          range: '$1.52/pull',
+          packs: eligibleWith2x.filter((p) => p.id === 'monthly_1999' || p.id === 'special_mega_3999'),
+        },
+        {
+          title: 'Tier 7 · $29.99 Large Radiant Bundle',
+          range: '$1.65/pull',
+          packs: eligibleWith2x.filter((p) => p.id === 'radiant_2999'),
         },
       ];
 
@@ -572,15 +593,15 @@ const base = import.meta.env.BASE_URL.endsWith('/')
         }
       }
 
-      // Bucket 4: Unlimited Repeat $99.99 step
+      // Tier 8: Unlimited Repeat $99.99 step
       const rep99Usd = 99.99;
       const rep99Pulls = 8080 / 160;
       const after1RepUsd = cumUsd + rep99Usd;
       const after1RepPulls = cumPulls + rep99Pulls;
       bucketRows.push(`<tr>
         <td>
-          <strong>Bucket 4 · Repeat $99.99 Top-Up (Unlimited)</strong> <span class="badge warn">$1.98/pull</span>
-          <div style="font-size:0.76rem;color:var(--muted);margin-top:0.2rem">Only after clearing Buckets 1–3 · +$99.99 (+50.5 pulls) per repeat</div>
+          <strong>Tier 8 · Repeat $99.99 Top-Up (Unlimited)</strong> <span class="badge warn">$1.98/pull</span>
+          <div style="font-size:0.76rem;color:var(--muted);margin-top:0.2rem">Only after clearing Tiers 1–7 · +$99.99 (+50.5 pulls) per repeat</div>
         </td>
         <td class="num">+$99.99</td>
         <td class="num">+50.5</td>

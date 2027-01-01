@@ -3,6 +3,7 @@ import {
   computeDirectAtConversionCap,
   evaluateEndfieldCosmetic,
   planEndfieldShopPurchases,
+  simulateEndfieldCombined,
   simulateEndfieldOperator,
   simulateEndfieldWeapon,
   solveEndfieldAnySixStar,
@@ -121,6 +122,22 @@ describe('@gacha-lens/endfield seeded Monte Carlo consistency', () => {
     expect(wpSim.issues.mean).toBeGreaterThan(5.45);
     expect(wpSim.issues.mean).toBeLessThan(5.65);
     expect(wpSim.probWithinIssues(8)).toBe(1);
+
+    // Coupled Op + Sig Weapon: ~79.3 char pulls earn ~7,170 AT (~3.62 Issues), offsetting ~5.55 Issues needed
+    const combo = simulateEndfieldCombined({
+      targetOperatorCopies: 1,
+      targetWeaponCopies: 1,
+      trials: 20_000,
+      seed: 44,
+    });
+    expect(combo.paidCharPulls.mean).toBeGreaterThan(78.5);
+    expect(combo.paidCharPulls.mean).toBeLessThan(80.1);
+    expect(combo.atFromOperatorPulls.mean).toBeGreaterThan(7000);
+    expect(combo.atFromOperatorPulls.mean).toBeLessThan(7350);
+    // Net extra Issues needed is strictly less than raw weapon Issues because char-pull AT offsets it
+    expect(combo.netExtraIssuesNeeded.mean).toBeGreaterThan(1.8);
+    expect(combo.netExtraIssuesNeeded.mean).toBeLessThan(3.0);
+    expect(combo.probBothWithinBudget(120, 15840)).toBe(1);
   });
 });
 

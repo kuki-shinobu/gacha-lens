@@ -380,3 +380,246 @@ export function simulateEndfieldWeapon(
     probWithinIssues,
   };
 }
+
+export interface EndfieldCombinedSimOptions {
+  /** Desired featured 6★ operator copies (1..6, P0 = 1). Default 1. */
+  readonly targetOperatorCopies?: number;
+  /** Desired featured 6★ weapon copies (1..6, P0 = 1). Default 1. */
+  readonly targetWeaponCopies?: number;
+  /** Starting operator 6★ pity (0..79). Default 0. */
+  readonly startOperatorPity6?: number;
+  /** Operator pulls already spent on current Chartered banner (0..119). Default 0. */
+  readonly startBannerPulls?: number;
+  /** Include 30-pull free Urgent Recruitment (加急招募). Default true. */
+  readonly includeUrgentRecruitment?: boolean;
+  /** Account dupe profile for Bond Quota (保障配额). Default 'year1_non_dupe_up'. */
+  readonly dupeProfile?: EndfieldDupeProfile;
+  /** Number of Monte Carlo trials. Default 20_000. */
+  readonly trials?: number;
+  /** Deterministic RNG seed. Default 20260103. */
+  readonly seed?: number;
+}
+
+export interface EndfieldCombinedSimResult {
+  readonly trials: number;
+  readonly targetOperatorCopies: number;
+  readonly targetWeaponCopies: number;
+  readonly paidCharPulls: SampleSummary;
+  readonly weaponIssuesNeeded: SampleSummary;
+  /** Arsenal Tickets generated as byproduct from operator pulls. */
+  readonly atFromOperatorPulls: SampleSummary;
+  /** Net extra Arsenal Tickets required beyond operator-pull byproduct: max(0, neededAT - earnedAT). */
+  readonly netExtraAtNeeded: SampleSummary;
+  /** Net extra 10x Issues required beyond operator-pull byproduct (in exact Issues = AT / 1980). */
+  readonly netExtraIssuesNeeded: SampleSummary;
+  readonly bondQuotaPulls: SampleSummary;
+  /** Joint probability of obtaining BOTH operator and sig weapon within (charPullBudget, startingAt). */
+  readonly probBothWithinBudget: (charPullBudget: number, startingAt: number) => number;
+  /** Marginal CDF of net extra 10x Issues needed (beyond char-pull AT byproduct). */
+  readonly probExtraIssuesWithin: (extraIssues: number) => number;
+}
+
+/**
+ * Coupled Monte Carlo simulator for pulling BOTH a Featured Operator and their Signature Weapon
+ * in Arknights: Endfield, automatically crediting Arsenal Tickets earned from operator pulls
+ * directly toward Arsenal Issue (武库申领) weapon pulls.
+ */
+export function simulateEndfieldCombined(
+  options: EndfieldCombinedSimOptions = {},
+): EndfieldCombinedSimResult {
+  const targetOp = options.targetOperatorCopies ?? 1;
+  const targetWpn = options.targetWeaponCopies ?? 1;
+  const startPity6 = options.startOperatorPity6 ?? 0;
+  const startBannerPulls = options.startBannerPulls ?? 0;
+  const includeUr = options.includeUrgentRecruitment ?? true;
+  const dupeProfile = options.dupeProfile ?? 'year1_non_dupe_up';
+  const trials = options.trials ?? 20_000;
+  const seed = options.seed ?? 20260103;
+
+  if (!Number.isInteger(targetOp) || targetOp < 1 || targetOp > 6) {
+    throw new RangeError(`targetOperatorCopies must be integer in [1, 6], got ${targetOp}`);
+  }
+  if (!Number.isInteger(targetWpn) || targetWpn < 1 || targetWpn > 6) {
+    throw new RangeError(`targetWeaponCopies must be integer in [1, 6], got ${targetWpn}`);
+  }
+
+  const rng = createRng(seed);
+  const { atByproduct, atPerIssue, bondQuota } = ENDFIELD_CURRENCY;
+  const dupeRates = ENDFIELD_DUPE_PROFILES[dupeProfile];
+  const opR = ENDFIELD_OPERATOR_RULES;
+  const wpR = ENDFIELD_WEAPON_RULES;
+
+  const charPullsArr = new Float64Array(trials);
+  const wpnIssuesArr = new Float64Array(trials);
+  const atEarnedArr = new Float64Array(trials);
+  const extraAtArr = new Float64Array(trials);
+  const extraIssuesArr = new Float64Array(trials);
+  const bqPullsArr = new Float64Array(trials);
+
+  const offRateDupeProb =
+    dupeProfile === 'floor_5star_only' ? 0 : dupeProfile === 'year1_non_dupe_up' ? 0.5 : 1.0;
+
+  for (let t = 0; t < trials; t++) {
+    // 1. Simulate Operator banner
+    let p6 = startPity6;
+    let p5 = 0;
+    let bannerPulls = startBannerPulls;
+    let paidPulls = 0;
+    let opCopies = 0;
+    let earnedAt = 0;
+    let bq = 0;
+    let sparkAvailable = startBannerPulls < opR.sparkPulls;
+    let urDone = startBannerPulls >= opR.urgentRecruitmentTrigger;
+
+    while (opCopies < targetOp) {
+      paidPulls++;
+      bannerPulls++;
+
+      if (sparkAvailable && bannerPulls === opR.sparkPulls) {
+        sparkAvailable = false;
+        opCopies++;
+        earnedAt += atByproduct.star6;
+        if (opCopies > 1 || dupeProfile === 'whale_all_dupe') bq += bondQuota.star6Dupe;
+        p6 = 0;
+        p5 = 0;
+      } else {
+        const q6 = endfieldOperatorHazard(p6 + 1);
+        const r = rng.next();
+        const p5Hit = p5 === opR.pity5 - 1 ? 1 - q6 : Math.min(opR.base5Rate, 1 - q6);
+        if (r < q6) {
+          earnedAt += atByproduct.star6;
+          p6 = 0;
+          p5 = 0;
+          if (rng.next() < opR.featuredRate) {
+            opCopies++;
+            sparkAvailable = false;
+            if (opCopies > 1 || dupeProfile === 'whale_all_dupe') bq += bondQuota.star6Dupe;
+          } else if (rng.next() < offRateDupeProb) {
+            bq += bondQuota.star6Dupe;
+          }
+        } else if (r < q6 + p5Hit) {
+          earnedAt += atByproduct.star5;
+          p6++;
+          p5 = 0;
+          if (rng.next() < dupeRates.star5DupeProb) bq += bondQuota.star5Dupe;
+        } else {
+          earnedAt += atByproduct.star4;
+          p6++;
+          p5++;
+        }
+      }
+
+      if (bannerPulls % opR.tokenMilestonePulls === 0) opCopies++;
+
+      if (includeUr && !urDone && bannerPulls === opR.urgentRecruitmentTrigger && opCopies < targetOp) {
+        urDone = true;
+        let urHitFivePlus = false;
+        for (let slot = 1; slot <= 10; slot++) {
+          const u = rng.next();
+          const slotP5 = slot === 10 && !urHitFivePlus ? 1 - opR.base6Rate : opR.base5Rate;
+          if (u < opR.base6Rate) {
+            urHitFivePlus = true;
+            earnedAt += atByproduct.star6;
+            if (rng.next() < opR.featuredRate) {
+              opCopies++;
+              if (opCopies > 1 || dupeProfile === 'whale_all_dupe') bq += bondQuota.star6Dupe;
+            } else if (rng.next() < offRateDupeProb) {
+              bq += bondQuota.star6Dupe;
+            }
+          } else if (u < opR.base6Rate + slotP5) {
+            urHitFivePlus = true;
+            earnedAt += atByproduct.star5;
+            if (rng.next() < dupeRates.star5DupeProb) bq += bondQuota.star5Dupe;
+          } else {
+            earnedAt += atByproduct.star4;
+          }
+        }
+      }
+
+      if (paidPulls > opR.hardPity * 20) break;
+    }
+
+    // 2. Simulate Arsenal Issue Weapon banner
+    let wp6 = 0;
+    let totalIssues = 0;
+    let wpCopies = 0;
+    let wpSparkAvailable = true;
+
+    while (wpCopies < targetWpn) {
+      totalIssues++;
+      if (wpSparkAvailable && totalIssues === wpR.sparkIssues) {
+        wpSparkAvailable = false;
+        wpCopies++;
+        wp6 = 0;
+      } else {
+        for (let slot = 1; slot <= wpR.issueSize; slot++) {
+          const hitSix = wp6 === wpR.pity6Pulls - 1 ? true : rng.next() < wpR.base6Rate;
+          if (hitSix) {
+            wp6 = 0;
+            if (rng.next() < wpR.featuredRate) {
+              wpCopies++;
+              wpSparkAvailable = false;
+            }
+          } else {
+            wp6++;
+          }
+        }
+      }
+      if (
+        totalIssues >= wpR.featuredMilestoneFirst &&
+        (totalIssues - wpR.featuredMilestoneFirst) % wpR.milestoneStepIssues === 0
+      ) {
+        wpCopies++;
+      }
+      if (totalIssues > 200) break;
+    }
+
+    const neededAt = totalIssues * atPerIssue;
+    const netExtraAt = Math.max(0, neededAt - earnedAt);
+
+    charPullsArr[t] = paidPulls;
+    wpnIssuesArr[t] = totalIssues;
+    atEarnedArr[t] = earnedAt;
+    extraAtArr[t] = netExtraAt;
+    extraIssuesArr[t] = netExtraAt / atPerIssue;
+    bqPullsArr[t] = bq / bondQuota.costPerCharteredPermit;
+  }
+
+  const sortedExtraIssues = new Float64Array(extraIssuesArr).sort();
+
+  const probBothWithinBudget = (charPullBudget: number, startingAt: number): number => {
+    let ok = 0;
+    for (let i = 0; i < trials; i++) {
+      if ((charPullsArr[i] ?? Infinity) <= charPullBudget && (extraAtArr[i] ?? Infinity) <= startingAt) {
+        ok++;
+      }
+    }
+    return ok / trials;
+  };
+
+  const probExtraIssuesWithin = (extraIssues: number): number => {
+    let lo = 0;
+    let hi = sortedExtraIssues.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >>> 1;
+      if ((sortedExtraIssues[mid] ?? Infinity) <= extraIssues + 1e-9) lo = mid + 1;
+      else hi = mid;
+    }
+    return lo / sortedExtraIssues.length;
+  };
+
+  return {
+    trials,
+    targetOperatorCopies: targetOp,
+    targetWeaponCopies: targetWpn,
+    paidCharPulls: summarizeSamples(charPullsArr),
+    weaponIssuesNeeded: summarizeSamples(wpnIssuesArr),
+    atFromOperatorPulls: summarizeSamples(atEarnedArr),
+    netExtraAtNeeded: summarizeSamples(extraAtArr),
+    netExtraIssuesNeeded: summarizeSamples(extraIssuesArr),
+    bondQuotaPulls: summarizeSamples(bqPullsArr),
+    probBothWithinBudget,
+    probExtraIssuesWithin,
+  };
+}
+

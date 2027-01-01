@@ -918,26 +918,68 @@ a:hover {
   user-select: none;
 }
 
+.field-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.field-label-row label {
+  margin: 0;
+}
+
+.tip-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
 .info-tip {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1rem;
-  height: 1rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  padding: 0;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--surface-alt);
   color: var(--muted);
-  font-size: 0.7rem;
+  font: inherit;
+  font-size: 0.72rem;
   font-weight: 700;
-  cursor: help;
-  margin-left: 0.3rem;
-  vertical-align: middle;
+  cursor: pointer;
 }
 
-.info-tip:hover {
+.info-tip:hover,
+.info-tip[aria-expanded='true'] {
   border-color: var(--accent);
   color: var(--ink);
+}
+
+.tip-popover {
+  display: none;
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%);
+  width: min(290px, 78vw);
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--body);
+  font-size: 0.78rem;
+  font-weight: 400;
+  line-height: 1.45;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  z-index: 60;
+}
+
+.tip-wrap:hover .tip-popover,
+.tip-wrap.open .tip-popover {
+  display: block;
 }
 
 .slider-inf {
@@ -948,5 +990,6 @@ a:hover {
   opacity: 0.55;
   text-decoration: line-through;
 }
+
 
 
