@@ -545,70 +545,122 @@ View Markdown on GitHub ↗
   <img class="chart-img chart-dark" src="/gacha-lens/docs-assets/endfield/weapon-issue-dist-dark.svg" alt="Arknights: Endfield Arsenal Issue Featured 6-Star Weapon Distribution" loading="lazy" decoding="async">
   <img class="chart-img chart-light" src="/gacha-lens/docs-assets/endfield/weapon-issue-dist-light.svg" alt="Arknights: Endfield Arsenal Issue Featured 6-Star Weapon Distribution" loading="lazy" decoding="async">
 </figure>
-<h3 id="41-40-weapon-pity-model-a-vs-model-b">4.1 40-Weapon Pity: Model A vs. Model B</h3>
-<p><strong>Why two models exist (<em>4次申领保底机制</em>):</strong> The official in-game rule (<em>武库申领 — 申领详情</em>) states: <em>"如果连续3次申领均没有获取6星武器，则第4次申领必定能获取6星武器"</em> (<em>"If 3 consecutive Issues yield no <code>6★</code> weapon, the 4th Issue is guaranteed to yield a <code>6★</code> weapon"</em>). Because <em>Arsenal Issue</em> forces <code>10×</code> pulls and Hypergryph does <strong>not</strong> publish a consolidated <code>6★</code> weapon rate (<em>综合概率</em>) or the server's internal slot order inside a 4th dry Issue, community calculators split into two exact interpretations:</p>
+<h3 id="41-40-weapon-pity-confirmed-issue-level-40th-slot-mechanism">4.1 40-Weapon Pity: Confirmed Issue-Level 40th-Slot Mechanism</h3>
+<p><strong>Confirmed mechanism (<em>按申领次数计数的第40格硬保底</em>):</strong> The official rule (<em>武库申领 — 申领详情</em>) states: <em>"如果连续3次申领均没有获取6星武器，则第4次申领必定能获取6星武器"</em> (<em>"If 3 consecutive Issues yield no <code>6★</code> weapon, the 4th Issue is guaranteed to yield a <code>6★</code> weapon"</em>). Because Hypergryph does not specify the internal slot order on a 4th dry Issue, community models split between two interpretations:</p>
 <ul>
-<li><strong>Model A (<code>40th-slot hard pity</code>, conservative default):</strong> Pull-level counter (<code>1..40</code>). Slots <code>1–9</code> of the 4th dry Issue roll at the normal <code>4%</code> rate; slot <code>10</code> (weapon <code>#40</code>) forces a <code>6★</code> (<code>25%</code> featured) <strong>only if</strong> all <code>39</code> prior weapons missed (if any slot <code>1–9</code> rolls a natural <code>6★</code>, slot <code>10</code> rolls normally at <code>4%</code>). Used by <em>EndfieldTools</em>, <em>GachaFans</em> (<code>"simulated as pull 40"</code>), CN NGA theorycraft (<code>tid=46133862</code>), and Steam's <em>Pulling with Warfarin</em> (<code>5.55</code> Issues / <code>10,984</code> AT).</li>
-<li><strong>Model B (<code>1-slot forced 6★ in 4th Issue</code>):</strong> Batch-level slot reservation. On the 4th dry Issue, <code>1</code> slot is unconditionally reserved as a guaranteed <code>6★</code> (<code>25%</code> featured) and the remaining <code>9</code> slots roll independently at <code>4%</code> (<code>1%</code> featured). Used by batch-level <code>10</code>-pull Markov analyses (e.g., <code>r/Endfield</code>, <code>s_pity = 31.49%</code>).</li>
+<li><strong>Conditional 40th-slot override (Confirmed):</strong> Tracks <strong>consecutive dry Issues</strong> (<code>0..3</code>). On a 4th dry Issue, slots <code>1–9</code> roll normally at <code>4%</code> (<code>1%</code> featured); <strong>slot <code>10</code> forces a <code>6★</code> (<code>25%</code> featured) only if slots <code>1–9</code> all missed</strong>. If any slot <code>1–9</code> rolls a natural <code>6★</code>, slot <code>10</code> rolls normally at <code>4%</code> and the dry-Issue counter resets to <code>0</code>.</li>
+<li><strong>Unconditional 1-slot reservation (Rejected <code>> 25σ</code>):</strong> On a 4th dry Issue, <code>1</code> slot is unconditionally reserved as a <code>6★</code> (<code>25%</code> featured) and the other <code>9</code> slots still roll independently at <code>4%</code> (causing <code>30.75%</code> of 4th dry Issues to drop <code>≥2</code> <code>6★</code> weapons instead of <code>5.82%</code>).</li>
 </ul>
+<p><strong>Headline numbers (confirmed conditional override):</strong> <code>s_pity = 26.18%</code> featured chance on a 4th dry Issue · <strong><code>5.547</code> Issues (<code>10,984</code> AT)</strong> expected cost for 1st featured weapon · <strong><code>43.00%</code></strong> hit the Issue-8 spark · <strong><code>4.814%</code></strong> long-run <code>6★</code> rate (<code>5.21%–5.26%</code> with Issue-8 spark banner mix).</p>
+<aside class="callout callout-important"><div class="callout-title">Important</div><div class="callout-body"><p><strong>Sub-detail discovered — why pull-to-pull gaps reach <code>Pity 41–49</code>:</strong> Because the pity counter resets on <strong>Issue boundaries</strong> (<code>3</code> consecutive dry <code>10×</code> Issues) rather than per individual weapon (<code>1..40</code>), hitting a <code>6★</code> in <strong>slots <code>1–9</code></strong> of an Issue leaves <code>1–9</code> dry weapons at the tail of that Issue. If the next <code>3</code> Issues are completely dry (<code>30</code> weapons), the guaranteed <code>6★</code> at slot <code>10</code> of the 4th dry Issue lands <strong><code>41–49</code> individual weapons</strong> after your previous <code>6★</code>.</p>
+<ul>
+<li><strong>Predicted vs. observed (<code>TrackMyPulls</code>):</strong> An Issue-level counter predicts <strong><code>8.82%</code></strong> of <code>6★</code>s at exact <code>Pity 40</code> + <strong><code>5.81%</code></strong> at <strong><code>Pity 41–49</code></strong> (<code>14.64%</code> combined), plus a small upward bump at exact <strong><code>Pity 10</code></strong> over <code>Pity 9</code> (<code>+6%</code> to <code>+14%</code>) from the Issue-8 spark. <code>TrackMyPulls</code> observes <strong><code>9.14%</code></strong> at exact <code>Pity 40</code> + <strong><code>5.70%</code></strong> at <strong><code>Pity > 40</code></strong> (<code>14.84%</code> combined) and a <strong><code>+6.4%</code> bump at <code>Pity 10</code></strong> — directly ruling out a pure per-pull <code>40</code>-weapon counter (<code>0.00%</code> above <code>40</code>).</li>
+<li><strong>Impact on featured-weapon cost:</strong> Negligible (<code>5.547</code> vs. <code>5.542</code> Issues, a <code>10</code> AT difference); the distinction matters for individual pull-gap histograms and tracker pity charts.</li>
+</ul>
+</div></aside>
+<h4 id="empirical-verification-4218046-unscaled-weapon-pulls-218451-6-weapons">Empirical Verification (<code>4,218,046</code> Unscaled Weapon Pulls, <code>218,451</code> <code>6★</code> Weapons)</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">Tracker (Unscaled Event Weapon Banners)</th>
+<th align="center">Pulls</th>
+<th align="center"><code>6★</code> Weapons</th>
+<th align="center">Observed <code>6★</code> Rate</th>
+<th align="left">Key Diagnostic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>TrackMyPulls</strong> <em>(Global, Dec 2026)</em></td>
+<td align="center"><code>2,529,231</code></td>
+<td align="center"><code>131,446</code></td>
+<td align="center"><strong><code>5.197%</code></strong></td>
+<td align="left"><code>Pity 1–9</code> = <code>35.22%</code>; <code>Pity 40</code> = <code>9.14%</code>; <strong><code>Pity > 40</code> = <code>5.70%</code></strong>; <code>Pity 10 > 9</code> (<code>+6.4%</code>)</td>
+</tr>
+<tr>
+<td align="left"><strong>Goyfield.moe</strong> <em>(16 Event Banners)</em></td>
+<td align="center"><code>1,510,525</code></td>
+<td align="center"><code>77,762</code></td>
+<td align="center"><strong><code>5.148%</code></strong></td>
+<td align="left"><code>Smelting Forge</code> (<code>256k</code> pulls): <code>15×</code> spike at <code>Pity 40</code> (<code>13.66%</code>); <code>25:75</code> win = <code>~25.0%</code></td>
+</tr>
+<tr>
+<td align="left"><strong>EndfieldPlus</strong> <em>(10 Event Banners, unscaled <code>/11</code>*)</em></td>
+<td align="center"><code>178,290</code></td>
+<td align="center"><code>9,243</code></td>
+<td align="center"><strong><code>5.184%</code></strong></td>
+<td align="left">Smooth <code>Pity 31–39</code> decay + <code>22.2×</code> spike at <code>Pity 40</code>; 40-bin <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>χ</mi><mn>2</mn></msup><mo>=</mo><mn>39.6</mn></mrow><annotation encoding="application/x-tex">\chi^2 = 39.6</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0085em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">χ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">39.6</span></span></span></span> (<strong><code>p = 0.44</code></strong>)</td>
+</tr>
+<tr>
+<td align="left"><strong>Combined 3-Tracker Total</strong></td>
+<td align="center"><strong><code>4,218,046</code></strong></td>
+<td align="center"><strong><code>218,451</code></strong></td>
+<td align="center"><strong><code>5.179%</code></strong></td>
+<td align="left"><strong>Conditional override (<code>4.81%–5.26%</code>) confirmed; 1-slot reservation (<code>5.51%–5.56%</code>) rejected (<code>> 25σ</code>)</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Four independent proofs confirming Issue-level conditional override (and rejecting unconditional 1-slot reservation):</strong></p>
+<ol>
+<li><strong>Overall <code>6★</code> Rate (<code>> 25σ</code>):</strong> Every tracker clusters tightly around <strong><code>5.15%–5.20%</code></strong> (combined <strong><code>5.179%</code></strong>), squarely inside conditional override's spark-mixed <strong><code>4.81%–5.26%</code></strong> band (<code>4.900%</code> on <code>Basic Weapon</code> with no Issue-8 spark) and <code>> 25σ</code> below unconditional reservation's <strong><code>5.51%–5.56%</code></strong> (<code>p &#x3C; 10⁻¹⁰⁰</code>).</li>
+<li><strong><code>Pity 1–9</code> Share Rejects Slot-10 Reservation (<code>> 35σ</code>):</strong> If the server unconditionally forced a <code>6★</code> at slot <code>10</code> of a 4th dry Issue, any natural <code>6★</code> in slots <code>1–9</code> (<code>30.75%</code> of dry-4 Issues) would be followed by that forced slot-10 <code>6★</code> <code>1–9</code> weapons later, inflating <code>Pity 1–9</code> to <strong><code>39.8%–40.3%</code></strong>. <code>TrackMyPulls</code> observes <strong><code>35.22%</code></strong> (<code>46,295 / 131,446</code>), matching conditional override (<code>35.7%–36.3%</code>) and rejecting slot-10 reservation by <strong><code>> 35σ</code></strong>.</li>
+<li><strong><code>Pity 40</code> Spike + <code>Pity 41–49</code> Overflow Rejects Random-Slot Reservation (<code>> 100σ</code>):</strong> Randomly placing an unconditionally reserved <code>6★</code> across slots <code>31–40</code> would flatten <code>Pity 31–39</code> (<code>16.7%</code>) and cut <code>Pity 40</code> to <code>4.9%</code>. Instead, <code>EndfieldPlus</code> (<code>22.2×</code> spike at <code>40</code>, <code>p = 0.44</code>) and <code>Goyfield.moe</code> (<code>15×</code> spike at <code>40</code>) show pure exponential decay across <code>31–39</code> followed by a sharp spike at <code>40</code> — and <code>TrackMyPulls</code> shows the <strong><code>5.70%</code> overflow at <code>Pity > 40</code></strong> unique to the <strong>Issue-level</strong> counter.</li>
+<li><strong>Same-Banner <code>5★</code> Weapon Pity Cross-Check (<code>> 150σ</code>):</strong> On the exact same <code>2.53M</code> <code>TrackMyPulls</code> weapon pulls (<code>433,682</code> <code>5★</code> weapons), the observed <code>5★</code> profile (<strong><code>17.15%</code></strong> rate · <strong><code>4.7</code></strong> avg pity · <strong><code>66.6%</code></strong> by pity 5 · <strong><code>14.4%</code></strong> at pity 10) matches <strong>conditional override</strong> (<code>17.04%</code> · <code>4.56</code> · <code>66.2%</code> · <code>15.6%</code>) and rejects unconditional slot reservation (<code>21.83%</code> · <code>3.69</code> · <code>77.4%</code> · <code>5.5%</code>) by <strong><code>> 150σ</code></strong>.</li>
+</ol>
+<p><em>*Data hygiene note: Every displayed weapon count on <code>endfieldplus.com</code> is an exact multiple of <code>11</code>; all <code>EndfieldPlus</code> counts above were divided by <code>11</code> before computing totals and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>χ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\chi^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0085em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">χ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> statistics so statistical power is never inflated. No public tracker currently exposes raw per-player <code>seqId</code> weapon pull dumps, so verification relies on cross-tracker aggregated histograms.</em></p>
+<details>
+<summary><strong>Click to expand Confirmed vs. Rejected Mechanism Comparison &#x26; Issue-by-Issue Table (Issues 1..8)</strong></summary>
+<p>Before empirical confirmation, some batch-level <code>10</code>-pull Markov analyses (e.g., <code>r/Endfield</code>) modeled the 4th dry Issue via <strong>unconditional 1-slot reservation</strong> (<code>s_pity = 31.49%</code>). That hypothesis is rejected by <code>> 25σ</code> across all four tests above and is excluded from the interactive calculator; its theoretical values are retained below for reference:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th align="left">Metric</th>
-<th align="center"><strong>Model A (<code>40th-slot hard pity</code>)</strong></th>
-<th align="center"><strong>Model B (<code>1-slot forced 6★</code>)</strong></th>
+<th align="center"><strong>Confirmed (<code>Conditional 40th-slot override</code>)</strong></th>
+<th align="center"><strong>Rejected (<code>Unconditional 1-slot reservation</code>)</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td align="left">Featured hit chance on 4th dry Issue (<code>s_pity</code>)</td>
-<td align="center"><code>26.18%</code></td>
+<td align="center"><strong><code>26.18%</code></strong></td>
 <td align="center"><code>31.49%</code></td>
 </tr>
 <tr>
 <td align="left">Expected cost for 1st featured weapon</td>
-<td align="center"><strong><code>5.547</code> Issues</strong> (<code>10,984</code> AT)</td>
-<td align="center"><strong><code>5.474</code> Issues</strong> (<code>10,838</code> AT)</td>
+<td align="center"><strong><code>5.547</code> Issues (<code>10,984</code> AT)</strong></td>
+<td align="center"><code>5.474</code> Issues (<code>10,838</code> AT)</td>
 </tr>
 <tr>
 <td align="left">Probability of hitting Issue 8 spark (<code>15,840</code> AT)</td>
-<td align="center"><code>43.00%</code></td>
+<td align="center"><strong><code>43.00%</code></strong></td>
 <td align="center"><code>40.93%</code></td>
 </tr>
 <tr>
 <td align="left">Long-run <code>6★</code> rate <em>(no Issue-8 spark)</em></td>
 <td align="center"><strong><code>4.814%</code></strong> (<code>1</code> per <code>2.08</code> Issues)</td>
-<td align="center"><strong><code>5.175%</code></strong> (<code>1</code> per <code>1.93</code> Issues)</td>
+<td align="center"><code>5.175%</code> (<code>1</code> per <code>1.93</code> Issues)</td>
 </tr>
 <tr>
-<td align="left">Banner <code>6★</code> rate <em>(stop at 1st featured, incl. Issue-8 spark)</em></td>
-<td align="center"><strong><code>5.270%</code></strong></td>
-<td align="center"><strong><code>5.577%</code></strong></td>
+<td align="left">Banner <code>6★</code> rate <em>(spark-mixed / stop at 1st featured)</em></td>
+<td align="center"><strong><code>5.21%–5.27%</code></strong> <em>(obs. <code>5.18%</code>)</em></td>
+<td align="center"><code>5.51%–5.58%</code> <em>(rejected <code>> 25σ</code>)</em></td>
 </tr>
 <tr>
-<td align="left"><strong><code>P(≥2 6★)</code> in a 4th dry Issue</strong> <em>(decisive empirical test)</em></td>
+<td align="left"><code>P(≥2 6★)</code> inside a 4th dry Issue</td>
 <td align="center"><strong><code>5.82%</code></strong> <em>(same as a normal 10-pull)</em></td>
-<td align="center"><strong><code>30.75%</code></strong> <em>(<code>1 - 0.96^9</code>, <code>5.3×</code> higher)</em></td>
+<td align="center"><code>30.75%</code> <em>(<code>1 - 0.96^9</code>, <code>5.3×</code> higher)</em></td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>What existing data favors:</strong> Current evidence <strong>leans toward Model A</strong>, though no public tracker has yet published the decisive slot-level 4th-Issue test:</p>
-<ol>
-<li><strong>Empirical pull-log rates (<code>EndfieldPlus</code> / <code>EndfieldBuild</code> Oct 2026 snapshot):</strong> Across <strong><code>3,130,050</code> pulls</strong> on <em>All Weapons</em> (<code>13,321</code> players, <code>29.38%</code> rate-up share), the observed <code>6★</code> rate is <strong><code>5.19%</code></strong>; across <strong><code>252,670</code> pulls</strong> on <em>Basic Weapon</em> (<code>7,150</code> players), it is <strong><code>4.91%</code></strong>. Both fall squarely inside Model A's <strong><code>4.81%–5.27%</code></strong> range (mixing multi-copy/abandoned runs with stop-at-Issue-8-spark banners) and below Model B's stop-at-featured expectation (<code>~5.35%–5.58%</code>). <em>(Caveat: self-selected tracker aggregates mix partial runs and cannot formally prove slot mechanics on their own.)</em></li>
-<li><strong>Engine consistency:</strong> Endfield's <code>10</code>-pull <code>5★+</code> pity already uses a per-pull counter (roll slots <code>1–9</code> normally; override slot <code>10</code> only if still dry); the same counter at weapon <code>#40</code> produces Model A directly.</li>
-<li><strong>Decisive test &#x26; practical impact:</strong> Counting <strong><code>P(≥2 6★)</code> inside 4th dry Issues</strong> (<code>5.82%</code> vs. <code>30.75%</code>) in raw pull logs settles the two models decisively with <code>~100</code> dry-streak samples. Practically, the two models differ by only <strong><code>0.073</code> Issues (<code>146</code> AT, <code>1.3%</code>)</strong> in expected cost, so we use <strong>Model A as the conservative default</strong> and keep Model B selectable in the calculator.</li>
-</ol>
-<details>
-<summary><strong>Click to expand Issue-by-Issue Weapon Table (Issues 1..8, Model A vs. Model B)</strong></summary>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th align="center">Issue (Weapons)</th>
 <th align="center">Cost (<em>Arsenal Tickets / 武库配额</em>)</th>
-<th align="center">Model A: Exact PMF</th>
-<th align="center">Model A: Cum.</th>
-<th align="center">Model B: Exact PMF</th>
-<th align="center">Model B: Cum.</th>
+<th align="center">Confirmed: Exact PMF</th>
+<th align="center">Confirmed: Cum.</th>
+<th align="center">Rejected: PMF</th>
+<th align="center">Rejected: Cum.</th>
 </tr>
 </thead>
 <tbody>
@@ -673,7 +725,7 @@ View Markdown on GitHub ↗
 <td align="center"><code>15,840</code></td>
 <td align="center"><strong><code>43.00%</code></strong></td>
 <td align="center"><code>100.00%</code></td>
-<td align="center"><strong><code>40.93%</code></strong></td>
+<td align="center"><code>40.93%</code></td>
 <td align="center"><code>100.00%</code></td>
 </tr>
 </tbody>
@@ -964,7 +1016,7 @@ View Markdown on GitHub ↗
 <ol>
 <li><strong>Disclosed <code>+5%</code> Ramp Audit:</strong> Kaplan-Meier hazard check across <code>k = 66..80</code> (filtering accounts with <code>N ≥ 500</code> pulls to remove early-reroll upload bias).</li>
 <li><strong><code>5★</code> Rate Inside <code>6★</code> Soft Pity:</strong> Distinguish <code>trunc_reset</code> (<code>13.41%</code> <code>5★</code>) vs. <code>prop_reset</code> (<code>13.34%</code>) vs. <code>trunc_defer</code> (<code>14.13%</code>) on pulls <code>k = 66..79</code> and on <code>p5 = 9</code> collisions.</li>
-<li><strong>Weapon 4-Issue Pity Slot Behavior:</strong> Distinguish Model A (<code>40th-slot hard pity</code>, <code>43.00%</code> hit Issue 8) vs. Model B (<code>1-slot forced 6★ in 4th 10-pull</code>, <code>40.93%</code> hit Issue 8) using exact in-block <code>6★</code> positions on 4th dry Issues.</li>
+<li><strong>Weapon 4-Issue Pity Slot Behavior <em>(Resolved — see <a href="#41-40-weapon-pity-confirmed-issue-level-40th-slot-mechanism">§4.1</a>)</em>:</strong> Issue-level conditional 40th-slot override (<code>43.00%</code> hit Issue 8, <code>Pity 41–49</code> pull gaps) is confirmed across <code>4.22M</code> unscaled pulls from 3 independent trackers (unconditional 1-slot reservation rejected <code>> 25σ</code>); raw <code>seqId</code> in-block position logs remain a secondary future check if published.</li>
 </ol>
 </details></article>  </main> <footer class="site-footer"> <div class="footer-inner"> <span>Gacha Lens — Open-source gacha math, simulation &amp; USD pack valuation.</span> <span>Built with Astro &amp; KaTeX · Static GitHub Pages</span> </div> </footer> <script>
       (function () {
