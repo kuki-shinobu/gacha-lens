@@ -24,8 +24,17 @@ export interface CdfChartOptions {
   readonly hoverStep?: number;
   /** Exact CDF lookup for hovered X (falls back to linear interpolation on `points`). */
   readonly evalCdfAt?: (x: number) => number;
-  /** Custom tooltip text formatter for hovered point (x, cdf). */
-  readonly formatHover?: (x: number, cdf: number) => { readonly line1: string; readonly line2: string };
+  /** Optional secondary reference curve (e.g., Operator-only CDF alongside joint Op+Sig CDF). */
+  readonly secondaryPoints?: ReadonlyArray<{ readonly x: number; readonly cdf: number }>;
+  readonly evalSecondaryAt?: (x: number) => number;
+  readonly primaryLabel?: string;
+  readonly secondaryLabel?: string;
+  /** Custom tooltip text formatter for hovered point (x, cdf, secondaryCdf). */
+  readonly formatHover?: (
+    x: number,
+    cdf: number,
+    secondaryCdf?: number,
+  ) => { readonly line1: string; readonly line2: string };
 }
 
 function escapeXml(str: string): string {
@@ -89,6 +98,10 @@ export function mountCdfChart(
       ? `M ${sx(points[0]!.x).toFixed(1)},${sy(0).toFixed(1)} L ${pathCoords.join(' L ')} L ${sx(points[points.length - 1]!.x).toFixed(1)},${sy(0).toFixed(1)} Z`
       : '';
 
+  const secPts = opts.secondaryPoints;
+  const secPathCoords = secPts?.map((pt) => `${sx(pt.x).toFixed(1)},${sy(pt.cdf).toFixed(1)}`) ?? [];
+  const secLinePath = secPathCoords.length > 0 ? `M ${secPathCoords.join(' L ')}` : '';
+
   const yTicks = [0, 0.25, 0.5, 0.75, 1];
   const yGrid = yTicks
     .map((t) => {
@@ -129,17 +142,28 @@ export function mountCdfChart(
     `;
   }
 
+  const topRightSvg = secPts && opts.primaryLabel && opts.secondaryLabel
+    ? `<g font-size="10.5" fill="var(--muted)">
+        <line x1="${W - padR - 186}" y1="14" x2="${W - padR - 170}" y2="14" stroke="var(--accent)" stroke-width="2.4" />
+        <text x="${W - padR - 166}" y="18">${escapeXml(opts.primaryLabel)}</text>
+        <line x1="${W - padR - 74}" y1="14" x2="${W - padR - 58}" y2="14" stroke="var(--muted)" stroke-width="1.8" stroke-dasharray="4 3" />
+        <text x="${W - padR - 54}" y="18">${escapeXml(opts.secondaryLabel)}</text>
+      </g>`
+    : `<text x="${W - padR}" y="18" text-anchor="end" fill="var(--muted)" font-size="10.5">Hover curve to inspect</text>`;
+
   container.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="calc-svg" role="img" aria-label="${escapeXml(opts.title)}">
     <text x="${padL}" y="18" fill="var(--ink)" font-size="12.5" font-weight="600">${escapeXml(opts.title)}</text>
-    <text x="${W - padR}" y="18" text-anchor="end" fill="var(--muted)" font-size="10.5">Hover curve to inspect</text>
+    ${topRightSvg}
     ${yGrid}
     ${xTicks.join('')}
     <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="var(--border)" />
+    ${secLinePath ? `<path d="${secLinePath}" fill="none" stroke="var(--muted)" stroke-width="1.8" stroke-dasharray="5 4" stroke-linejoin="round" opacity="0.85" />` : ''}
     <path d="${areaPath}" fill="var(--accent)" opacity="0.14" />
     <path d="${linePath}" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round" />
     ${markerSvg}
     <g data-hover-group style="display:none;pointer-events:none;">
       <line data-hover-line x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.7" />
+      ${secPts ? `<circle data-hover-dot-sec cx="0" cy="0" r="4" fill="var(--muted)" stroke="var(--bg)" stroke-width="1.5" />` : ''}
       <circle data-hover-dot cx="0" cy="0" r="5" fill="var(--accent)" stroke="var(--bg)" stroke-width="2" />
       <g data-hover-tip>
         <rect data-tip-bg x="0" y="0" width="160" height="42" rx="6" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1" />
@@ -156,6 +180,7 @@ export function mountCdfChart(
   const hoverGroup = svg?.querySelector<SVGGElement>('[data-hover-group]');
   const hoverLine = svg?.querySelector<SVGLineElement>('[data-hover-line]');
   const hoverDot = svg?.querySelector<SVGCircleElement>('[data-hover-dot]');
+  const hoverDotSec = svg?.querySelector<SVGCircleElement>('[data-hover-dot-sec]');
   const hoverTip = svg?.querySelector<SVGGElement>('[data-hover-tip]');
   const tipBg = svg?.querySelector<SVGRectElement>('[data-tip-bg]');
   const tipL1 = svg?.querySelector<SVGTextElement>('[data-tip-l1]');
@@ -177,6 +202,11 @@ export function mountCdfChart(
       Math.max(firstX, Math.round(rawX / hoverStep) * hoverStep),
     );
     const cdf = opts.evalCdfAt ? opts.evalCdfAt(snappedX) : interpolateCdf(points, snappedX);
+    const secCdf = secPts
+      ? opts.evalSecondaryAt
+        ? opts.evalSecondaryAt(snappedX)
+        : interpolateCdf(secPts, snappedX)
+      : undefined;
 
     const px = sx(snappedX);
     const py = sy(cdf);
@@ -186,9 +216,13 @@ export function mountCdfChart(
     hoverLine.setAttribute('x2', px.toFixed(1));
     hoverDot.setAttribute('cx', px.toFixed(1));
     hoverDot.setAttribute('cy', py.toFixed(1));
+    if (hoverDotSec && secCdf !== undefined) {
+      hoverDotSec.setAttribute('cx', px.toFixed(1));
+      hoverDotSec.setAttribute('cy', sy(secCdf).toFixed(1));
+    }
 
     const formatted = opts.formatHover
-      ? opts.formatHover(snappedX, cdf)
+      ? opts.formatHover(snappedX, cdf, secCdf)
       : {
           line1: `${hoverStep < 1 ? snappedX.toFixed(1) : Math.round(snappedX)} pulls`,
           line2: `Chance: ${(cdf * 100).toFixed(1)}%`,
