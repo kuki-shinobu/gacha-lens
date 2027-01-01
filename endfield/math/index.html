@@ -7,17 +7,21 @@
           }
         } catch (_) {}
       })();
-    </script><link rel="stylesheet" href="/gacha-lens/assets/math.CWMjWM1S.css"></head> <body> <header class="site-header"> <div class="header-inner"> <a class="brand" href="/gacha-lens/"> <span>Gacha Lens</span> <span class="brand-sub">Probability &amp; USD Value</span> </a> <nav class="nav-links" aria-label="Primary navigation"> <a class="nav-link" href="/gacha-lens/">
+    </script><link rel="stylesheet" href="/gacha-lens/assets/calculator.-Pn5N6_H.css"></head> <body> <header class="site-header"> <div class="header-inner"> <a class="brand" href="/gacha-lens/"> <span>Gacha Lens</span> <span class="brand-sub">Probability &amp; USD Value</span> </a> <nav class="nav-links" aria-label="Primary navigation"> <a class="nav-link" href="/gacha-lens/">
 Overview
+</a> <span class="nav-sep" aria-hidden="true">|</span> <a class="nav-link" href="/gacha-lens/endfield/calculator/">
+Endfield App
 </a> <a class="nav-link" href="/gacha-lens/endfield/math/" aria-current="page">
-Endfield Math (终末地)
+Math
 </a> <a class="nav-link" href="/gacha-lens/endfield/usd-value/">
-Endfield USD
+USD
+</a> <span class="nav-sep" aria-hidden="true">|</span> <a class="nav-link" href="/gacha-lens/wuwa/calculator/">
+WuWa App
 </a> <a class="nav-link" href="/gacha-lens/wuwa/math/">
-WuWa Math (鸣潮)
+Math
 </a> <a class="nav-link" href="/gacha-lens/wuwa/usd-value/">
-WuWa USD
-</a> <a class="nav-link" href="https://github.com/kuki-shinobu/gacha-lens" target="_blank" rel="noreferrer">
+USD
+</a> <span class="nav-sep" aria-hidden="true">|</span> <a class="nav-link" href="https://github.com/kuki-shinobu/gacha-lens" target="_blank" rel="noreferrer">
 GitHub
 </a> <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle color theme">
 Light mode
@@ -541,12 +545,61 @@ View Markdown on GitHub ↗
   <img class="chart-img chart-dark" src="/gacha-lens/docs-assets/endfield/weapon-issue-dist-dark.svg" alt="Arknights: Endfield Arsenal Issue Featured 6-Star Weapon Distribution" loading="lazy" decoding="async">
   <img class="chart-img chart-light" src="/gacha-lens/docs-assets/endfield/weapon-issue-dist-light.svg" alt="Arknights: Endfield Arsenal Issue Featured 6-Star Weapon Distribution" loading="lazy" decoding="async">
 </figure>
-<details>
-<summary><strong>Click to expand Issue-by-Issue Weapon Table (Issues 1..8, Two 40-Pity Interpretations)</strong></summary>
+<h3 id="41-40-weapon-pity-model-a-vs-model-b">4.1 40-Weapon Pity: Model A vs. Model B</h3>
+<p><strong>Why two models exist (<em>4次申领保底机制</em>):</strong> The official in-game rule (<em>武库申领 — 申领详情</em>) states: <em>"如果连续3次申领均没有获取6星武器，则第4次申领必定能获取6星武器"</em> (<em>"If 3 consecutive Issues yield no <code>6★</code> weapon, the 4th Issue is guaranteed to yield a <code>6★</code> weapon"</em>). Because <em>Arsenal Issue</em> forces <code>10×</code> pulls and Hypergryph does <strong>not</strong> publish a consolidated <code>6★</code> weapon rate (<em>综合概率</em>) or the server's internal slot order inside a 4th dry Issue, community calculators split into two exact interpretations:</p>
 <ul>
-<li><strong>Model A (<code>40th-slot hard pity</code>, conservative default):</strong> Slots <code>1–9</code> roll normally (<code>4%</code>); slot <code>10</code> forces a <code>6★</code> only if all <code>39</code> prior weapons missed → <code>s_pity = 26.18%</code>, <strong><code>E = 5.547</code> Issues (<code>10,984</code> AT)</strong>, <strong><code>43.00%</code></strong> reach Issue 8.</li>
-<li><strong>Model B (<code>1-slot forced 6★ in 4th 10-pull</code>):</strong> One slot in Issue 4 is unconditionally a <code>6★</code> (<code>25%</code> featured) + 9 normal slots → <code>s_pity = 31.49%</code>, <strong><code>E = 5.474</code> Issues (<code>10,838</code> AT)</strong>, <strong><code>40.93%</code></strong> reach Issue 8.</li>
+<li><strong>Model A (<code>40th-slot hard pity</code>, conservative default):</strong> Pull-level counter (<code>1..40</code>). Slots <code>1–9</code> of the 4th dry Issue roll at the normal <code>4%</code> rate; slot <code>10</code> (weapon <code>#40</code>) forces a <code>6★</code> (<code>25%</code> featured) <strong>only if</strong> all <code>39</code> prior weapons missed (if any slot <code>1–9</code> rolls a natural <code>6★</code>, slot <code>10</code> rolls normally at <code>4%</code>). Used by <em>EndfieldTools</em>, <em>GachaFans</em> (<code>"simulated as pull 40"</code>), CN NGA theorycraft (<code>tid=46133862</code>), and Steam's <em>Pulling with Warfarin</em> (<code>5.55</code> Issues / <code>10,984</code> AT).</li>
+<li><strong>Model B (<code>1-slot forced 6★ in 4th Issue</code>):</strong> Batch-level slot reservation. On the 4th dry Issue, <code>1</code> slot is unconditionally reserved as a guaranteed <code>6★</code> (<code>25%</code> featured) and the remaining <code>9</code> slots roll independently at <code>4%</code> (<code>1%</code> featured). Used by batch-level <code>10</code>-pull Markov analyses (e.g., <code>r/Endfield</code>, <code>s_pity = 31.49%</code>).</li>
 </ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">Metric</th>
+<th align="center"><strong>Model A (<code>40th-slot hard pity</code>)</strong></th>
+<th align="center"><strong>Model B (<code>1-slot forced 6★</code>)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Featured hit chance on 4th dry Issue (<code>s_pity</code>)</td>
+<td align="center"><code>26.18%</code></td>
+<td align="center"><code>31.49%</code></td>
+</tr>
+<tr>
+<td align="left">Expected cost for 1st featured weapon</td>
+<td align="center"><strong><code>5.547</code> Issues</strong> (<code>10,984</code> AT)</td>
+<td align="center"><strong><code>5.474</code> Issues</strong> (<code>10,838</code> AT)</td>
+</tr>
+<tr>
+<td align="left">Probability of hitting Issue 8 spark (<code>15,840</code> AT)</td>
+<td align="center"><code>43.00%</code></td>
+<td align="center"><code>40.93%</code></td>
+</tr>
+<tr>
+<td align="left">Long-run <code>6★</code> rate <em>(no Issue-8 spark)</em></td>
+<td align="center"><strong><code>4.814%</code></strong> (<code>1</code> per <code>2.08</code> Issues)</td>
+<td align="center"><strong><code>5.175%</code></strong> (<code>1</code> per <code>1.93</code> Issues)</td>
+</tr>
+<tr>
+<td align="left">Banner <code>6★</code> rate <em>(stop at 1st featured, incl. Issue-8 spark)</em></td>
+<td align="center"><strong><code>5.270%</code></strong></td>
+<td align="center"><strong><code>5.577%</code></strong></td>
+</tr>
+<tr>
+<td align="left"><strong><code>P(≥2 6★)</code> in a 4th dry Issue</strong> <em>(decisive empirical test)</em></td>
+<td align="center"><strong><code>5.82%</code></strong> <em>(same as a normal 10-pull)</em></td>
+<td align="center"><strong><code>30.75%</code></strong> <em>(<code>1 - 0.96^9</code>, <code>5.3×</code> higher)</em></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What existing data favors:</strong> Current evidence <strong>leans toward Model A</strong>, though no public tracker has yet published the decisive slot-level 4th-Issue test:</p>
+<ol>
+<li><strong>Empirical pull-log rates (<code>EndfieldPlus</code> / <code>EndfieldBuild</code> Oct 2026 snapshot):</strong> Across <strong><code>3,130,050</code> pulls</strong> on <em>All Weapons</em> (<code>13,321</code> players, <code>29.38%</code> rate-up share), the observed <code>6★</code> rate is <strong><code>5.19%</code></strong>; across <strong><code>252,670</code> pulls</strong> on <em>Basic Weapon</em> (<code>7,150</code> players), it is <strong><code>4.91%</code></strong>. Both fall squarely inside Model A's <strong><code>4.81%–5.27%</code></strong> range (mixing multi-copy/abandoned runs with stop-at-Issue-8-spark banners) and below Model B's stop-at-featured expectation (<code>~5.35%–5.58%</code>). <em>(Caveat: self-selected tracker aggregates mix partial runs and cannot formally prove slot mechanics on their own.)</em></li>
+<li><strong>Engine consistency:</strong> Endfield's <code>10</code>-pull <code>5★+</code> pity already uses a per-pull counter (roll slots <code>1–9</code> normally; override slot <code>10</code> only if still dry); the same counter at weapon <code>#40</code> produces Model A directly.</li>
+<li><strong>Decisive test &#x26; practical impact:</strong> Counting <strong><code>P(≥2 6★)</code> inside 4th dry Issues</strong> (<code>5.82%</code> vs. <code>30.75%</code>) in raw pull logs settles the two models decisively with <code>~100</code> dry-streak samples. Practically, the two models differ by only <strong><code>0.073</code> Issues (<code>146</code> AT, <code>1.3%</code>)</strong> in expected cost, so we use <strong>Model A as the conservative default</strong> and keep Model B selectable in the calculator.</li>
+</ol>
+<details>
+<summary><strong>Click to expand Issue-by-Issue Weapon Table (Issues 1..8, Model A vs. Model B)</strong></summary>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -625,7 +678,6 @@ View Markdown on GitHub ↗
 </tr>
 </tbody>
 </table></div>
-<p><em>Long-run <code>6★</code> weapon rate with 4-Issue pity (excl. milestones): <code>0.4814</code> <code>6★</code>/Issue (<code>4.814%</code> overall, 1 every <code>2.08</code> Issues).</em></p>
 </details>
 <hr>
 <h2 id="5-side-outputs--pull-rebates-quota-exchange--配额兑换所">5. Side Outputs &#x26; Pull Rebates (<em>Quota Exchange / 配额兑换所</em>)</h2>
