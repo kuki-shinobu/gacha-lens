@@ -1,8 +1,7 @@
 import type { GameMetadata } from '@gacha-lens/core';
 
 /**
- * Arknights: Endfield (明日方舟：终末地) module metadata.
- * Banner rules, exact benchmarks, and Americas/Europe USD shop catalog land in PR #4–#5.
+ * Arknights: Endfield (明日方舟：终末地) probability, simulation, and US USD shop engine.
  */
 export const ENDFIELD_METADATA: GameMetadata = {
   id: 'endfield',
@@ -11,3 +10,8 @@ export const ENDFIELD_METADATA: GameMetadata = {
   region: 'Americas/Europe',
   currency: 'USD',
 };
+
+export * from './banners.js';
+export * from './exact.js';
+export * from './sim.js';
+export * from './shop.js';

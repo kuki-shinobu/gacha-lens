@@ -239,6 +239,12 @@ importers:
         specifier: workspace:*
         version: link:../../core
 
+  packages/games/wuwa:
+    dependencies:
+      '@gacha-lens/core':
+        specifier: workspace:*
+        version: link:../../core
+
 packages:
 
   '@astrojs/astro2tsx@0.1.6':
